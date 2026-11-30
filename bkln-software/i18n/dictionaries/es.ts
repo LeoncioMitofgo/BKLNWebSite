@@ -242,6 +242,7 @@ export const es = {
     card: { more: 'Ver servicio', quote: 'Presupuesto' },
     detail: {
       back: 'Volver a servicios',
+      course: 'Libro gratuito',
       quote: 'Pedir presupuesto',
       forWho: 'Es para ti si…',
       examples: 'Qué podemos construir',
@@ -306,6 +307,7 @@ export const es = {
       live: 'Ver en vivo',
       tellProject: 'Contar mi proyecto',
       relatedService: 'Servicio relacionado:',
+      relatedCourse: 'Libro gratuito:',
       technical: 'Detalles técnicos',
       challenges: 'Retos',
       solutions: 'Cómo los resolvimos',
@@ -343,7 +345,7 @@ export const es = {
     h1Highlight: 'online',
     lead: 'Aprende programación con cursos prácticos en español, escritos desde la experiencia real.',
     levels: { principiante: 'Principiante', intermedio: 'Intermedio', avanzado: 'Avanzado' },
-    categories: { python: 'Python', web: 'Web', databases: 'Bases de datos', 'ia-ml': 'IA y ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud' },
+    categories: { python: 'Python', web: 'Web', databases: 'Bases de datos', 'ia-ml': 'IA y ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud', erp: 'ERP' },
     card: { more: 'Ver curso' },
     detail: {
       back: 'Volver a cursos',

@@ -15,6 +15,8 @@ export interface Service {
   /** Slugs elegidos a mano (no por categoría) */
   relatedProjects: string[]
   relatedProducts: string[]
+  /** Curso o libro relacionado (slug), p. ej. el libro de Odoo en el servicio ERP */
+  relatedCourse?: string
   technologies: string[]
   featured: boolean
 }
@@ -44,7 +46,7 @@ export interface Course {
   title: string
   description: string
   longDescription: string
-  category: 'python' | 'web' | 'databases' | 'ia-ml' | 'android' | 'marketplaces' | 'cloud'
+  category: 'python' | 'web' | 'databases' | 'ia-ml' | 'android' | 'marketplaces' | 'cloud' | 'erp'
   thumbnail: string
   duration: string
   level: 'principiante' | 'intermedio' | 'avanzado'
@@ -101,6 +103,8 @@ export interface Project {
   solutions: string[]
   /** Ilustración en HTML en lugar de imagen (v3): 'pos' = datáfono de WallBlue, 'legal' = módulos del despacho */
   visual?: 'pos' | 'legal'
+  /** Curso o libro relacionado (slug) */
+  relatedCourse?: string
   /** Las capturas llevan datos de demostración: se marcan con una etiqueta */
   demoData?: boolean
 }

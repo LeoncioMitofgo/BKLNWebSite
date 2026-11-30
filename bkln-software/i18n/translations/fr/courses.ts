@@ -216,4 +216,73 @@ export const courses: Record<string, CourseText> = {
       'Sans inscription — accès à vie',
     ],
   },
+  'odoo-19-certificacion-funcional': {
+    title: 'Odoo 19 : certification fonctionnelle',
+    description: 'Préparez l’examen Odoo 19 Functional Certification avec un livre gratuit : ce qui tombe à l’examen, la notation, les chemins de menu en espagnol et en anglais, 146 questions d’entraînement et un examen blanc chronométré.',
+    longDescription:
+      'L’Odoo 19 Functional Certification est l’examen officiel d’Odoo pour ceux qui configurent et utilisent le système : 120 questions en une heure et demie, sans programmation, et il faut 70 % pour réussir. Chaque erreur coûte un demi-point : savoir quand laisser une question sans réponse compte aussi.\n\nCe livre organise la documentation officielle pour l’examen. Il couvre les applications au programme, des Ventes, Achats, Inventaire et Comptabilité à la Fabrication, au CRM, au Projet, aux RH, au site web, au marketing, à Studio et à l’IA d’Odoo 19, avec les chemins de menu tels qu’ils apparaissent à l’écran en espagnol et leur nom en anglais. Les exemples utilisent une entreprise fictive, un atelier de meubles à Malabo, pour voir chaque notion appliquée.\n\nChaque chapitre se termine par des questions d’entraînement notées comme à l’examen (+1, −½, 0). Il y a un examen blanc chronométré de 120 questions en 90 minutes, une révision des erreurs et un plan d’étude de 21 jours. La progression est enregistrée dans votre navigateur, sans inscription, et vous pouvez aussi télécharger le livre en PDF pour le lire hors ligne.\n\nLe livre est en espagnol. C’est un guide indépendant : ce n’est pas un support officiel d’Odoo et il n’a aucun lien avec Odoo S.A. Les questions sont originales, elles ne viennent pas du véritable examen.',
+    duration: '18 chapitres · plan de 21 jours',
+    instructor: {
+      name: 'Leoncio Felipe Mitogo',
+      bio: 'Fondateur de BKLN Software & Systems à Malabo, où nous déployons Odoo avec la localisation de la Guinée équatoriale. Il a écrit ce livre pour préparer sa propre certification.',
+      avatar: '',
+    },
+    modules: [
+      {
+        id: 'p0',
+        title: 'Avant de commencer',
+        duration: 'Jour 1',
+        lessons: [
+          { id: 'p0-c0', title: 'Comment utiliser ce livre', duration: 'Jour 1', isFree: true },
+          { id: 'p0-c1', title: 'L’examen de l’intérieur', duration: 'Jour 1', isFree: true },
+          { id: 'p0-c2', title: 'Le plan de 21 jours', duration: 'Jours 1 à 21', isFree: true },
+        ],
+      },
+      {
+        id: 'p1',
+        title: 'Bases et applications du quotidien',
+        duration: 'Jours 1 à 5',
+        lessons: [
+          { id: 'p1-c3', title: 'Les bases de la plateforme', duration: 'Jour 1', isFree: true },
+          { id: 'p1-c4', title: 'Ventes', duration: 'Jour 2', isFree: true },
+          { id: 'p1-c5', title: 'Achats', duration: 'Jour 2', isFree: true },
+          { id: 'p1-c6', title: 'Inventaire', duration: 'Jours 3 et 4', isFree: true },
+          { id: 'p1-c7', title: 'Point de vente', duration: 'Jour 4', isFree: true },
+        ],
+      },
+      {
+        id: 'p2',
+        title: 'Les autres applications de l’examen',
+        duration: 'Jours 6 à 18',
+        lessons: [
+          { id: 'p2-c8', title: 'Comptabilité', duration: 'Jours 6, 7 et 8', isFree: true },
+          { id: 'p2-c9', title: 'Fabrication', duration: 'Jours 9 et 10', isFree: true },
+          { id: 'p2-c10', title: 'CRM', duration: 'Jours 10 et 11', isFree: true },
+          { id: 'p2-c11', title: 'Projet et feuilles de temps', duration: 'Jours 11 et 12', isFree: true },
+          { id: 'p2-c12', title: 'Ressources humaines', duration: 'Jours 12 et 13', isFree: true },
+          { id: 'p2-c13', title: 'Site web et e-commerce', duration: 'Jours 15 et 16', isFree: true },
+          { id: 'p2-c14', title: 'Marketing et sondages', duration: 'Jours 16 et 17', isFree: true },
+          { id: 'p2-c15', title: 'Studio, Tableur, Connaissances et IA', duration: 'Jours 17 et 18', isFree: true },
+        ],
+      },
+      {
+        id: 'p3',
+        title: 'Pour le jour de l’examen',
+        duration: 'Jours 18 à 21',
+        lessons: [
+          { id: 'p3-c16', title: 'Aide-mémoire final et pièges fréquents', duration: 'Jours 18 et 21', isFree: true },
+          { id: 'p3-c17', title: 'Glossaire espagnol–anglais', duration: 'Consultation', isFree: true },
+          { id: 'p3-c18', title: 'Examen blanc de 120 questions', duration: '90 min', isFree: true },
+        ],
+      },
+    ],
+    includes: [
+      '18 chapitres avec les chemins de menu en espagnol et en anglais',
+      '146 questions d’entraînement notées comme à l’examen (+1, −½, 0)',
+      'Examen blanc chronométré de 120 questions en 90 minutes et révision des erreurs',
+      'Plan d’étude de 21 jours et glossaire espagnol–anglais',
+      'Version PDF à lire hors ligne',
+      'Gratuit et sans inscription : la progression est enregistrée dans votre navigateur',
+    ],
+  },
 }

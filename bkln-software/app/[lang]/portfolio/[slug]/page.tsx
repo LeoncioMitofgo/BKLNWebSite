@@ -43,12 +43,13 @@ export default async function ProjectPage({ params }: LangSlugParams) {
   const { slug } = await params
   const t = getDictionary(lang)
   const d = t.portfolio.detail
-  const { projects, products, services } = getContent(lang)
+  const { projects, products, services, courses } = getContent(lang)
   const project = projects.find((p) => p.slug === slug)
   if (!project) notFound()
 
   const relatedProduct = products.find((p) => p.slug === project.slug)
   const relatedService = services.find((s) => s.relatedProjects.includes(project.slug))
+  const relatedCourse = project.relatedCourse ? courses.find((c) => c.slug === project.relatedCourse) : undefined
   // La primera imagen de la galería suele ser la de portada: no repetirla. Las de archivo no se enseñan.
   const gallery = project.gallery.filter((src) => src !== project.image && !isStockImage(src))
   const showCover = !isStockImage(project.image)
@@ -186,10 +187,19 @@ export default async function ProjectPage({ params }: LangSlugParams) {
               </ExternalButton>
             )}
           </div>
-          {relatedService && (
-            <Link href={localizePath(lang, `/servicios/${relatedService.slug}`)} className="mt-8 inline-flex items-center gap-2 border-b border-white/25 pb-0.5 font-semibold transition-colors hover:border-text-primary">
-              {d.relatedService} {relatedService.title} <ArrowRight size={15} />
-            </Link>
+          {(relatedService || relatedCourse) && (
+            <div className="mt-8 flex flex-col items-start gap-4">
+              {relatedService && (
+                <Link href={localizePath(lang, `/servicios/${relatedService.slug}`)} className="inline-flex items-center gap-2 border-b border-white/25 pb-0.5 font-semibold transition-colors hover:border-text-primary">
+                  {d.relatedService} {relatedService.title} <ArrowRight size={15} />
+                </Link>
+              )}
+              {relatedCourse && (
+                <Link href={localizePath(lang, `/cursos/${relatedCourse.slug}`)} className="inline-flex items-center gap-2 border-b border-white/25 pb-0.5 font-semibold transition-colors hover:border-text-primary">
+                  {d.relatedCourse} {relatedCourse.title} <ArrowRight size={15} />
+                </Link>
+              )}
+            </div>
           )}
         </div>
 

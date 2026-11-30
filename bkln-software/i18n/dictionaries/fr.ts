@@ -243,6 +243,7 @@ export const fr: Dictionary = {
     card: { more: 'Voir le service', quote: 'Devis' },
     detail: {
       back: 'Retour aux services',
+      course: 'Livre gratuit',
       quote: 'Demander un devis',
       forWho: 'C’est pour vous si…',
       examples: 'Ce que nous pouvons construire',
@@ -307,6 +308,7 @@ export const fr: Dictionary = {
       live: 'Voir en ligne',
       tellProject: 'Présenter mon projet',
       relatedService: 'Service associé :',
+      relatedCourse: 'Livre gratuit :',
       technical: 'Détails techniques',
       challenges: 'Défis',
       solutions: 'Comment nous les avons résolus',
@@ -344,7 +346,7 @@ export const fr: Dictionary = {
     h1Highlight: 'en ligne',
     lead: 'Apprenez la programmation avec des cours pratiques, écrits à partir de l’expérience du terrain. Les livres sont en espagnol.',
     levels: { principiante: 'Débutant', intermedio: 'Intermédiaire', avanzado: 'Avancé' },
-    categories: { python: 'Python', web: 'Web', databases: 'Bases de données', 'ia-ml': 'IA et ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud' },
+    categories: { python: 'Python', web: 'Web', databases: 'Bases de données', 'ia-ml': 'IA et ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud', erp: 'ERP' },
     card: { more: 'Voir le cours' },
     detail: {
       back: 'Retour aux cours',

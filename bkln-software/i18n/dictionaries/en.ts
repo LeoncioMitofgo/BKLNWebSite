@@ -243,6 +243,7 @@ export const en: Dictionary = {
     card: { more: 'See service', quote: 'Get a quote' },
     detail: {
       back: 'Back to services',
+      course: 'Free book',
       quote: 'Request a quote',
       forWho: 'This is for you if…',
       examples: 'What we can build',
@@ -307,6 +308,7 @@ export const en: Dictionary = {
       live: 'See it live',
       tellProject: 'Tell us about my project',
       relatedService: 'Related service:',
+      relatedCourse: 'Free book:',
       technical: 'Technical details',
       challenges: 'Challenges',
       solutions: 'How we solved them',
@@ -344,7 +346,7 @@ export const en: Dictionary = {
     h1Highlight: 'courses',
     lead: 'Learn programming with hands-on courses written from real-world experience. The books are in Spanish.',
     levels: { principiante: 'Beginner', intermedio: 'Intermediate', avanzado: 'Advanced' },
-    categories: { python: 'Python', web: 'Web', databases: 'Databases', 'ia-ml': 'AI & ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud' },
+    categories: { python: 'Python', web: 'Web', databases: 'Databases', 'ia-ml': 'AI & ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud', erp: 'ERP' },
     card: { more: 'See course' },
     detail: {
       back: 'Back to courses',

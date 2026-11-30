@@ -38,7 +38,7 @@ export default async function ServicePage({ params }: LangSlugParams) {
   const { slug } = await params
   const t = getDictionary(lang)
   const d = t.services.detail
-  const { services, projects, products, posts } = getContent(lang)
+  const { services, projects, products, posts, courses } = getContent(lang)
   const service = services.find((s) => s.slug === slug)
   if (!service) notFound()
 
@@ -47,6 +47,7 @@ export default async function ServicePage({ params }: LangSlugParams) {
   const relatedGuides = posts
     .filter((p) => p.relatedService === service.slug || (p.relatedProduct && service.relatedProducts.includes(p.relatedProduct)))
     .slice(0, 3)
+  const relatedCourse = service.relatedCourse ? courses.find((c) => c.slug === service.relatedCourse) : undefined
   const waMessage = fmt(t.whatsapp.service, { title: service.title })
   const image = serviceImages[service.slug]
 
@@ -211,6 +212,17 @@ export default async function ServicePage({ params }: LangSlugParams) {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {/* Libro gratuito relacionado */}
+      {relatedCourse && (
+        <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+          <h2 className="mb-6 text-sm font-semibold tracking-[0.06em] text-text-secondary">{d.course.toUpperCase()}</h2>
+          <Link href={localizePath(lang, `/cursos/${relatedCourse.slug}`)} className="group block border-y border-white/10 py-6">
+            <span className="block font-read text-[24px] leading-[1.3] transition-colors group-hover:underline sm:text-[28px]">{relatedCourse.title}</span>
+            <span className="mt-1 block max-w-[70ch] text-sm text-text-secondary">{relatedCourse.description}</span>
+          </Link>
         </section>
       )}
 

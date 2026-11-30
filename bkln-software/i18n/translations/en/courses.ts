@@ -216,4 +216,73 @@ export const courses: Record<string, CourseText> = {
       'No sign-up — lifetime access',
     ],
   },
+  'odoo-19-certificacion-funcional': {
+    title: 'Odoo 19: Functional Certification',
+    description: 'Prepare for the Odoo 19 Functional Certification exam with a free book: what the exam covers, how it is scored, menu paths in Spanish and English, 146 practice questions and a timed mock exam.',
+    longDescription:
+      'The Odoo 19 Functional Certification is Odoo’s official exam for people who set up and use the system: 120 questions in an hour and a half, no programming, and you need 70 % to pass. Every wrong answer costs half a point, so knowing when to leave a question blank matters too.\n\nThis book organises the official documentation for the exam. It covers the apps in the exam, from Sales, Purchase, Inventory and Accounting to Manufacturing, CRM, Project, HR, Website, Marketing, Studio and Odoo 19’s AI, with the menu paths as they appear on screen in Spanish and their English names. The examples use a made-up company, a furniture workshop in Malabo, so you can see each concept applied.\n\nEach chapter ends with practice questions scored like the real exam (+1, −½, 0). There is a timed mock exam of 120 questions in 90 minutes, a review of your mistakes and a 21-day study plan. Your progress is saved in your browser, with no sign-up, and you can also download the book as a PDF to read offline.\n\nThe book is written in Spanish. It is an independent guide: it is not official Odoo material and has no connection with Odoo S.A. The questions are original, not taken from the real exam.',
+    duration: '18 chapters · 21-day plan',
+    instructor: {
+      name: 'Leoncio Felipe Mitogo',
+      bio: 'Founder of BKLN Software & Systems in Malabo, where we implement Odoo with the Equatorial Guinea localisation. He wrote this book to prepare for his own certification.',
+      avatar: '',
+    },
+    modules: [
+      {
+        id: 'p0',
+        title: 'Before you start',
+        duration: 'Day 1',
+        lessons: [
+          { id: 'p0-c0', title: 'How to use this book', duration: 'Day 1', isFree: true },
+          { id: 'p0-c1', title: 'Inside the exam', duration: 'Day 1', isFree: true },
+          { id: 'p0-c2', title: 'The 21-day plan', duration: 'Days 1 to 21', isFree: true },
+        ],
+      },
+      {
+        id: 'p1',
+        title: 'Basics and everyday apps',
+        duration: 'Days 1 to 5',
+        lessons: [
+          { id: 'p1-c3', title: 'Platform fundamentals', duration: 'Day 1', isFree: true },
+          { id: 'p1-c4', title: 'Sales', duration: 'Day 2', isFree: true },
+          { id: 'p1-c5', title: 'Purchase', duration: 'Day 2', isFree: true },
+          { id: 'p1-c6', title: 'Inventory', duration: 'Days 3 and 4', isFree: true },
+          { id: 'p1-c7', title: 'Point of Sale', duration: 'Day 4', isFree: true },
+        ],
+      },
+      {
+        id: 'p2',
+        title: 'More exam apps',
+        duration: 'Days 6 to 18',
+        lessons: [
+          { id: 'p2-c8', title: 'Accounting', duration: 'Days 6, 7 and 8', isFree: true },
+          { id: 'p2-c9', title: 'Manufacturing', duration: 'Days 9 and 10', isFree: true },
+          { id: 'p2-c10', title: 'CRM', duration: 'Days 10 and 11', isFree: true },
+          { id: 'p2-c11', title: 'Project and timesheets', duration: 'Days 11 and 12', isFree: true },
+          { id: 'p2-c12', title: 'Human resources', duration: 'Days 12 and 13', isFree: true },
+          { id: 'p2-c13', title: 'Website and eCommerce', duration: 'Days 15 and 16', isFree: true },
+          { id: 'p2-c14', title: 'Marketing and surveys', duration: 'Days 16 and 17', isFree: true },
+          { id: 'p2-c15', title: 'Studio, Spreadsheet, Knowledge and AI', duration: 'Days 17 and 18', isFree: true },
+        ],
+      },
+      {
+        id: 'p3',
+        title: 'For exam day',
+        duration: 'Days 18 to 21',
+        lessons: [
+          { id: 'p3-c16', title: 'Final cheat sheet and common traps', duration: 'Days 18 and 21', isFree: true },
+          { id: 'p3-c17', title: 'Spanish–English glossary', duration: 'Reference', isFree: true },
+          { id: 'p3-c18', title: 'Mock exam of 120 questions', duration: '90 min', isFree: true },
+        ],
+      },
+    ],
+    includes: [
+      '18 chapters with menu paths in Spanish and English',
+      '146 practice questions scored like the exam (+1, −½, 0)',
+      'Timed mock exam of 120 questions in 90 minutes, plus a review of your mistakes',
+      '21-day study plan and a Spanish–English glossary',
+      'PDF version to read offline',
+      'Free, no sign-up: progress is saved in your browser',
+    ],
+  },
 }
