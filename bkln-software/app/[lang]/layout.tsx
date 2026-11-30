@@ -6,7 +6,7 @@ import { WhatsAppButton } from '@/components/sections/WhatsAppButton'
 import { Navbar } from '@/components/sections/Navbar'
 import { Footer } from '@/components/sections/Footer'
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
-import { company, contactEmail, whatsappNumber } from '@/data/contact'
+import { company, contactEmail, phoneNumber } from '@/data/contact'
 import { hasLocale, localeInfo, locales } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { localizePath } from '@/i18n/routes'
@@ -89,7 +89,7 @@ export default async function RootLayout({ children, params }: LayoutParams & { 
     image: `${siteUrl}/brand-logo.png`,
     description: t.meta.siteDescription,
     email: contactEmail,
-    telephone: `+${whatsappNumber}`,
+    telephone: phoneNumber,
     address: {
       '@type': 'PostalAddress',
       streetAddress: company.address.area,

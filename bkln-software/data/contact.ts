@@ -15,10 +15,15 @@ export const company = {
   },
   /** Hora de Malabo (WAT, UTC+1). */
   openingHours: [
-    { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '15:30' },
+    { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '16:30' },
     { days: ['Saturday'], opens: '11:00', closes: '14:00' },
   ],
 }
+
+/** Teléfono para llamadas: el mismo que la ficha de Google Maps. El de WhatsApp es otro. */
+export const phoneNumber = '+240555220846'
+export const phoneDisplay = '+240 555 220 846'
+export const phoneHref = `tel:${phoneNumber}`
 
 export const whatsappDisplay = '+240 222 798 086'
 

@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/metadata'
 import { ContactForm } from '@/components/sections/ContactForm'
 import { ExternalButton } from '@/components/ui/ButtonLink'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
-import { company, contactEmail, waLink, whatsappDisplay } from '@/data/contact'
+import { company, contactEmail, phoneDisplay, phoneHref, waLink, whatsappDisplay } from '@/data/contact'
 import { getContent } from '@/i18n/content'
 import { getDictionary } from '@/i18n/dictionaries'
 import { localeFromParams, type LangParams } from '@/i18n/server'
@@ -67,6 +67,14 @@ export default async function ContactoPage({ params }: LangParams) {
                   {whatsappDisplay}
                 </a>
                 <p className="mt-1 text-sm text-text-secondary">{c.whatsappHint}</p>
+              </dd>
+            </div>
+            <div className={row}>
+              <dt className={label}>{a.companyPhone}</dt>
+              <dd>
+                <a href={phoneHref} className="font-display text-[22px] font-bold underline-offset-4 hover:underline">
+                  {phoneDisplay}
+                </a>
               </dd>
             </div>
             <div className={row}>

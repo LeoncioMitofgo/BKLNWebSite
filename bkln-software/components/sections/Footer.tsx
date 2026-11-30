@@ -1,6 +1,6 @@
 ﻿import Link from 'next/link'
 import { Logo } from '@/components/ui/Logo'
-import { company, contactEmail, waLink, whatsappDisplay } from '@/data/contact'
+import { company, contactEmail, phoneDisplay, phoneHref, waLink, whatsappDisplay } from '@/data/contact'
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
 import { localizePath } from '@/i18n/routes'
@@ -66,6 +66,11 @@ export function Footer({ lang, t }: FooterProps) {
               <li>
                 <a href={waLink(t.whatsapp.general)} target="_blank" rel="noopener noreferrer" className={item}>
                   WhatsApp {whatsappDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={phoneHref} className={item}>
+                  {t.about.companyPhone} {phoneDisplay}
                 </a>
               </li>
               <li>

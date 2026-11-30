@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/metadata'
 import { ButtonLink, ExternalButton } from '@/components/ui/ButtonLink'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { TechStack } from '@/components/sections/TechStack'
-import { company, contactEmail, waLink, whatsappDisplay } from '@/data/contact'
+import { company, contactEmail, phoneDisplay, phoneHref, waLink, whatsappDisplay } from '@/data/contact'
 import { getDictionary } from '@/i18n/dictionaries'
 import { localizePath } from '@/i18n/routes'
 import { localeFromParams, type LangParams } from '@/i18n/server'
@@ -197,6 +197,11 @@ export default async function NosotrosPage({ params }: LangParams) {
             <dd className="text-lg">
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className={quietLink}>
                 WhatsApp {whatsappDisplay}
+              </a>
+            </dd>
+            <dd className="text-lg">
+              <a href={phoneHref} className={quietLink}>
+                {a.companyPhone} {phoneDisplay}
               </a>
             </dd>
           </div>
