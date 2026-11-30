@@ -63,9 +63,14 @@
 - [x] SAP se queda como estaba (ver Decisiones).
 
 ### Fase 4 — Revisión y publicación
-- [ ] Revisión de los tres idiomas, el SEO (canonical, hreflang, sitemap) y la accesibilidad.
+- [x] Revisión de los tres idiomas, el SEO y la accesibilidad (30-11-2026):
+  - Comprobaciones: `tsc` OK, `eslint` sin errores (8 avisos previos), `next build` OK y vista previa de Vercel del commit `131e5ee` OK.
+  - Auditoría de las 126 URLs del sitemap con `next start`: todas 200, canonical y 4 hreflang, `lang`, descripción, un `h1`, `alt`, enlaces internos y 404 en los tres idiomas. Sin textos retirados ni español en EN/FR.
+  - Capturas a 390 px reales (iframe): curso y Nosotros bien.
+  - Ojo: Edge sin ventana en Windows no baja de ~500 px de ancho, así que las capturas directas a 390 salen cortadas.
+  - Menor, no bloquea: títulos repetidos entre el caso y el producto (GestEscolar, BrookAI).
 - [ ] Mike lo revisa en su móvil con un enlace de previsualización de Vercel. Rama subida con su OK (20-11 y 22-11-2026).
-- [ ] Producción solo con su aprobación.
+- [x] Producción solo con su aprobación: **OK de Mike el 30-11-2026**. `web-v3` se integra en `main` sin commit de fusión. Para volver atrás: etiqueta `antes-rediseno` (`82c7196`).
 
 ## Resuelto (22-11-2026)
 - **Registro:** Mike fundó la empresa como **socio único**. Razón social: **Brooklyn Software and Systems SL** (en contratos). En la web el cargo sigue siendo "Fundador".
