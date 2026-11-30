@@ -42,7 +42,7 @@
 - [x] Listado de Trabajos: los cuatro casos primero y después el resto en su orden (incluidos el Marketplace, delivery y suite).
 - [x] Enlaces secundarios y detalles sin verde (verde solo en la acción principal).
 - [x] Capturas de la galería de GestEscolar (`gest1–5.png`, `Screenshot2.png`): el colegio y los alumnos son **ficticios** (Mike, 22-11-2026). Se quedan como están, con la etiqueta "Datos de demostración".
-- [ ] Crazy December, BKLN en Odoo y BrookAI: heredan el nuevo diseño. Su texto se revisa en la fase 3, junto con el resto.
+- [x] Crazy December, BKLN en Odoo y BrookAI: textos reescritos en lenguaje de cliente en ES, EN y FR; Mike los aprobó y se publicaron el 30-11-2026. Odoo va en presente porque sigue activo. BrookAI: "ya atiende a los clientes de una tienda de ropa", sin nombrarla. Después del 26-12, actualizar Crazy December con cifras si el cliente lo permite.
 - [x] (fase 3) Revisar "instalación en un clic" de GestEscolar (la ficha dice "en menos de cinco minutos").
 
 ### Fase 3 — Resto de páginas (hecha el 20-11-2026, pendiente de revisión de Mike)
