@@ -296,6 +296,7 @@ export const en: Dictionary = {
     card: { more: 'See the case' },
     detail: {
       back: 'Back to projects',
+      metaTitle: '{title}: case study',
       project: 'The project',
       image: '{title} — image {n}',
       similarTitle: 'Need something similar?',

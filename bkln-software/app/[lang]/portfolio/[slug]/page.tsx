@@ -26,9 +26,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LangSlugParams): Promise<Metadata> {
   const lang = await localeFromParams(params)
   const { slug } = await params
-  const project = getContent(lang).projects.find((p) => p.slug === slug)
+  const { projects, products } = getContent(lang)
+  const project = projects.find((p) => p.slug === slug)
   if (!project) return {}
-  return pageMetadata({ lang, title: project.title, description: project.description, path: `/portfolio/${project.slug}`, image: project.image || undefined })
+  // Si hay un producto con el mismo nombre (GestEscolar, BrookAI), el caso lleva "caso de estudio" para no repetir título
+  const title = products.some((p) => p.title === project.title)
+    ? fmt(getDictionary(lang).portfolio.detail.metaTitle, { title: project.title })
+    : project.title
+  return pageMetadata({ lang, title, description: project.description, path: `/portfolio/${project.slug}`, image: project.image || undefined })
 }
 
 const isStockImage = (src: string) => !src || /^\/(course|project|product|service|blog)-/.test(src)

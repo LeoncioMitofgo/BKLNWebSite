@@ -295,6 +295,7 @@ export const es = {
     card: { more: 'Ver el caso' },
     detail: {
       back: 'Volver a proyectos',
+      metaTitle: '{title}: caso de estudio',
       project: 'El proyecto',
       image: '{title} — imagen {n}',
       similarTitle: '¿Necesitas algo parecido?',
