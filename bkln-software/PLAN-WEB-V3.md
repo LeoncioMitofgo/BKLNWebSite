@@ -43,7 +43,7 @@
 - [x] Enlaces secundarios y detalles sin verde (verde solo en la acción principal).
 - [x] Capturas de la galería de GestEscolar (`gest1–5.png`, `Screenshot2.png`): el colegio y los alumnos son **ficticios** (Mike, 22-11-2026). Se quedan como están, con la etiqueta "Datos de demostración".
 - [ ] Crazy December, BKLN en Odoo y BrookAI: heredan el nuevo diseño. Su texto se revisa en la fase 3, junto con el resto.
-- [ ] Revisar "instalación en un clic" de GestEscolar (la ficha dice "en menos de cinco minutos").
+- [x] (fase 3) Revisar "instalación en un clic" de GestEscolar (la ficha dice "en menos de cinco minutos").
 
 ### Fase 3 — Resto de páginas (hecha el 20-11-2026, pendiente de revisión de Mike)
 - [x] Nosotros en ES, EN y FR:
@@ -70,7 +70,7 @@
   - Ojo: Edge sin ventana en Windows no baja de ~500 px de ancho, así que las capturas directas a 390 salen cortadas.
   - Títulos repetidos entre el caso y el producto (GestEscolar, BrookAI): resuelto el 30-11-2026. El caso pasa a "{nombre}: caso de estudio" cuando un producto se llama igual.
 - [x] Cursos (30-11-2026). Siguen fuera de la cabecera, a propósito: la cabecera es para quien contrata. Mike eligió la opción A: enlace "Cursos y libros interactivos gratuitos" en el bloque "También" de la portada (ES, EN y FR).
-- [ ] Mike lo revisa en su móvil con un enlace de previsualización de Vercel. Rama subida con su OK (20-11 y 22-11-2026).
+- [x] Mike lo revisa y da el OK (30-11-2026). Sitemap reenviado por Mike en Search Console el mismo día. Rama subida con su OK (20-11 y 22-11-2026).
 - [x] Producción solo con su aprobación: **OK de Mike el 30-11-2026**. `web-v3` se integra en `main` sin commit de fusión. Para volver atrás: etiqueta `antes-rediseno` (`82c7196`).
 
 ## Resuelto (22-11-2026)
