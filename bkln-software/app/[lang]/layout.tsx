@@ -111,16 +111,12 @@ export default async function RootLayout({ children, params }: LayoutParams & { 
       name: company.founder.name,
       // Nunca "CEO": el cargo público es "Fundador" (decisión de Mike, 20-11-2026).
       jobTitle: 'Founder',
-      sameAs: [company.founder.linkedin],
+      sameAs: [company.founder.linkedin, company.founder.github],
     },
     areaServed: t.meta.areaServed,
     knowsAbout: t.meta.knowsAbout,
     availableLanguage: ['es', 'en', 'fr'],
-    sameAs: [
-      'https://github.com/LeoncioMitofgo',
-      'https://linkedin.com/company/bkln-software-systems',
-      company.mapsUrl,
-    ],
+    sameAs: ['https://linkedin.com/company/bkln-software-systems', company.mapsUrl],
   }
 
   return (

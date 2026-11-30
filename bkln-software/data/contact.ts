@@ -12,6 +12,7 @@ export const company = {
   founder: {
     name: 'Leoncio Felipe Mitogo Edjang Obono',
     linkedin: 'https://www.linkedin.com/in/leoncio-felipe-mitogo-edjang-obono-362627420',
+    github: 'https://github.com/LeoncioMitofgo',
   },
   /** Hora de Malabo (WAT, UTC+1). */
   openingHours: [

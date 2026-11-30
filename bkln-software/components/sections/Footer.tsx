@@ -8,10 +8,9 @@ import { localizePath } from '@/i18n/routes'
 const SERVICES = ['desarrollo-web', 'apps-moviles', 'sistemas-de-gestion', 'erp-odoo-sap', 'ia-y-automatizacion', 'consultoria-y-formacion'] as const
 const COMPANY = ['portfolio', 'productos', 'nosotros', 'blog', 'cursos'] as const
 
-const socialLinks = [
-  { href: 'https://linkedin.com/company/bkln-software-systems', label: 'LinkedIn' },
-  { href: 'https://github.com/LeoncioMitofgo', label: 'GitHub' },
-]
+// Solo perfiles de la empresa. El GitHub personal de Mike va en el fundador (JSON-LD);
+// el de la empresa (github.com/bkln-software) se añadirá cuando sea una organización con contenido público.
+const socialLinks = [{ href: 'https://linkedin.com/company/bkln-software-systems', label: 'LinkedIn' }]
 
 interface FooterProps {
   lang: Locale
