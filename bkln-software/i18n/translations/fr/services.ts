@@ -368,33 +368,35 @@ export const services: Record<string, ServiceText> = {
   },
   'consultoria-y-formacion': {
     title: 'Conseil et formation',
-    description: 'Un deuxième avis avant d’investir, un audit technique de ce que vous avez déjà et des formations pour que votre équipe tire le meilleur parti de la technologie.',
+    description: 'Un deuxième avis avant d’investir, un audit technique de ce que vous avez déjà et de la formation : des cours pour votre équipe ou pour vous, y compris pour préparer une certification.',
     longDescription:
-      'Parfois, vous n’avez pas besoin que nous construisions quoi que ce soit, mais de quelqu’un d’expérimenté qui vous dise si vous êtes sur la bonne voie. Nous analysons le devis d’un autre prestataire avant que vous signiez, nous auditons un site ou une application que vous avez déjà, ou nous vous aidons à choisir la technologie adaptée à votre projet.\n\nNous formons aussi des équipes : le personnel qui va utiliser un nouveau système ou des développeurs qui veulent améliorer leurs pratiques. Nous partons des mêmes projets réels que ceux que nous construisons pour nos clients.',
+      'Parfois, vous n’avez pas besoin que nous construisions quoi que ce soit, mais de quelqu’un d’expérimenté qui vous dise si vous êtes sur la bonne voie. Nous analysons le devis d’un autre prestataire avant que vous signiez, nous auditons un site ou une application que vous avez déjà, ou nous vous aidons à choisir la technologie adaptée à votre projet.\n\nNous formons et accompagnons aussi : le personnel qui va utiliser un nouveau système, les développeurs qui veulent améliorer leurs pratiques et ceux qui préparent une certification, comme celle d’Odoo 19. Nous partons de nos livres gratuits et des projets réels que nous construisons : nous expliquons, nous pratiquons avec vous et nous répondons à vos questions jusqu’à ce que vous maîtrisiez le sujet.\n\nLes cours peuvent être individuels ou pour une équipe, en ligne ou en présentiel, dans vos locaux ou dans nos bureaux de Banapa (Malabo). Le prix dépend du nombre d’heures et se fixe avec vous.',
     forWho: [
       'Vous avez le devis d’un autre prestataire et ne savez pas s’il est raisonnable.',
       'Vous allez investir dans un projet numérique et voulez prendre les bonnes décisions avant de commencer.',
       'Votre site ou votre application connaît des pannes et vous voulez savoir pourquoi.',
       'Votre équipe a besoin d’être formée pour tirer parti d’un outil ou progresser en développement.',
+      'Vous préparez une certification, comme celle d’Odoo, et voulez être guidé.',
     ],
     examples: [
       { title: 'Deuxième avis sur un devis', description: 'Nous examinons le périmètre, le prix, les délais et les conditions d’une proposition avant que vous la signiez.' },
       { title: 'Audit technique', description: 'Sécurité, performances, qualité du code et risques d’un site ou d’une application existants, avec un rapport hiérarchisé.' },
       { title: 'Cadrage de projet', description: 'Nous vous aidons à définir le périmètre, les priorités et la technologie avant de demander des devis.' },
-      { title: 'Formation des équipes', description: 'Des sessions pratiques pour le personnel qui utilisera un système ou pour des équipes de développement.' },
+      { title: 'Formation des équipes', description: 'Des sessions pratiques pour le personnel qui utilisera un système ou pour des équipes de développement, dans vos locaux, dans les nôtres ou en ligne.' },
+      { title: 'Préparation aux certifications', description: 'Des cours et une pratique guidée pour l’examen Odoo 19, avec notre livre gratuit, des examens blancs et des réponses à vos questions, pour une personne ou pour une équipe.' },
     ],
     deliverables: [
       'Rapport avec constats et recommandations',
       'Plan d’action hiérarchisé',
-      'Sessions de formation en présentiel ou à distance',
+      'Cours individuels ou pour une équipe, en présentiel ou en ligne',
       'Suivi ultérieur (en option)',
     ],
     pricingFactors: [
       'Revue ponctuelle ou accompagnement continu',
       'Taille du système ou du projet à examiner',
-      'Nombre de sessions ou de semaines',
+      'Nombre d’heures ou de sessions',
       'Rapport écrit ou sessions uniquement',
-      'En présentiel ou à distance',
+      'En ligne ou en présentiel, dans vos locaux ou dans les nôtres',
       'Nombre de personnes à former',
     ],
     timeline: '1 à 8 semaines selon le périmètre',
@@ -405,7 +407,15 @@ export const services: Record<string, ServiceText> = {
       },
       {
         question: 'La formation se fait-elle en présentiel ?',
-        answer: 'À Malabo, elle peut se faire en présentiel ; nous la proposons aussi à distance.',
+        answer: 'Comme vous préférez : dans vos locaux, dans nos bureaux de Banapa (Malabo) ou en ligne.',
+      },
+      {
+        question: 'Combien coûte une formation ou un cours ?',
+        answer: 'Cela dépend du nombre d’heures et de personnes. Nous vous proposons un plan selon vos besoins et convenons du prix avec vous.',
+      },
+      {
+        question: 'Pouvez-vous m’aider à préparer la certification Odoo ?',
+        answer: 'Oui. Le livre est gratuit et suffit pour se préparer seul ; si vous préférez être accompagné, nous donnons des cours avec de la pratique sur une base de test et des examens blancs jusqu’à l’examen.',
       },
       {
         question: 'Formez-vous des développeurs ?',
@@ -482,6 +492,10 @@ export const services: Record<string, ServiceText> = {
       {
         question: 'Nous utilisons déjà SAP. Que pouvez-vous faire ?',
         answer: 'Des développements ABAP (programmes, rapports, formulaires et extensions), des intégrations avec d’autres applications via OData, BAPI/RFC ou IDoc, et des écrans Fiori. Nous travaillons dans votre environnement de développement et passons les modifications en production selon votre procédure.',
+      },
+      {
+        question: 'Pouvez-vous préparer notre équipe à la certification Odoo ?',
+        answer: 'Oui. En plus de la formation par profil liée au déploiement, nous donnons des cours pour l’examen Odoo 19 Functional Certification, avec notre livre gratuit et des examens blancs, en ligne ou dans vos locaux.',
       },
     ],
   },

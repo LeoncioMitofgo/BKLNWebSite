@@ -368,33 +368,35 @@ export const services: Record<string, ServiceText> = {
   },
   'consultoria-y-formacion': {
     title: 'Consulting and training',
-    description: 'A second opinion before you invest, a technical review of what you already have and training so your team works better with technology.',
+    description: 'A second opinion before you invest, a technical review of what you already have, and training: classes for your team or for you, including preparation for a certification.',
     longDescription:
-      'Sometimes you don’t need us to build anything, but someone experienced to tell you whether you’re on the right track. We review another provider’s quote before you sign, audit a website or app you already have, or help you decide which technology suits your project.\n\nWe also train teams: staff who are going to use a new system or developers who want to improve their practices. We start from the same real projects we build for our clients.',
+      'Sometimes you don’t need us to build anything, but someone experienced to tell you whether you’re on the right track. We review another provider’s quote before you sign, audit a website or app you already have, or help you decide which technology suits your project.\n\nWe also train and support people: staff who will use a new system, developers who want to improve their practices and anyone preparing for a certification, such as Odoo 19. We start from our free books and the real projects we build: we explain, practise with you and answer your questions until you master it.\n\nClasses can be for one person or for a team, online or in person, at your premises or at our office in Banapa (Malabo). The price depends on the hours and we agree it with you.',
     forWho: [
       'You have a quote from another provider and don’t know whether it’s reasonable.',
       'You’re about to invest in a digital project and want to make the right decisions before starting.',
       'Your website or app keeps failing and you want to know why.',
       'Your team needs training to make the most of a tool or to grow as developers.',
+      'You’re preparing for a certification, such as Odoo’s, and want someone to guide you.',
     ],
     examples: [
       { title: 'Second opinion on quotes', description: 'We review the scope, price, timelines and terms of a proposal before you sign it.' },
       { title: 'Technical audit', description: 'Security, performance, code quality and risks of an existing website or app, with a prioritised report.' },
       { title: 'Project planning', description: 'We help you define scope, priorities and technology before you request quotes.' },
-      { title: 'Team training', description: 'Hands-on sessions for staff who will use a system or for development teams.' },
+      { title: 'Team training', description: 'Hands-on sessions for staff who will use a system or for development teams, at your premises, at ours or online.' },
+      { title: 'Certification preparation', description: 'Classes and guided practice for the Odoo 19 exam, with our free book, mock exams and answers to your questions, for one person or for a team.' },
     ],
     deliverables: [
       'Report with findings and recommendations',
       'Prioritised action plan',
-      'Training sessions in person or remotely',
+      'Classes for one person or a team, in person or online',
       'Follow-up afterwards (optional)',
     ],
     pricingFactors: [
       'One-off review or ongoing support',
       'Size of the system or project to review',
-      'Number of sessions or weeks',
+      'Number of hours or sessions',
       'Written report or sessions only',
-      'In person or remote',
+      'Online or in person, at your premises or ours',
       'Number of people to train',
     ],
     timeline: '1 to 8 weeks depending on scope',
@@ -405,7 +407,15 @@ export const services: Record<string, ServiceText> = {
       },
       {
         question: 'Is the training in person?',
-        answer: 'In Malabo it can be in person; we also run it remotely.',
+        answer: 'As you prefer: at your premises, at our office in Banapa (Malabo) or online.',
+      },
+      {
+        question: 'How much does a training session or class cost?',
+        answer: 'It depends on the hours and the number of people. We propose a plan based on what you need and agree the price with you.',
+      },
+      {
+        question: 'Can you help me prepare for the Odoo certification?',
+        answer: 'Yes. The book is free and enough to prepare on your own; if you’d rather have support, we run classes with practice on a test database and mock exams up to the exam.',
       },
       {
         question: 'Do you train developers?',
@@ -482,6 +492,10 @@ export const services: Record<string, ServiceText> = {
       {
         question: 'We already use SAP. What can you do?',
         answer: 'ABAP developments (programs, reports, forms and enhancements), integrations with other applications through OData, BAPI/RFC or IDoc, and Fiori screens. We work in your development environment and move changes to production following your procedure.',
+      },
+      {
+        question: 'Can you prepare our team for the Odoo certification?',
+        answer: 'Yes. Besides the role-based training that comes with the implementation, we run classes for the Odoo 19 Functional Certification exam, with our free book and mock exams, online or at your premises.',
       },
     ],
   },

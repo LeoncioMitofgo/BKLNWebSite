@@ -1,11 +1,14 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, BookOpen, Clock, Users, CheckCircle, Languages } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Clock, Users, CheckCircle, Languages } from 'lucide-react'
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/metadata'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { ExternalButton } from '@/components/ui/ButtonLink'
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
+import { waLink } from '@/data/contact'
 import { publishedCourses } from '@/data/content'
 import { getContent } from '@/i18n/content'
 import { getDictionary } from '@/i18n/dictionaries'
@@ -30,6 +33,7 @@ export default async function CoursePage({ params }: LangSlugParams) {
   const { slug } = await params
   const t = getDictionary(lang).courses
   const d = t.detail
+  const wa = getDictionary(lang).whatsapp
   const course = getContent(lang).courses.find((c) => c.slug === slug)
   if (!course) notFound()
 
@@ -143,6 +147,20 @@ export default async function CoursePage({ params }: LangSlugParams) {
           <a href={course.bookUrl} target="_blank" rel="noopener noreferrer">
             <Button>{d.start} <BookOpen size={15} /></Button>
           </a>
+        </div>
+
+        {/* Acompañamiento de pago: clases para una persona o un equipo, según horas */}
+        <div className="mt-6 rounded-lg border border-white/10 bg-bg-surface p-6">
+          <p className="mb-2 font-semibold text-text-primary">{d.tutorTitle}</p>
+          <p className="mb-5 text-sm leading-relaxed text-text-secondary">{d.tutorText}</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <ExternalButton href={waLink(fmt(wa.course, { title: course.title }))} variant="outline">
+              <WhatsAppIcon size={16} /> {d.tutorCta}
+            </ExternalButton>
+            <Link href={localizePath(lang, '/servicios/consultoria-y-formacion')} className="inline-flex items-center gap-2 border-b border-white/25 pb-0.5 text-sm font-semibold transition-colors hover:border-text-primary">
+              {d.tutorTeams} <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
       </div>
     </div>
