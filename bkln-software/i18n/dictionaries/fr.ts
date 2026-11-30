@@ -172,6 +172,7 @@ export const fr: Dictionary = {
     also: [
       { label: 'Assistant IA pour votre site', path: '/productos/brookai' },
       { label: 'BKLN sur Odoo (démo)', path: '/portfolio/bkln-en-odoo' },
+      { label: 'Cours et livres interactifs gratuits', path: '/cursos' },
       { label: 'Plateforme pour une communauté d’étudiants à l’étranger', path: '' },
     ],
     servicesTitle: 'Ce que nous faisons',

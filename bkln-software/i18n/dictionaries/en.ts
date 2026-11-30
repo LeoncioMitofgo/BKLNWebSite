@@ -172,6 +172,7 @@ export const en: Dictionary = {
     also: [
       { label: 'AI assistant for your website', path: '/productos/brookai' },
       { label: 'BKLN on Odoo (demo)', path: '/portfolio/bkln-en-odoo' },
+      { label: 'Free courses and interactive books', path: '/cursos' },
       { label: 'Platform for a community of students abroad', path: '' },
     ],
     servicesTitle: 'What we do',

@@ -171,6 +171,7 @@ export const es = {
     also: [
       { label: 'Asistente con IA para tu web', path: '/productos/brookai' },
       { label: 'BKLN en Odoo (demo)', path: '/portfolio/bkln-en-odoo' },
+      { label: 'Cursos y libros interactivos gratuitos', path: '/cursos' },
       { label: 'Plataforma para una comunidad de estudiantes en el extranjero', path: '' },
     ],
     servicesTitle: 'Qué hacemos',
