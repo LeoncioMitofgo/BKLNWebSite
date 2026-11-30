@@ -5,7 +5,10 @@ export const company = {
   brandName: 'BKLN Software & Systems',
   foundingYear: 2024,
   address: { area: 'Banapa', city: 'Malabo', region: 'Bioko Norte', countryCode: 'GQ' },
-  mapsUrl: 'https://maps.app.goo.gl/bkzwoj4cZEknCBhAA',
+  /** Ficha del Perfil de Empresa de Google (CID estable; antes era un enlace de "cómo llegar"). */
+  mapsUrl: 'https://www.google.com/maps?cid=3354028330135923332',
+  /** Coordenadas de la ficha de Maps (Banapa). */
+  geo: { latitude: 3.7291196, longitude: 8.7668963 },
   founder: {
     name: 'Leoncio Felipe Mitogo Edjang Obono',
     linkedin: 'https://www.linkedin.com/in/leoncio-felipe-mitogo-edjang-obono-362627420',

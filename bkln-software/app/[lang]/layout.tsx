@@ -98,6 +98,7 @@ export default async function RootLayout({ children, params }: LayoutParams & { 
       addressCountry: company.address.countryCode,
     },
     hasMap: company.mapsUrl,
+    geo: { '@type': 'GeoCoordinates', latitude: company.geo.latitude, longitude: company.geo.longitude },
     openingHoursSpecification: company.openingHours.map((h) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: h.days,
@@ -118,6 +119,7 @@ export default async function RootLayout({ children, params }: LayoutParams & { 
     sameAs: [
       'https://github.com/LeoncioMitofgo',
       'https://linkedin.com/company/bkln-software-systems',
+      company.mapsUrl,
     ],
   }
 
