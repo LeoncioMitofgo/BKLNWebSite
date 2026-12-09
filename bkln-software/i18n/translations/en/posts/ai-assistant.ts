@@ -26,7 +26,7 @@ That’s why an assistant is only as good as the information you give it. If you
 ## Where it can answer
 
 - **WhatsApp.** That’s where your customers are. To connect an assistant you need Meta’s WhatsApp Business platform (the API), not the regular phone app. Bear in mind that a dedicated number is normally used, that Meta may ask you to verify your business and that it charges for some messages, especially those your business sends without the customer having written first. Also, if a customer hasn’t written to you in more than 24 hours, you can only contact them using message templates approved by Meta.
-- **Your website’s chat.** A conversation window on your page, like the one at the bottom right of this one.
+- **Your website’s chat.** A conversation window in a corner of your page.
 - **Email.** It can read what arrives at an address, answer the simple messages and leave the rest sorted for you.
 - **Other channels**, such as Messenger or Instagram, can be added with a bit more integration work.
 
@@ -78,9 +78,7 @@ A tip: keep the professional and the personal clearly separate. Only give it inf
 
 ## How we do it at BKLN
 
-BrookAI is our assistant for businesses. It answers only with the documents you upload (catalogues, manuals, FAQs, price lists), works on your website with a code snippet and on WhatsApp Business, and hands the conversation over to a person when it doesn’t know the answer. From its dashboard you upload documents, set its name and tone, review the history and see which questions it couldn’t answer. Connections to your email, your calendar or your ordering system are custom-built, depending on what you need.
-
-You can try an assistant like this right now: the chat on this website works this way and only answers with information about BKLN.`,
+BrookAI is our assistant for businesses. It answers only with the documents you upload (catalogues, manuals, FAQs, price lists), works on your website with a code snippet and on WhatsApp Business, and hands the conversation over to a person when it doesn’t know the answer. From its dashboard you upload documents, set its name and tone, review the history and see which questions it couldn’t answer. Connections to your email, your calendar or your ordering system are custom-built, depending on what you need.`,
   author: {
     name: 'BKLN Software',
     avatar: '',

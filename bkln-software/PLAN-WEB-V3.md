@@ -73,6 +73,23 @@
 - [x] Mike lo revisa y da el OK (30-11-2026). Sitemap reenviado por Mike en Search Console el mismo día. Rama subida con su OK (20-11 y 22-11-2026).
 - [x] Producción solo con su aprobación: **OK de Mike el 30-11-2026**. `web-v3` se integra en `main` sin commit de fusión. Para volver atrás: etiqueta `antes-rediseno` (`82c7196`).
 
+## Resuelto (09-12-2026): revisión de contenido obsoleto
+Mike pidió revisar si había guías o artículos desactualizados. Las 8 guías de octubre y noviembre siguen al día. Publicado directamente en producción con su OK, sin vista previa.
+- **Chat:** Mike lo recuperará en las próximas semanas. Mientras tanto, en "Un asistente con IA que atiende por ti…" (ES, EN y FR) se han hecho dos cambios. "como la que tienes abajo a la derecha en esta" pasa a ser "en una esquina de tu página", y se quita el cierre "Puedes probar ahora mismo un asistente de este tipo: el chat de esta web funciona así y solo responde con información de BKLN." **Cuando vuelva el chat, recuperar las dos frases.**
+- **BrookAI** sigue en uso en la tienda de ropa (Mike): el texto se queda.
+- **Marketplace:** no está abierto oficialmente. bklnmarketplace.com se puede probar, con datos ficticios y avisos. Se quedan el estado "En desarrollo" y el futuro del artículo ("antes de abrirla al público la probaremos…").
+- **"Supabase en producción"** (ES, EN y FR):
+  - Límites del plan gratuito revisados: 5 GB de transferencia (antes decía 2 GB) y dos proyectos activos. Pro desde 25 $, con 250 GB.
+  - Proyectos reales (despacho, BrookAI, Pasa, Marketplace y los formularios de la web) en lugar de "plataforma de citas" y "gestión escolar". GestEscolar usa SQLite.
+  - RLS con `TO authenticated` y `(SELECT auth.uid())`. El trigger lleva `SET search_path = ''`.
+- **"Python para automatización"** (ES, EN y FR): la espera se duplica de verdad en el código, los ejemplos llevan sus imports, "informe" en vez de "reporte" y sin guiones largos.
+- **Campo nuevo `updatedAt` en `BlogPost`:** muestra "actualizado el …" junto a la fecha y alimenta `dateModified` en el JSON-LD y `lastModified` en el sitemap. Puesto a 2026-12-09 en los dos artículos del Taller.
+- **Para vigilar:**
+  - El banner de Odoo/SAP caduca el 31-12-2026. Desde el 1 de enero no sale nada si no se pone otro.
+  - El libro de Odoo 19, cuando Odoo pase el examen a la versión 20. A 09-12-2026 sigue siendo el de la 19.
+  - "Odoo todavía no trae las nóminas de Guinea Ecuatorial" (guía del ERP), en cada versión nueva.
+  - Crazy December, después del 26-12 (ya anotado en la fase 2).
+
 ## Resuelto (22-11-2026)
 - **Registro:** Mike fundó la empresa como **socio único**. Razón social: **Brooklyn Software and Systems SL** (en contratos). En la web el cargo sigue siendo "Fundador".
 - **Equipo:** BKLN es ya un equipo, pero **el número de personas no se publica** (decisión de Mike). La ficha del fundador abre con "Dirige el equipo de BKLN y responde personalmente…" (ES, EN y FR). Las cifras de Nosotros siguen siendo tres. Sin `numberOfEmployees` en el JSON-LD.

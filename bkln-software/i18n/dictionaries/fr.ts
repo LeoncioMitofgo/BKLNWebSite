@@ -338,6 +338,7 @@ export const fr: Dictionary = {
       shareText: 'Partagez-le avec quelqu’un qui pense à digitaliser son entreprise.',
       share: 'Partager sur WhatsApp',
       related: 'Articles associés',
+      updated: 'mis à jour le {date}',
     },
   },
   courses: {

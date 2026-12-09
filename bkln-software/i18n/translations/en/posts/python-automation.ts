@@ -2,7 +2,7 @@ import type { PostText } from '../../../content'
 
 export const post: PostText = {
   title: 'Python for automation: real cases we have solved',
-  excerpt: 'Not theory — concrete examples of Python scripts we use in production: scraping with robust error handling, automated reports and bots that run unsupervised.',
+  excerpt: 'No theory: concrete examples of Python scripts we use in production. Data extraction that survives errors, reports that build themselves and a monitor that raises the alarm with nobody watching.',
   content: `## Why Python for automation
 
 There is a reason Python is the automation language par excellence: the distance between “I have an idea” and “this works” is remarkably short.
@@ -11,7 +11,7 @@ At BKLN we have used Python to solve tasks that used to take hours of manual wor
 
 ## Case 1: Fault-tolerant data extraction
 
-The first script we built for a client was a data extractor for web portals. The classic scraping problem isn’t getting the data — it’s the script failing at 2 a.m. because a page took too long or changed its structure.
+The first script we built for a client was a data extractor for web portals. The classic scraping problem isn’t getting the data; it’s the script failing at 2 a.m. because a page took too long or changed its structure.
 
 The solution was an extractor with automatic retries and detailed logging:
 
@@ -39,20 +39,25 @@ def fetch_with_retry(url, max_retries=3, delay=2):
         except requests.RequestException as e:
             logging.warning(f"Attempt {attempt + 1} failed: {e}")
             if attempt < max_retries - 1:
-                time.sleep(delay * (attempt + 1))
+                time.sleep(delay * 2 ** attempt)  # 2 s, 4 s, 8 s...
     logging.error(f"All attempts failed for {url}")
     return None
 \`\`\`
 
-With this pattern, the script doesn’t die at the first error. It retries with an increasing wait, logs everything to a file and moves on to the next item. The client runs it every night with \`cron\` and has the data ready in the morning.
+With this pattern, the script doesn’t die at the first error. It retries with a wait that doubles each time, logs everything to a file and moves on to the next item. The client runs it every night with \`cron\` and has the data ready in the morning.
 
 ## Case 2: Automatic PDF report generation
 
-A client needed a weekly sales report that they used to prepare by hand in Excel — two hours of work every Monday. We automated it with Python + \`reportlab\`.
+A client needed a weekly sales report that they used to prepare by hand in Excel: two hours of work every Monday. We automated it with Python and \`reportlab\`.
 
 The key was separating the data logic from the presentation logic:
 
 \`\`\`python
+from io import BytesIO
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table
+
 def generate_report(data, period):
     buffer = BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=A4)
@@ -60,7 +65,7 @@ def generate_report(data, period):
 
     # Title
     styles = getSampleStyleSheet()
-    elements.append(Paragraph(f"Sales report — {period}", styles['Title']))
+    elements.append(Paragraph(f"Sales report: {period}", styles['Title']))
     elements.append(Spacer(1, 20))
 
     # Data table
@@ -69,22 +74,27 @@ def generate_report(data, period):
         table_data.append([row['product'], str(row['units']), f"{row['total']:,}"])
 
     table = Table(table_data, colWidths=[200, 80, 100])
-    table.setStyle(table_style())
+    table.setStyle(table_style())  # colours and borders, defined separately
     elements.append(table)
 
     doc.build(elements)
     return buffer.getvalue()
 \`\`\`
 
-The script runs on Mondays at 7:00 AM and emails the PDF automatically. The client doesn’t touch a thing.
+The script runs on Mondays at 7:00 and emails the PDF automatically. The client doesn’t touch a thing.
 
 ## Case 3: Uptime monitor with alerts
 
 For another client we built a monitor that checks every 5 minutes whether their application is responding correctly and sends a WhatsApp message if it detects a problem.
 
 \`\`\`python
-import schedule
+import logging
+import time
+
 import requests
+import schedule
+
+# alert() sends the WhatsApp warning; we leave it out here.
 
 def check_service(url, threshold_ms=2000):
     try:
@@ -109,7 +119,7 @@ while True:
     time.sleep(1)
 \`\`\`
 
-Simple, effective, with no unnecessary third-party dependencies.
+Simple and effective: two well-known libraries (requests and schedule) and nothing else.
 
 ## What these scripts have in common
 

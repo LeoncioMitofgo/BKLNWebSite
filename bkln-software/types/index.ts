@@ -120,6 +120,8 @@ export interface BlogPost {
   coverImage: string
   author: Author
   publishedAt: string
+  /** AAAA-MM-DD de la última revisión de fondo (datos, código). Se muestra junto a la fecha y va al JSON-LD y al sitemap. */
+  updatedAt?: string
   readTime: number
   tags: string[]
   relatedService?: string

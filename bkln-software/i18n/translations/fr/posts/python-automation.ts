@@ -2,7 +2,7 @@ import type { PostText } from '../../../content'
 
 export const post: PostText = {
   title: 'Python pour l’automatisation : des cas réels que nous avons résolus',
-  excerpt: 'Pas de théorie — des exemples concrets de scripts Python que nous utilisons en production : scraping avec une gestion d’erreurs robuste, automatisation de rapports et bots qui tournent sans supervision.',
+  excerpt: 'Pas de théorie : des exemples concrets de scripts Python que nous utilisons en production. Une extraction de données qui résiste aux erreurs, des rapports qui se font tout seuls et une surveillance qui alerte sans que personne ne regarde.',
   content: `## Pourquoi Python pour automatiser
 
 Il y a une raison pour laquelle Python est le langage d’automatisation par excellence : la distance entre « j’ai une idée » et « ça marche » est remarquablement courte.
@@ -11,7 +11,7 @@ Chez BKLN, nous avons résolu avec Python des tâches qui demandaient auparavant
 
 ## Cas 1 : extraction de données tolérante aux pannes
 
-Le premier script que nous avons construit pour un client était un extracteur de données de portails web. Le problème classique du scraping n’est pas d’obtenir les données — c’est que le script plante à 2 heures du matin parce qu’une page a mis trop de temps à répondre ou a changé de structure.
+Le premier script que nous avons construit pour un client était un extracteur de données de portails web. Le problème classique du scraping n’est pas d’obtenir les données, mais que le script plante à 2 heures du matin parce qu’une page a mis trop de temps à répondre ou a changé de structure.
 
 La solution a été un extracteur avec des tentatives automatiques et une journalisation détaillée :
 
@@ -39,20 +39,25 @@ def fetch_with_retry(url, max_retries=3, delay=2):
         except requests.RequestException as e:
             logging.warning(f"Tentative {attempt + 1} échouée : {e}")
             if attempt < max_retries - 1:
-                time.sleep(delay * (attempt + 1))
+                time.sleep(delay * 2 ** attempt)  # 2 s, 4 s, 8 s...
     logging.error(f"Toutes les tentatives ont échoué pour {url}")
     return None
 \`\`\`
 
-Avec ce modèle, le script ne s’arrête pas à la première erreur. Il réessaie avec une attente croissante, consigne tout dans un fichier de log et passe à l’élément suivant. Le client l’exécute chaque nuit avec \`cron\` et, le matin, les données sont prêtes.
+Avec ce modèle, le script ne s’arrête pas à la première erreur. Il réessaie avec une attente qui double à chaque fois, consigne tout dans un fichier de log et passe à l’élément suivant. Le client l’exécute chaque nuit avec \`cron\` et, le matin, les données sont prêtes.
 
 ## Cas 2 : génération automatique de rapports PDF
 
-Un client avait besoin d’un rapport de ventes hebdomadaire qu’il préparait auparavant à la main dans Excel — deux heures de travail chaque lundi. Nous l’avons automatisé avec Python + \`reportlab\`.
+Un client avait besoin d’un rapport de ventes hebdomadaire qu’il préparait auparavant à la main dans Excel : deux heures de travail chaque lundi. Nous l’avons automatisé avec Python et \`reportlab\`.
 
 La clé a été de séparer la logique des données de la logique de présentation :
 
 \`\`\`python
+from io import BytesIO
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table
+
 def generer_rapport(donnees, periode):
     buffer = BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=A4)
@@ -60,7 +65,7 @@ def generer_rapport(donnees, periode):
 
     # Titre
     styles = getSampleStyleSheet()
-    elements.append(Paragraph(f"Rapport des ventes — {periode}", styles['Title']))
+    elements.append(Paragraph(f"Rapport des ventes : {periode}", styles['Title']))
     elements.append(Spacer(1, 20))
 
     # Tableau de données
@@ -69,7 +74,7 @@ def generer_rapport(donnees, periode):
         donnees_tableau.append([ligne['produit'], str(ligne['unites']), f"{ligne['total']:,}"])
 
     tableau = Table(donnees_tableau, colWidths=[200, 80, 100])
-    tableau.setStyle(style_tableau())
+    tableau.setStyle(style_tableau())  # couleurs et bordures, définies à part
     elements.append(tableau)
 
     doc.build(elements)
@@ -83,8 +88,13 @@ Le script s’exécute le lundi à 7 h et envoie automatiquement le PDF par e-ma
 Pour un autre client, nous avons construit un outil qui vérifie toutes les 5 minutes que son application répond correctement et envoie un message WhatsApp s’il détecte un problème.
 
 \`\`\`python
-import schedule
+import logging
+import time
+
 import requests
+import schedule
+
+# alerter() envoie l’alerte par WhatsApp ; nous l’omettons ici.
 
 def verifier_service(url, seuil_ms=2000):
     try:
@@ -109,7 +119,7 @@ while True:
     time.sleep(1)
 \`\`\`
 
-Simple, efficace, sans dépendances tierces inutiles.
+Simple et efficace : deux bibliothèques très connues (requests et schedule), et rien de plus.
 
 ## Ce que ces scripts ont en commun
 

@@ -337,6 +337,7 @@ export const es = {
       shareText: 'Compártela con quien esté pensando en digitalizar su negocio.',
       share: 'Compartir por WhatsApp',
       related: 'Artículos relacionados',
+      updated: 'actualizado el {date}',
     },
   },
   courses: {

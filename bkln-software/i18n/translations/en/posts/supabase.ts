@@ -2,10 +2,10 @@ import type { PostText } from '../../../content'
 
 export const post: PostText = {
   title: 'Supabase in production: what nobody tells you',
-  excerpt: 'We run Supabase in several live projects. Here’s what we’ve learned: RLS done right, Realtime without memory leaks, multi-method auth and the real limits of the free plan.',
+  excerpt: 'We run Supabase in several live projects. Here’s what we’ve learned: RLS done right, Realtime without memory leaks, several sign-in methods with a single session and the real limits of the free plan.',
   content: `## Why we use Supabase
 
-At BKLN we run Supabase in production across several different projects: a C2C marketplace, a dating platform, a school management system and a corporate website with forms. It’s not a casual choice — it’s the tool that best balances productivity, control and cost for the kind of projects we build.
+At BKLN we use Supabase across several different projects: the management system of a law firm, BrookAI (our AI assistant), Pasa (our QR ticketing system), BKLN Marketplace and the forms on this website. It’s not a casual choice: it’s the tool that best balances productivity, control and cost for the kind of projects we build.
 
 But Supabase has nuances the documentation doesn’t always cover. Here’s what we’ve learned.
 
@@ -24,16 +24,20 @@ ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
 -- Users only see their own messages
 CREATE POLICY "users_see_their_messages"
 ON messages FOR SELECT
+TO authenticated
 USING (
-  auth.uid() = sender_id OR
-  auth.uid() = receiver_id
+  (SELECT auth.uid()) = sender_id OR
+  (SELECT auth.uid()) = receiver_id
 );
 
 -- Only the sender can insert
 CREATE POLICY "users_insert_their_messages"
 ON messages FOR INSERT
-WITH CHECK (auth.uid() = sender_id);
+TO authenticated
+WITH CHECK ((SELECT auth.uid()) = sender_id);
 \`\`\`
+
+Two details make a real difference. \`TO authenticated\` means the policy isn’t even evaluated for visitors who aren’t signed in. And writing \`(SELECT auth.uid())\` instead of a bare \`auth.uid()\` makes PostgreSQL work out the user once per query instead of once per row: on large tables, the speed difference is huge. The performance advisor in the Supabase dashboard warns you if you forget.
 
 The most common mistake: forgetting that RLS also applies to Realtime subscriptions. If you have a restrictive SELECT policy, your Realtime channel will only receive the changes that policy allows. That’s good for security, but it can be confusing if you don’t know it.
 
@@ -75,40 +79,47 @@ function cleanUp() {
 
 The rule: for every \`channel()\` you open, you need a \`removeChannel()\` once you no longer need it.
 
-## Multi-method auth without the complexity
+## Several sign-in methods, one session
 
-Supabase Auth supports email/password, magic links, OAuth (Google, GitHub, etc.) and SMS OTP. The trick is that they all share the same session — you don’t have to manage several authentication systems.
+Supabase Auth supports email and password, magic links, OAuth (Google, GitHub, etc.) and SMS codes. The trick is that they all share the same session: you don’t have to manage several authentication systems.
 
 What you do have to manage: the onboarding flow after the first login. With OAuth, the user arrives with an email but without the profile data you need. The pattern we use is a PostgreSQL trigger:
 
 \`\`\`sql
-CREATE OR REPLACE FUNCTION create_user_profile()
-RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION public.create_user_profile()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
 BEGIN
-  INSERT INTO profiles (id, email, created_at)
+  INSERT INTO public.profiles (id, email, created_at)
   VALUES (NEW.id, NEW.email, NOW())
   ON CONFLICT (id) DO NOTHING;
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 CREATE TRIGGER on_user_created
   AFTER INSERT ON auth.users
-  FOR EACH ROW EXECUTE FUNCTION create_user_profile();
+  FOR EACH ROW EXECUTE FUNCTION public.create_user_profile();
 \`\`\`
 
-That way, whatever the login method, a profile is always available immediately.
+That way, whatever the sign-in method, the user has a profile from the very first moment.
+
+Watch out for \`SET search_path = ''\`. A \`SECURITY DEFINER\` function runs with the privileges of whoever created it, not those of the user. If you don’t pin the search path, someone could trick it by creating a table with the same name in another schema. With an empty path, every table is written with its schema (\`public.profiles\`) and there’s no room for confusion. The Supabase security advisor flags functions that don’t do this.
 
 ## The real limits of the free plan
 
-Supabase’s free plan is generous for development and small projects, but it has limits worth knowing before you launch:
+Supabase’s free plan is generous for development and small projects, but it has limits worth knowing before you launch. These are the ones in place in December 2026:
 
-- **500 MB of database** — enough to start with, limiting if you store files or logs in the DB
-- **2 GB of bandwidth** — the easiest to hit if you serve images from Supabase Storage
-- **50,000 monthly active users** — hardly a problem at the beginning
-- **Projects paused** after 7 days of inactivity — this one really is annoying during development
+- **500 MB of database per project.** Enough to start with; it falls short if you store files or logs in the database.
+- **5 GB of egress a month**, database and files combined, across the whole organisation. It’s the easiest limit to hit if you serve images from Supabase Storage.
+- **50,000 monthly active users.** Hardly a problem at the beginning.
+- **Two active projects at most.**
+- **Projects are paused after a week of inactivity.** This one really is annoying during development.
 
-For production projects with real traffic, the Pro plan ($25/month) is the right option. But for an MVP, the free plan goes much further than it seems.
+For production projects with real traffic, the Pro plan (from $25 a month) is the right option: projects aren’t paused and egress goes up to 250 GB. But for a first version, the free plan goes much further than it seems. Supabase changes its limits from time to time, so check its [pricing page](https://supabase.com/pricing) before you decide.
 
 ## Our verdict after several projects
 
@@ -116,7 +127,7 @@ Supabase is the best option we know of for projects where you want a real Postgr
 
 The RLS learning curve is real, but it’s worth it. Once you understand it, it gives you a level of control over who accesses what that Firebase simply doesn’t have.
 
-Would we use it for a project with millions of users? It would depend on the case. For the projects we build — business applications, niche platforms, management systems — it’s exactly the tool we need.`,
+Would we use it for a project with millions of users? It would depend on the case. For the projects we build (business applications, niche platforms, management systems), it’s exactly the tool we need.`,
   author: {
     name: 'BKLN Software',
     avatar: '',

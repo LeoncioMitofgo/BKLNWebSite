@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/blog/${p.slug}`,
       changeFrequency: 'yearly',
       priority: 0.6,
-      lastModified: new Date(p.publishedAt),
+      lastModified: new Date(p.updatedAt ?? p.publishedAt),
     })),
   ]
 

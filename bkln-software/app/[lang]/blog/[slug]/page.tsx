@@ -58,6 +58,7 @@ export default async function BlogPostPage({ params }: LangSlugParams) {
     description: post.excerpt,
     image: `${siteUrl}${post.coverImage}`,
     datePublished: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     inLanguage: lang,
     mainEntityOfPage: postUrl,
     author: { '@type': 'Organization', name: siteName, url: siteUrl },
@@ -80,6 +81,7 @@ export default async function BlogPostPage({ params }: LangSlugParams) {
           <span className="font-semibold text-paper-muted">{t.blog.categories[post.category]}</span>
           {' · '}
           {formatDate(post.publishedAt, lang)}
+          {post.updatedAt && ` (${fmt(d.updated, { date: formatDate(post.updatedAt, lang) })})`}
           {' · '}
           {post.readTime} {t.common.readMinLong}
         </p>

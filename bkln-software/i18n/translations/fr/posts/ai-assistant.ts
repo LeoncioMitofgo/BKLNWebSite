@@ -26,7 +26,7 @@ C’est pourquoi un assistant ne vaut que par les informations que vous lui donn
 ## Où il peut répondre
 
 - **WhatsApp.** C’est là que sont vos clients. Pour y connecter un assistant, il faut la plateforme WhatsApp Business de Meta (l’API), pas l’application habituelle du téléphone. Sachez qu’on utilise normalement un numéro dédié, que Meta peut vous demander de vérifier votre entreprise et qu’il facture certains messages, surtout ceux que votre entreprise envoie sans que le client ait écrit d’abord. De plus, si le client ne vous a pas écrit depuis plus de 24 heures, vous ne pouvez le contacter qu’avec des modèles de messages approuvés par Meta.
-- **Le chat de votre site.** Une fenêtre de conversation sur votre page, comme celle qui se trouve en bas à droite de celle-ci.
+- **Le chat de votre site.** Une fenêtre de conversation dans un coin de votre page.
 - **L’e-mail.** Il peut lire ce qui arrive sur une adresse, répondre aux messages simples et vous laisser le reste classé.
 - **D’autres canaux**, comme Messenger ou Instagram, peuvent être ajoutés avec un peu plus de travail d’intégration.
 
@@ -78,9 +78,7 @@ Un conseil : séparez bien le professionnel du personnel. Ne lui donnez que les 
 
 ## Comment nous le faisons chez BKLN
 
-BrookAI est notre assistant pour les entreprises. Il répond uniquement avec les documents que vous lui fournissez (catalogues, manuels, questions fréquentes, listes de prix), fonctionne sur votre site avec un extrait de code et sur WhatsApp Business, et transmet la conversation à une personne quand il ne sait pas répondre. Depuis son tableau de bord, vous ajoutez des documents, réglez son nom et son ton, consultez l’historique et voyez à quelles questions il n’a pas su répondre. Les connexions avec votre messagerie, votre agenda ou votre système de commandes sont développées sur mesure, selon vos besoins.
-
-Vous pouvez essayer dès maintenant un assistant de ce type : le chat de ce site fonctionne ainsi et ne répond qu’avec des informations sur BKLN.`,
+BrookAI est notre assistant pour les entreprises. Il répond uniquement avec les documents que vous lui fournissez (catalogues, manuels, questions fréquentes, listes de prix), fonctionne sur votre site avec un extrait de code et sur WhatsApp Business, et transmet la conversation à une personne quand il ne sait pas répondre. Depuis son tableau de bord, vous ajoutez des documents, réglez son nom et son ton, consultez l’historique et voyez à quelles questions il n’a pas su répondre. Les connexions avec votre messagerie, votre agenda ou votre système de commandes sont développées sur mesure, selon vos besoins.`,
   author: {
     name: 'BKLN Software',
     avatar: '',

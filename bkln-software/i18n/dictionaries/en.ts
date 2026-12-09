@@ -338,6 +338,7 @@ export const en: Dictionary = {
       shareText: 'Share it with anyone thinking about digitising their business.',
       share: 'Share on WhatsApp',
       related: 'Related articles',
+      updated: 'updated {date}',
     },
   },
   courses: {

@@ -1747,7 +1747,7 @@ Por eso, un asistente es tan bueno como la información que le das. Si cambias u
 ## Dónde puede atender
 
 - **WhatsApp.** Es donde están tus clientes. Para conectar un asistente hace falta la plataforma de WhatsApp Business de Meta (la API), no la aplicación normal del móvil. Ten en cuenta que normalmente se usa un número dedicado, que Meta puede pedirte verificar tu empresa y que cobra por algunos mensajes, sobre todo los que tu negocio envía sin que el cliente haya escrito antes. Además, si el cliente lleva más de 24 horas sin escribirte, solo puedes contactarle con plantillas de mensaje aprobadas por Meta.
-- **El chat de tu web.** Una ventana de conversación en tu página, como la que tienes abajo a la derecha en esta.
+- **El chat de tu web.** Una ventana de conversación en una esquina de tu página.
 - **El correo.** Puede leer lo que llega a una dirección, responder lo sencillo y dejarte el resto clasificado.
 - **Otros canales**, como Messenger o Instagram, se pueden añadir con algo más de trabajo de integración.
 
@@ -1799,9 +1799,7 @@ Un consejo: separa bien lo profesional de lo personal. Dale solo la información
 
 ## Cómo lo hacemos en BKLN
 
-BrookAI es nuestro asistente para negocios. Responde solo con los documentos que tú le subes (catálogos, manuales, preguntas frecuentes, listas de precios), funciona en tu web con un fragmento de código y en WhatsApp Business, y pasa la conversación a una persona cuando no sabe responder. Desde su panel subes documentos, ajustas su nombre y su tono, revisas el historial y ves qué preguntas no supo contestar. Las conexiones con tu correo, tu calendario o tu sistema de pedidos las desarrollamos a medida, según lo que necesites.
-
-Puedes probar ahora mismo un asistente de este tipo: el chat de esta web funciona así y solo responde con información de BKLN.`,
+BrookAI es nuestro asistente para negocios. Responde solo con los documentos que tú le subes (catálogos, manuales, preguntas frecuentes, listas de precios), funciona en tu web con un fragmento de código y en WhatsApp Business, y pasa la conversación a una persona cuando no sabe responder. Desde su panel subes documentos, ajustas su nombre y su tono, revisas el historial y ves qué preguntas no supo contestar. Las conexiones con tu correo, tu calendario o tu sistema de pedidos las desarrollamos a medida, según lo que necesites.`,
     category: 'guias',
     relatedProduct: 'brookai',
     coverImage: '/project-ia.jpg',
@@ -2069,7 +2067,7 @@ Diseñamos webs para negocios pensadas primero para el móvil y para conexiones 
     id: '2',
     slug: 'python-automatizacion-casos-reales',
     title: 'Python para automatización: casos reales que hemos resuelto',
-    excerpt: 'No teoría — ejemplos concretos de scripts Python que usamos en producción: scraping con manejo de errores robusto, automatización de reportes y bots que funcionan sin supervisión.',
+    excerpt: 'Sin teoría: ejemplos concretos de scripts de Python que usamos en producción. Extracción de datos que aguanta los errores, informes que se hacen solos y un monitor que avisa sin que nadie lo vigile.',
     content: `## Por qué Python para automatizar
 
 Hay una razón por la que Python es el lenguaje de automatización por excelencia: la distancia entre "tengo una idea" y "esto funciona" es extraordinariamente corta.
@@ -2078,7 +2076,7 @@ En BKLN hemos resuelto con Python tareas que antes costaban horas de trabajo man
 
 ## Caso 1: Extracción de datos con tolerancia a fallos
 
-El primer script que construimos para un cliente era un extractor de datos de portales web. El problema clásico de scraping no es obtener los datos — es que el script falle a las 2 de la mañana porque una página tardó demasiado o cambió su estructura.
+El primer script que construimos para un cliente era un extractor de datos de portales web. El problema clásico de scraping no es obtener los datos, sino que el script falle a las 2 de la mañana porque una página tardó demasiado o cambió su estructura.
 
 La solución fue un extractor con reintentos automáticos y logging detallado:
 
@@ -2106,28 +2104,33 @@ def fetch_with_retry(url, max_retries=3, delay=2):
         except requests.RequestException as e:
             logging.warning(f"Intento {attempt + 1} fallido: {e}")
             if attempt < max_retries - 1:
-                time.sleep(delay * (attempt + 1))
+                time.sleep(delay * 2 ** attempt)  # 2 s, 4 s, 8 s...
     logging.error(f"Todos los intentos fallaron para {url}")
     return None
 \`\`\`
 
-Con este patrón, el script no muere al primer error. Reintenta con espera exponencial, registra todo en un archivo de log y continúa con el siguiente elemento. El cliente lo ejecuta cada noche con \`cron\` y a la mañana tiene los datos listos.
+Con este patrón, el script no muere al primer error. Reintenta con una espera que se duplica en cada intento, registra todo en un archivo de log y continúa con el siguiente elemento. El cliente lo ejecuta cada noche con \`cron\` y a la mañana tiene los datos listos.
 
-## Caso 2: Generación automática de reportes en PDF
+## Caso 2: Generación automática de informes en PDF
 
-Un cliente necesitaba un reporte semanal de ventas que antes preparaba manualmente en Excel — dos horas de trabajo cada lunes. Lo automatizamos con Python + \`reportlab\`.
+Un cliente necesitaba un informe semanal de ventas que antes preparaba a mano en Excel: dos horas de trabajo cada lunes. Lo automatizamos con Python y \`reportlab\`.
 
 La clave fue separar la lógica de datos de la lógica de presentación:
 
 \`\`\`python
-def generar_reporte(datos, periodo):
+from io import BytesIO
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table
+
+def generar_informe(datos, periodo):
     buffer = BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=A4)
     elementos = []
 
     # Título
     estilos = getSampleStyleSheet()
-    elementos.append(Paragraph(f"Reporte de ventas — {periodo}", estilos['Title']))
+    elementos.append(Paragraph(f"Informe de ventas: {periodo}", estilos['Title']))
     elementos.append(Spacer(1, 20))
 
     # Tabla de datos
@@ -2136,22 +2139,27 @@ def generar_reporte(datos, periodo):
         tabla_datos.append([fila['producto'], str(fila['unidades']), f"{fila['total']:,}"])
 
     tabla = Table(tabla_datos, colWidths=[200, 80, 100])
-    tabla.setStyle(tabla_estilo())
+    tabla.setStyle(tabla_estilo())  # colores y bordes, definidos aparte
     elementos.append(tabla)
 
     doc.build(elementos)
     return buffer.getvalue()
 \`\`\`
 
-El script se ejecuta los lunes a las 7:00 AM y envía el PDF por email automáticamente. El cliente no toca nada.
+El script se ejecuta los lunes a las 7:00 y envía el PDF por correo. El cliente no toca nada.
 
 ## Caso 3: Monitor de disponibilidad con alertas
 
 Para otro cliente construimos un monitor que comprueba cada 5 minutos si su aplicación responde correctamente y envía un mensaje de WhatsApp si detecta un problema.
 
 \`\`\`python
-import schedule
+import logging
+import time
+
 import requests
+import schedule
+
+# alertar() envía el aviso por WhatsApp; aquí lo omitimos.
 
 def comprobar_servicio(url, umbral_ms=2000):
     try:
@@ -2176,7 +2184,7 @@ while True:
     time.sleep(1)
 \`\`\`
 
-Simple, efectivo, sin dependencias de terceros innecesarias.
+Simple y efectivo: dos librerías muy conocidas (requests y schedule) y nada más.
 
 ## Lo que tienen en común estos scripts
 
@@ -2192,6 +2200,7 @@ La automatización no tiene que ser compleja para ser valiosa. A veces el mayor 
       bio: 'Equipo de desarrollo de BKLN Software & Systems.',
     },
     publishedAt: '2025-04-10',
+    updatedAt: '2026-12-09',
     readTime: 10,
     tags: ['Python', 'Automatización', 'Scraping', 'Scripts'],
   },
@@ -2199,10 +2208,10 @@ La automatización no tiene que ser compleja para ser valiosa. A veces el mayor 
     id: '3',
     slug: 'supabase-en-produccion-lo-que-nadie-cuenta',
     title: 'Supabase en producción: lo que nadie te cuenta',
-    excerpt: 'Llevamos Supabase en múltiples proyectos activos. Aquí va lo que aprendimos: RLS bien hecho, Realtime sin memory leaks, auth multi-método y los límites reales del plan gratuito.',
+    excerpt: 'Usamos Supabase en varios proyectos en marcha. Esto es lo que hemos aprendido: RLS bien hecho, Realtime sin fugas de memoria, varios métodos de acceso con una sola sesión y los límites reales del plan gratuito.',
     content: `## Por qué usamos Supabase
 
-En BKLN llevamos Supabase en producción en varios proyectos distintos: un marketplace C2C, una plataforma de citas, un sistema de gestión escolar y una web corporativa con formularios. No es una elección casual — es la herramienta que mejor equilibra productividad, control y coste para el tipo de proyectos que construimos.
+En BKLN usamos Supabase en varios proyectos distintos: el sistema de gestión de un despacho de abogados, BrookAI (nuestro asistente con IA), Pasa (nuestro sistema de entradas con QR), BKLN Marketplace y los formularios de esta web. No es una elección casual: es la herramienta que mejor equilibra productividad, control y coste para el tipo de proyectos que construimos.
 
 Pero Supabase tiene matices que la documentación no siempre cubre. Aquí va lo que hemos aprendido.
 
@@ -2221,20 +2230,24 @@ ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
 -- Los usuarios solo ven sus propios mensajes
 CREATE POLICY "usuarios_ven_sus_mensajes"
 ON messages FOR SELECT
+TO authenticated
 USING (
-  auth.uid() = sender_id OR
-  auth.uid() = receiver_id
+  (SELECT auth.uid()) = sender_id OR
+  (SELECT auth.uid()) = receiver_id
 );
 
 -- Solo el emisor puede insertar
 CREATE POLICY "usuarios_insertan_sus_mensajes"
 ON messages FOR INSERT
-WITH CHECK (auth.uid() = sender_id);
+TO authenticated
+WITH CHECK ((SELECT auth.uid()) = sender_id);
 \`\`\`
 
-El error más común: olvidar que RLS se aplica también a los Realtime subscriptions. Si tienes una política restrictiva en SELECT, tu canal de Realtime solo recibirá los cambios que esa política permite. Esto es bueno para seguridad, pero puede crear confusión si no lo sabes.
+Dos detalles que marcan la diferencia. \`TO authenticated\` hace que la política ni se evalúe para quien no ha iniciado sesión. Y escribir \`(SELECT auth.uid())\` en lugar de \`auth.uid()\` a secas hace que PostgreSQL calcule el usuario una sola vez por consulta y no una vez por fila: en tablas grandes, la diferencia de velocidad es enorme. El asesor de rendimiento del panel de Supabase avisa si se te olvida.
 
-## Realtime sin memory leaks
+El error más común: olvidar que RLS se aplica también a las suscripciones de Realtime. Si tienes una política restrictiva en SELECT, tu canal de Realtime solo recibirá los cambios que esa política permite. Esto es bueno para seguridad, pero puede crear confusión si no lo sabes.
+
+## Realtime sin fugas de memoria
 
 Supabase Realtime es potente pero requiere gestión manual de suscripciones. Si abres canales sin cerrarlos, acumulas conexiones que consumen recursos en cliente y servidor.
 
@@ -2272,40 +2285,47 @@ function limpiar() {
 
 La regla: por cada \`channel()\` que abres, tienes que tener un \`removeChannel()\` cuando ya no lo necesitas.
 
-## Auth multi-método sin complejidad
+## Varios métodos de acceso, una sola sesión
 
-Supabase Auth soporta email/contraseña, magic link, OAuth (Google, GitHub, etc.) y OTP por SMS. El truco es que todos comparten la misma sesión — no tienes que gestionar múltiples sistemas de autenticación.
+Supabase Auth admite correo y contraseña, enlace mágico, OAuth (Google, GitHub, etc.) y código por SMS. El truco es que todos comparten la misma sesión: no tienes que gestionar varios sistemas de autenticación.
 
 Lo que sí tienes que gestionar: el flujo de onboarding tras el primer login. Con OAuth, el usuario llega con email pero sin los datos de perfil que necesitas. El patrón que usamos es un trigger en PostgreSQL:
 
 \`\`\`sql
-CREATE OR REPLACE FUNCTION crear_perfil_usuario()
-RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION public.crear_perfil_usuario()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
 BEGIN
-  INSERT INTO perfiles (id, email, creado_en)
+  INSERT INTO public.perfiles (id, email, creado_en)
   VALUES (NEW.id, NEW.email, NOW())
   ON CONFLICT (id) DO NOTHING;
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 CREATE TRIGGER al_crear_usuario
   AFTER INSERT ON auth.users
-  FOR EACH ROW EXECUTE FUNCTION crear_perfil_usuario();
+  FOR EACH ROW EXECUTE FUNCTION public.crear_perfil_usuario();
 \`\`\`
 
-Así, independientemente del método de login, siempre tienes un perfil disponible inmediatamente.
+Así, entre por donde entre el usuario, siempre tiene su perfil desde el primer momento.
+
+Ojo con \`SET search_path = ''\`. Una función \`SECURITY DEFINER\` se ejecuta con los permisos de quien la creó, no con los del usuario. Si no fijas la ruta de búsqueda, alguien podría engañarla creando una tabla con el mismo nombre en otro esquema. Con la ruta vacía, cada tabla se escribe con su esquema (\`public.perfiles\`) y no hay confusión posible. El asesor de seguridad de Supabase marca las funciones que no lo hacen.
 
 ## Los límites reales del plan gratuito
 
-El plan gratuito de Supabase es generoso para desarrollo y proyectos pequeños, pero tiene límites que conviene conocer antes de lanzar:
+El plan gratuito de Supabase es generoso para desarrollo y proyectos pequeños, pero tiene límites que conviene conocer antes de lanzar. Estos son los de diciembre de 2026:
 
-- **500 MB de base de datos** — suficiente para empezar, limitante si guardas archivos o logs en la DB
-- **2 GB de ancho de banda** — el más fácil de alcanzar si sirves imágenes desde Supabase Storage
-- **50.000 usuarios activos mensuales** — difícilmente un problema al principio
-- **Proyectos en pausa** tras 7 días de inactividad — esto sí es molesto en desarrollo
+- **500 MB de base de datos por proyecto.** Suficiente para empezar; se queda corto si guardas archivos o registros en la base de datos.
+- **5 GB de transferencia al mes**, sumando la base de datos y los archivos, para toda la organización. Es el límite más fácil de alcanzar si sirves imágenes desde Supabase Storage.
+- **50.000 usuarios activos al mes.** Difícilmente un problema al principio.
+- **Dos proyectos activos como máximo.**
+- **Los proyectos se pausan tras una semana sin actividad.** Esto sí es molesto en desarrollo.
 
-Para proyectos en producción con tráfico real, el plan Pro (25$/mes) es la opción correcta. Pero para MVP, el plan gratuito da para mucho más de lo que parece.
+Para proyectos en producción con tráfico real, el plan Pro (desde 25 $ al mes) es la opción correcta: los proyectos no se pausan y la transferencia sube a 250 GB. Pero para una primera versión, el plan gratuito da para mucho más de lo que parece. Supabase cambia sus límites de vez en cuando, así que antes de decidir comprueba su [página de precios](https://supabase.com/pricing).
 
 ## Nuestra valoración después de varios proyectos
 
@@ -2313,7 +2333,7 @@ Supabase es la mejor opción que conocemos para proyectos donde quieres una base
 
 La curva de aprendizaje de RLS es real, pero vale la pena. Una vez que lo entiendes, te da un nivel de control sobre quién accede a qué que Firebase simplemente no tiene.
 
-¿Lo usaríamos para un proyecto de millones de usuarios? Dependería del caso. Para los proyectos que construimos — aplicaciones de negocio, plataformas de nicho, sistemas de gestión — es exactamente la herramienta que necesitamos.`,
+¿Lo usaríamos para un proyecto de millones de usuarios? Dependería del caso. Para los proyectos que construimos (aplicaciones de negocio, plataformas de nicho, sistemas de gestión), es exactamente la herramienta que necesitamos.`,
     category: 'taller',
     relatedService: 'desarrollo-web',
     coverImage: '/course-sql.jpg',
@@ -2323,7 +2343,8 @@ La curva de aprendizaje de RLS es real, pero vale la pena. Una vez que lo entien
       bio: 'Equipo de desarrollo de BKLN Software & Systems.',
     },
     publishedAt: '2025-05-12',
-    readTime: 11,
+    updatedAt: '2026-12-09',
+    readTime: 12,
     tags: ['Supabase', 'PostgreSQL', 'RLS', 'Realtime', 'Auth'],
   },
 ]
