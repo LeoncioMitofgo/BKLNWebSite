@@ -3,26 +3,6 @@
 // Cargado por print.html (window.__PRINT_MODE = true ya activado)
 // =============================================================
 
-// StubChapter para print — capítulos del Libro III aún en desarrollo
-function StubChapter({ id, title }) {
-  const flat = flatTOC();
-  const idx = flat.findIndex(c => c.id === id);
-  return (
-    <article className="reader-inner">
-      <ChapterHeader
-        book="// próximamente"
-        module={id}
-        title={title}
-        dek="Este capítulo estará disponible en la siguiente edición del libro."
-      />
-      <div className="print-stub">
-        // en desarrollo · próxima edición
-      </div>
-    </article>
-  );
-}
-window.StubChapter = StubChapter;
-
 // Portada con tabla de contenidos
 function PrintCover() {
   const books = TOC.filter(t => !t.kind);
@@ -64,7 +44,7 @@ function PrintNota() {
       <ChapterHeader
         book="// antes de empezar"
         title="Nota al lector"
-        dek="Cómo aprovechar este libro en su versión impresa."
+        dek="Cómo aprovechar este libro en su versión en PDF."
       />
       <p>
         Este libro fue diseñado como una experiencia interactiva en web: los ejercicios incluyen
@@ -72,9 +52,9 @@ function PrintNota() {
         progreso se guarda automáticamente.
       </p>
       <p>
-        En esta versión PDF encontrarás el contenido completo — explicaciones, código de todos
-        los ejercicios y las respuestas correctas de cada quiz — listo para leer offline en
-        cualquier dispositivo.
+        En esta versión PDF encontrarás los Libros I y II completos — explicaciones, código de
+        todos los ejercicios y las respuestas correctas de cada quiz — listos para leer sin
+        conexión en cualquier dispositivo. El Libro III se añadirá cuando esté publicado.
       </p>
       <p>
         Para la experiencia completa con código ejecutable, visita:
@@ -149,14 +129,17 @@ function PrintApp() {
         subtitle="Redes neuronales, transformers e IA generativa"
         chapters={b3.chapters}
       />
-      <ChapterL3M1 onNav={noop} />
-      <ChapterL3M2 onNav={noop} />
-      <ChapterL3M3 onNav={noop} />
-      <ChapterL3M4 onNav={noop} />
-      <ChapterL3M5 onNav={noop} />
-      <ChapterL3M6 onNav={noop} />
-      <ChapterL3M7 onNav={noop} />
-      <ChapterL3M8 onNav={noop} />
+      {/* El Libro III aún no está escrito: una sola página en vez de ocho capítulos vacíos */}
+      <article className="reader-inner">
+        <ChapterHeader
+          book="// libro iii · deep learning"
+          title="En preparación"
+          dek="Los ocho módulos del Libro III llegarán en la próxima edición de este PDF."
+        />
+        <div className="print-stub">
+          // en desarrollo · próxima edición · bklnsoftware.tech/cursos
+        </div>
+      </article>
     </div>
   );
 }

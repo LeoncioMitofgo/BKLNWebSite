@@ -46,6 +46,9 @@ function CoverPage({ onNav }) {
             <a className="btn btn-ghost" href="#l1-m1" onClick={(e) => { e.preventDefault(); onNav('l1-m1'); }}>
               Saltar al Módulo 1
             </a>
+            <a className="btn btn-ghost" href="libro-python.pdf" download>
+              Descargar el PDF
+            </a>
           </div>
         </div>
 

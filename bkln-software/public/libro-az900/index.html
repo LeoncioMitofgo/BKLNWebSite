@@ -51,12 +51,26 @@
           background: #c4bda c;
           border-radius: 0
         }
+
+        /* Versión PDF (index.html?pdf, ver scripts/generate-libros-pdf.mjs).
+           support.js ya imprime fondos y colores; aquí se deja sitio a la cabecera y al pie */
+        @media print {
+          @page {
+            margin: 16mm 0
+          }
+
+          body,
+          .pdf-paper {
+            background: #fff !important
+          }
+        }
       </style>
     </helmet>
 
-    <div
+    <div class="pdf-paper"
       style="--acc:{{accent}};--acc-soft:{{accSoft}};display:flex;min-height:100vh;background:#efece4;font-family:var(--bodyfont,'Newsreader',Georgia,serif)">
 
+      <sc-if value="{{screen}}">
       <aside
         style="width:322px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;background:#e7e3d8;border-right:1px solid #d3cdbd">
         <div style="padding:26px 26px 20px;border-bottom:1px solid #d3cdbd">
@@ -96,8 +110,10 @@
           </sc-for>
         </nav>
       </aside>
+      </sc-if>
 
-      <main style="flex:1;min-width:0;background:#f4f1ea;display:flex;flex-direction:column">
+      <main class="pdf-paper" style="flex:1;min-width:0;background:#f4f1ea;display:flex;flex-direction:column">
+        <sc-if value="{{screen}}">
         <div
           style="position:sticky;top:0;z-index:5;background:rgba(244,241,234,.92);backdrop-filter:blur(6px);border-bottom:1px solid #e0dacb;padding:13px 40px;display:flex;justify-content:space-between;align-items:center">
           <div
@@ -107,6 +123,7 @@
             style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--acc,#2f6db3)">
             {{crumbRight}}</div>
         </div>
+        </sc-if>
 
         <sc-if value="{{examOn}}">
           <div
@@ -167,9 +184,16 @@
                 </div>
               </div>
 
-              <button onClick="{{startOnClick}}"
-                style="margin-top:48px;align-self:flex-start;background:#1b1a17;color:#f4f1ea;border:0;padding:16px 30px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;font-weight:500"
-                style-hover="background:var(--acc,#2f6db3)">Empezar a estudiar →</button>
+              <sc-if value="{{screen}}">
+                <div style="margin-top:48px;display:flex;flex-wrap:wrap;gap:14px;align-items:stretch">
+                  <button onClick="{{startOnClick}}"
+                    style="background:#1b1a17;color:#f4f1ea;border:0;padding:16px 30px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;font-weight:500"
+                    style-hover="background:var(--acc,#2f6db3)">Empezar a estudiar →</button>
+                  <a href="libro-az900.pdf" download
+                    style="display:inline-flex;align-items:center;background:transparent;color:#1b1a17;border:1px solid #1b1a17;padding:15px 28px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500"
+                    style-hover="color:var(--acc,#2f6db3);border-color:var(--acc,#2f6db3)">Descargar el PDF</a>
+                </div>
+              </sc-if>
 
               <div
                 style="margin-top:auto;padding-top:64px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8a8575;line-height:1.9">
@@ -180,7 +204,7 @@
           </sc-if>
 
           <sc-if value="{{isToc}}">
-            <div style="max-width:780px;margin:0 auto;padding:60px 48px 100px">
+            <div style="max-width:780px;margin:0 auto;padding:60px 48px 100px;break-before:page">
               <div
                 style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc,#2f6db3)">
                 // Contenido</div>
@@ -213,7 +237,7 @@
               <sc-for list="{{blocks}}" as="b" hint-placeholder-count="7">
 
                 <sc-if value="{{b.isParthead}}">
-                  <div style="padding:70px 0 4px">
+                  <div style="padding:70px 0 4px;break-before:page">
                     <div
                       style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc,#2f6db3)">
                       {{b.label}}</div>
@@ -245,7 +269,7 @@
                 </sc-if>
 
                 <sc-if value="{{b.isHead}}">
-                  <header style="margin:0 0 32px">
+                  <header style="margin:0 0 32px;break-before:page">
                     <div
                       style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--acc,#2f6db3);margin-bottom:16px;font-weight:500">
                       {{b.label}}</div>
@@ -415,11 +439,13 @@
             </article>
           </sc-if>
 
+          <sc-if value="{{screen}}">
           <div
             style="max-width:760px;margin:0 auto;padding:0 48px 90px;display:flex;gap:14px;justify-content:space-between;border-top:1px solid #e0dacb;margin-top:20px;padding-top:32px">
             <button onClick="{{prevOnClick}}" style="{{prevStyle}}">← {{prevLabel}}</button>
             <button onClick="{{nextOnClick}}" style="{{nextStyle}}">{{nextLabel}} →</button>
           </div>
+          </sc-if>
           <div
             style="max-width:760px;margin:0 auto;padding:0 48px 60px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#a09a89;line-height:1.9;border-top:1px solid #e0dacb;padding-top:20px">
             // Azure Fundamentals AZ-900 · BKLN Software &amp; Systems · bklnsoftware.tech · hello@bklnsoftware.tech ·
@@ -437,8 +463,11 @@ class Component extends DCLogic {
     this.flat = this.buildBook();
     this.groups = this.buildGroups();
     this.state = { section:0, visited:{0:true}, answers:{} };
+    // index.html?pdf → el libro entero en una sola página, para generar el PDF
+    this.print = /[?&]pdf(=|&|$)/.test(window.location.search);
   }
   componentDidMount(){
+    if(this.print) return;
     try{
       const raw = localStorage.getItem('az900_book_v1');
       if(raw){ const s = JSON.parse(raw); this.setState({ section:s.section||0, visited:s.visited||{0:true}, answers:s.answers||{} }); }
@@ -944,7 +973,8 @@ class Component extends DCLogic {
         v.cells=cells;
       }
       if(b.t==='quiz'){
-        const chosen=answers[b.id]; const revealed=chosen!=null;
+        // En el PDF cada pregunta sale con la respuesta correcta ya marcada
+        const chosen=this.print ? b.options.findIndex(o=>o.ok) : answers[b.id]; const revealed=chosen!=null;
         v.tag = sec.kind==='exam' ? '◆ Pregunta' : '◆ Quiz rápido';
         v.revealed=revealed;
         v.answerLetter=this.optLetter(b.options.findIndex(o=>o.ok));
@@ -955,7 +985,7 @@ class Component extends DCLogic {
           if(!revealed){ style=base+'cursor:pointer;'; badgeBg='#efeade'; badgeColor='#6b675e'; }
           else if(o.ok){ style=base+'cursor:default;border-color:#7bbf95;background:#eef7f0;color:#1f5c38;'; badgeBg='#2e8b57'; badgeColor='#fff'; }
           else if(isChosen){ style=base+'cursor:default;border-color:#dba9a2;background:#faeeec;color:#8a3529;'; badgeBg='#c0392b'; badgeColor='#fff'; }
-          else { style=base+'cursor:default;opacity:.55;'; badgeBg='#efeade'; badgeColor='#6b675e'; }
+          else { style=base+'cursor:default;'+(this.print?'':'opacity:.55;'); badgeBg='#efeade'; badgeColor='#6b675e'; }
           return { letter:this.optLetter(i), text:o.text, style,
             badgeStyle:'flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;background:'+badgeBg+';color:'+badgeColor,
             showCheck:revealed&&o.ok, showCross:revealed&&isChosen&&!o.ok,
@@ -973,7 +1003,34 @@ class Component extends DCLogic {
     return out;
   }
 
+  // Versión PDF: portada, índice y todas las secciones seguidas
+  printVals(){
+    const accent=this.props.accentColor||'#2f6db3';
+    const tocGroups=this.groups.filter(g=>g.items.length).map(g=>({
+      title:g.title,
+      items:g.items.map(it=>{ const s=this.flat[it.idx]; return { num:it.num, title:s.navTitle, time:s.time||'' }; })
+    }));
+    const blocks=[];
+    this.flat.forEach(sec=>{
+      if(!(sec.blocks&&sec.blocks.length)) return;
+      const vb=this.viewBlocks(sec);
+      if(sec.kind==='note'){
+        // Tras el título de la nota al lector, avisar de qué cambia en el PDF
+        vb.splice(1,0,...this.viewBlocks({kind:'note',blocks:[{t:'note',variant:'info',label:'Versión PDF',
+          text:'En este PDF cada quiz y cada pregunta del simulacro aparece con la respuesta correcta ya marcada y su explicación. Para responder tú y ver tu puntuación, usa la versión web en bklnsoftware.tech/cursos.'}]}));
+      }
+      blocks.push(...vb);
+    });
+    return {
+      accent, accSoft:'#e6eef7', screen:false,
+      navGroups:[], tocGroups,
+      isCover:true, isToc:true, hasBlocks:true, blocks,
+      examOn:false
+    };
+  }
+
   renderVals(){
+    if(this.print) return this.printVals();
     const idx=this.state.section;
     const sec=this.flat[idx]||this.flat[0];
     const visited=this.state.visited;
@@ -999,7 +1056,7 @@ class Component extends DCLogic {
     const tocGroups=this.groups.filter(g=>g.items.length).map(g=>({
       title:g.title,
       items:g.items.map(it=>{ const s=this.flat[it.idx];
-        return { num:it.num, title:it.navTitle, time:s.time||'', onClick:()=>this.goTo(it.idx) }; })
+        return { num:it.num, title:s.navTitle, time:s.time||'', onClick:()=>this.goTo(it.idx) }; })
     }));
 
     // exam stats
@@ -1028,7 +1085,7 @@ class Component extends DCLogic {
     const secName=s=> s? (s.navTitle|| (s.crumb||'')) : '';
 
     return {
-      accent, accSoft:'#e6eef7',
+      accent, accSoft:'#e6eef7', screen:true,
       bodyFont: (this.props.serifBody===false)? "'Space Grotesk',system-ui,sans-serif" : "'Newsreader',Georgia,serif",
       progressPct: pct+'%', progressLabel: pct+'%',
       navGroups, tocGroups,

@@ -30,13 +30,16 @@
 /* --- Quitar ruido de fondo en impresión --- */
 body::before { display: none !important; }
 
+/* --- Página blanca: el PDF lleva márgenes blancos con cabecera y pie --- */
+html, body, .app, .reader, .print-book { background: #fff !important; }
+
 /* --- Portada --- */
 .print-cover {
   min-height: 96vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 var(--s-8);
+  padding: 0; /* la página del PDF ya tiene márgenes */
   page-break-after: always;
   border-bottom: 3px solid var(--accent);
 }
@@ -106,10 +109,11 @@ body::before { display: none !important; }
 }
 
 .print-cover-toc-chapter span:first-child {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   color: var(--ink-2);
+}
+
+.print-cover-toc-chapter span:last-child {
+  white-space: nowrap;
 }
 
 .print-cover-footer {
@@ -121,7 +125,13 @@ body::before { display: none !important; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
   justify-content: space-between;
+}
+
+.print-cover-footer span {
+  white-space: nowrap;
 }
 
 /* --- Divisores de libro --- */
@@ -191,11 +201,18 @@ body::before { display: none !important; }
 
 /* --- Evitar huérfanos y viudas --- */
 h2, h3, h4    { page-break-after: avoid; }
-.exercise     { page-break-inside: avoid; }
+.exercise     { page-break-inside: auto; }
 .callout      { page-break-inside: avoid; }
 .quiz         { page-break-inside: avoid; }
 figure        { page-break-inside: avoid; }
 .codeblock    { page-break-inside: avoid; }
+
+/* --- Código: en papel no hay scroll, las líneas largas se parten --- */
+.codeblock pre {
+  overflow: visible !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 
 /* --- Pista impresa (inline) --- */
 .print-hint {

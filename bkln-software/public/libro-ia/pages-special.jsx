@@ -24,6 +24,7 @@ function CoverPage({ onNav }) {
           <div style={{ display: 'flex', gap: 'var(--s-3)', flexWrap: 'wrap', marginTop: 'var(--s-5)' }}>
             <a className="btn btn-primary" href="#intro" onClick={(e) => { e.preventDefault(); onNav('intro'); }}>Empezar a leer →</a>
             <a className="btn btn-ghost" href="#l1-m1" onClick={(e) => { e.preventDefault(); onNav('l1-m1'); }}>Saltar al Módulo 1</a>
+            <a className="btn btn-ghost" href="libro-ia.pdf" download>Descargar el PDF</a>
           </div>
         </div>
 

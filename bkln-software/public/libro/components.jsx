@@ -146,7 +146,7 @@ function CodeBlock({ code, lang = 'python', label, hideCopy }) {
     <div className="codeblock">
       <div className="codeblock-head">
         <span className="codeblock-lang">{label || lang}</span>
-        {!hideCopy && (
+        {!hideCopy && !window.__PRINT_MODE && (
           <button className="codeblock-copy" onClick={copy} aria-label="Copiar código">
             {copied ? '✓ copiado' : 'copiar'}
           </button>
@@ -206,8 +206,32 @@ function Callout({ kind = 'info', title, children }) {
 
 /* ---------- Quiz ---------- */
 function Quiz({ question, options, correct, explanation }) {
-  const [picked, setPicked] = useState(null);
   const letters = ['A','B','C','D','E'];
+  // Versión impresa (PDF): la respuesta correcta ya marcada
+  if (window.__PRINT_MODE) {
+    return (
+      <div className="quiz print-quiz">
+        <div className="quiz-tag">Quiz rápido</div>
+        <div className="quiz-q">{question}</div>
+        <ul className="quiz-options">
+          {options.map((opt, idx) => (
+            <li key={idx}>
+              <div className={`quiz-opt disabled ${idx === correct ? 'correct' : ''}`}>
+                <span className="quiz-opt-letter">{letters[idx]}</span>
+                <span>{opt}</span>
+                <span className="quiz-opt-mark">{idx === correct ? '✓' : ''}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="quiz-feedback ok">
+          <strong>Respuesta — {letters[correct]}. </strong>
+          {explanation}
+        </div>
+      </div>
+    );
+  }
+  const [picked, setPicked] = useState(null);
   return (
     <div className="quiz">
       <div className="quiz-tag">Quiz rápido</div>
@@ -273,6 +297,15 @@ function getPyodide() {
 
 /* ---------- PyRunner: editable, runnable Python in-page ---------- */
 function PyRunner({ initial, hint, solution }) {
+  // Versión impresa (PDF): el código de partida y la pista, sin editor
+  if (window.__PRINT_MODE) {
+    return (
+      <>
+        <CodeBlock code={initial || ''} />
+        {hint && <p className="print-hint"><strong>Pista:</strong> {hint}</p>}
+      </>
+    );
+  }
   const [code, setCode] = useState(initial || '');
   const [output, setOutput] = useState('');
   const [err, setErr] = useState(false);
@@ -433,6 +466,7 @@ function ChapterHeader({ book, module, title, dek, time }) {
 
 /* ---------- Chapter navigation footer ---------- */
 function ChapterNav({ prev, next, onNav }) {
+  if (window.__PRINT_MODE) return null;
   const currentId = window.location.hash.slice(1);
   const [isDone, setIsDone] = React.useState(() => {
     try {

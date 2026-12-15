@@ -73,6 +73,17 @@
 - [x] Mike lo revisa y da el OK (30-11-2026). Sitemap reenviado por Mike en Search Console el mismo día. Rama subida con su OK (20-11 y 22-11-2026).
 - [x] Producción solo con su aprobación: **OK de Mike el 30-11-2026**. `web-v3` se integra en `main` sin commit de fusión. Para volver atrás: etiqueta `antes-rediseno` (`82c7196`).
 
+## Resuelto (15-12-2026): todos los libros se pueden descargar en PDF
+Mike pidió que todos los libros fueran descargables, como el de Odoo 19. Pendiente de su OK para publicar.
+- **Botón "Descargar el PDF"** en la portada de cada libro, como en el de Odoo: `libro/libro-python.pdf` (570 págs., ~12,5 MB), `libro-ia/libro-ia.pdf` (162 págs., ~3,9 MB) y `libro-az900/libro-az900.pdf` (68 págs., ~1,6 MB). Los cursos añaden "Versión PDF para leer sin conexión" (ES, EN y FR).
+- **Cómo se generan:** `npm run pdf:libros` (o `-- python ia az900` para solo algunos). Sin dependencias: sirve `/public`, abre Chrome o Edge sin ventana y pide el PDF por DevTools. Necesita internet (React, Babel y fuentes) y lanzarlo desde PowerShell, no desde Bash. Sustituye a `generate-libro-ia-pdf.mjs`, que dependía de puppeteer sin instalar.
+  - Python e IA: `print.html` + `print-app.jsx` + `print.css` (el de Python es nuevo, copiado del de IA). Los quizzes salen con la respuesta marcada; los ejercicios, con el código de partida y la pista.
+  - AZ-900: `index.html?pdf` muestra el libro entero sin barra lateral, con las respuestas marcadas.
+  - **Hay que regenerar el PDF cada vez que cambie el contenido de un libro.**
+- **El Libro III de IA no está escrito** (los 8 módulos son "próximamente" también en la web). En el PDF sale una sola página "En preparación". Ojo: la ficha del curso dice "24 módulos con quizzes y ejercicios" y lista los módulos del Libro III como lecciones; se queda así hasta que Mike decida.
+- **Arreglado de paso:** el módulo 3.7 de Python ("Python profesional") no abría en la web desde mayo (`<code>` cerrado con `</strong>`). En el AZ-900, la página "Contenido" salía sin títulos.
+- Se borra `libro-ia-completo.pdf` de la raíz: era de mayo y no se servía.
+
 ## Resuelto (09-12-2026): revisión de contenido obsoleto
 Mike pidió revisar si había guías o artículos desactualizados. Las 8 guías de octubre y noviembre siguen al día. Publicado directamente en producción con su OK, sin vista previa.
 - **Chat:** Mike lo recuperará en las próximas semanas. Mientras tanto, en "Un asistente con IA que atiende por ti…" (ES, EN y FR) se han hecho dos cambios. "como la que tienes abajo a la derecha en esta" pasa a ser "en una esquina de tu página", y se quita el cierre "Puedes probar ahora mismo un asistente de este tipo: el chat de esta web funciona así y solo responde con información de BKLN." **Cuando vuelva el chat, recuperar las dos frases.**

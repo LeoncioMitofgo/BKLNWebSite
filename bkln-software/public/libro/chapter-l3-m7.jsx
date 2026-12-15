@@ -950,7 +950,7 @@ poblar_y_consultar(repo)
           <li><strong>Type hints</strong> — documentan intención y permiten que mypy detecte errores sin ejecutar.</li>
           <li><strong>@dataclass</strong> — genera __init__, __repr__, __eq__ desde las anotaciones.</li>
           <li><strong>frozen=True</strong> — instancias inmutables y hashables.</li>
-          <li><strong>@contextmanager</strong> — context managers con <code>yield</code> y <code>try/finally</strong>.</li>
+          <li><strong>@contextmanager</strong> — context managers con <code>yield</code> y <code>try/finally</code>.</li>
           <li><strong>functools.wraps</strong> — preserva metadatos al decorar funciones.</li>
           <li><strong>logging</strong> — niveles, handlers, formatters; no uses print en producción.</li>
           <li><strong>ABC + @abstractmethod</strong> — contratos que las subclases deben cumplir.</li>
