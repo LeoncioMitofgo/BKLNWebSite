@@ -73,8 +73,22 @@
 - [x] Mike lo revisa y da el OK (30-11-2026). Sitemap reenviado por Mike en Search Console el mismo día. Rama subida con su OK (20-11 y 22-11-2026).
 - [x] Producción solo con su aprobación: **OK de Mike el 30-11-2026**. `web-v3` se integra en `main` sin commit de fusión. Para volver atrás: etiqueta `antes-rediseno` (`82c7196`).
 
+## Resuelto (18-12-2026): oferta de Navidad, hasta el 10-01-2027
+Campaña "Empieza 2027 con tu negocio en Internet", hasta un 65% de descuento. Precios decididos por Mike el 18-12-2026. Los precios normales son reales: se cobran desde el 11 de enero. **Publicada el 18-12-2026 con su OK.**
+- **Packs (FCFA, normal → Navidad):** Tu portafolio profesional 120.000 → 49.000 · **Tu negocio en Internet 240.000 → 84.000 (−65%)** · Tu catálogo online 400.000 → 160.000. Los tres incluyen el primer año de dominio .com, alojamiento, SSL y correo. Renovación desde el segundo año: 35.000 al año.
+- **Extras:** Que te encuentren 60.000 → 35.000 · WhatsApp Business profesional 40.000 → 20.000 · Más clientes por WhatsApp (campaña de Meta) 75.000 → 40.000, con el presupuesto de anuncios aparte. ERP: sin descuento, con demo de Odoo y diagnóstico gratis.
+- **Infraestructura de los clientes:** Cloudflare Pages (gratis), Cloudflare Registrar y Zoho Mail Free. Vercel Hobby no sirve: sus condiciones prohíben el uso comercial. El dominio va a nombre del cliente.
+- **Página `/navidad`** (solo ES, `noindex`, fuera del sitemap): `app/[lang]/navidad/page.tsx`, con los datos en `data/navidad.ts`. `/en/navidad` y `/fr/navidad` redirigen al servicio de webs. Se regenera cada hora y desde el 11-01-2027 muestra "La oferta terminó".
+- **Canal de origen:** `?de=ig|fb|li|wa|maps|ads` añade "Lo vi en Instagram." (etc.) al mensaje de WhatsApp (`components/navidad/OfferWhatsApp.tsx`).
+- **Vista previa al compartir:** `/navidad.png` (`app/navidad.png/route.tsx`). Se genera al compilar con Bricolage y Figtree (`assets/fonts/`, licencia OFL) y lee los precios de `data/navidad.ts`.
+- **Aviso de la portada:** la v3 (`4f8919d`) lo había quitado sin querer. Vuelve, solo en ES, enlazando a `/navidad`, y caduca el 10-01-2027 a las 23:59 de Malabo. La portada se regenera cada hora (`revalidate = 3600`). Los idiomas sin texto no muestran el aviso.
+- **Después del 10-01-2027:** quitar el aviso (`announcement = null` o uno nuevo) y decidir si `/navidad` se queda con "terminó" o redirige al servicio de webs.
+- **IVA y pago (Mike, 18-12-2026):** todos los precios son finales, con el IVA incluido, y así lo dicen la página y las condiciones. La forma de pago no se publica: se acuerda por WhatsApp.
+- **Fuentes de la imagen:** `assets/fonts/` lleva también las licencias OFL de Bricolage Grotesque y Figtree.
+- **Flyer:** se hizo con ChatGPT a partir del prompt de esta sesión. El logo y el correo los añadió Claude. El final está en el escritorio de Mike (`BKLN-flyer-navidad.png`).
+
 ## Resuelto (15-12-2026): todos los libros se pueden descargar en PDF
-Mike pidió que todos los libros fueran descargables, como el de Odoo 19. Pendiente de su OK para publicar.
+Mike pidió que todos los libros fueran descargables, como el de Odoo 19. **Publicado el 15-12-2026 con su OK** (`main` en `0b1d6a3`, avance rápido desde `web-v3`). Comprobado en vivo: los 4 PDF con el tamaño correcto, los botones y las 9 fichas de curso (ES, EN y FR). IndexNow: 12 URLs (fichas y PDF), 200 OK.
 - **Botón "Descargar el PDF"** en la portada de cada libro, como en el de Odoo: `libro/libro-python.pdf` (570 págs., ~12,5 MB), `libro-ia/libro-ia.pdf` (162 págs., ~3,9 MB) y `libro-az900/libro-az900.pdf` (68 págs., ~1,6 MB). Los cursos añaden "Versión PDF para leer sin conexión" (ES, EN y FR).
 - **Cómo se generan:** `npm run pdf:libros` (o `-- python ia az900` para solo algunos). Sin dependencias: sirve `/public`, abre Chrome o Edge sin ventana y pide el PDF por DevTools. Necesita internet (React, Babel y fuentes) y lanzarlo desde PowerShell, no desde Bash. Sustituye a `generate-libro-ia-pdf.mjs`, que dependía de puppeteer sin instalar.
   - Python e IA: `print.html` + `print-app.jsx` + `print.css` (el de Python es nuevo, copiado del de IA). Los quizzes salen con la respuesta marcada; los ejercicios, con el código de partida y la pista.

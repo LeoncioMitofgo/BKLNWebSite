@@ -12,6 +12,8 @@ export const sections = {
   nosotros: { es: 'nosotros', en: 'about', fr: 'a-propos' },
   privacidad: { es: 'privacidad', en: 'privacy', fr: 'confidentialite' },
   terminos: { es: 'terminos', en: 'terms', fr: 'conditions' },
+  // Oferta de Navidad 2026: solo en español; /en/navidad y /fr/navidad redirigen (ver la página).
+  navidad: { es: 'navidad', en: 'navidad', fr: 'navidad' },
 } as const satisfies Record<string, Record<Locale, string>>
 
 export type Section = keyof typeof sections

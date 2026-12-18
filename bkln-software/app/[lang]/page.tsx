@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { AnnouncementBanner } from '@/components/sections/AnnouncementBanner'
 import { HeroWall } from '@/components/home/HeroWall'
 import { ServiceList } from '@/components/home/ServiceList'
 import { PosIllustration } from '@/components/home/PosIllustration'
@@ -21,6 +22,9 @@ const CASES = [
   { key: 'despacho', path: '/portfolio/gestion-despacho-abogados', visual: 'legal' },
   { key: 'gestescolar', path: '/productos/gestescolar', visual: 'image', image: '/gestescolar-panel.jpg', demo: true, top: true },
 ] as const
+
+// Cada hora: el aviso de la portada (data/announcement.ts) caduca solo, sin esperar a un despliegue.
+export const revalidate = 3600
 
 const HOME_SERVICES = ['desarrollo-web', 'apps-moviles', 'sistemas-de-gestion', 'erp-odoo-sap', 'ia-y-automatizacion', 'consultoria-y-formacion'] as const
 
@@ -51,6 +55,9 @@ export default async function HomePage({ params }: LangParams) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,var(--color-bg-dark)_0%,transparent_18%,transparent_78%,var(--color-bg-dark)_100%)] max-lg:bg-[linear-gradient(180deg,var(--color-bg-dark)_0%,var(--color-bg-dark)_55%,rgba(6,16,11,0.3)_75%,var(--color-bg-dark)_100%)]" />
 
         <div className="relative z-[2] order-1 mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div className="mb-8 empty:hidden">
+            <AnnouncementBanner lang={lang} />
+          </div>
           <p className="mb-7 flex items-center gap-3 text-[15px] text-text-secondary">
             <span aria-hidden="true" className="h-px w-7 bg-text-secondary" />
             {h.kicker}

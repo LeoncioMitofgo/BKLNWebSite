@@ -1,11 +1,15 @@
 import type { Locale } from '@/i18n/config'
 
 export interface Announcement {
-  label: Record<Locale, string>
-  title: Record<Locale, string>
+  /** Un idioma sin texto no muestra el aviso (p. ej. una oferta solo para Guinea Ecuatorial, en español). */
+  label: Partial<Record<Locale, string>>
+  title: Partial<Record<Locale, string>>
   /** Ruta interna en español ('/cursos/python-desde-cero'); se traduce sola en /en y /fr. */
   href: string
-  /** ISO date (YYYY-MM-DD). Si se pasa esta fecha, el banner deja de mostrarse solo. */
+  /**
+   * Fecha ISO. 'AAAA-MM-DD' caduca a medianoche UTC (la 1:00 en Malabo); para afinar,
+   * fecha y hora con huso: '2027-01-10T23:59:59+01:00'. La portada se regenera cada hora.
+   */
   expiresAt?: string
 }
 
@@ -15,12 +19,8 @@ export interface Announcement {
  * Pon `announcement` en `null` para ocultarlo sin borrar el archivo.
  */
 export const announcement: Announcement | null = {
-  label: { es: 'Nuevo', en: 'New', fr: 'Nouveau' },
-  title: {
-    es: 'Implantamos Odoo con la contabilidad de Guinea Ecuatorial, y desarrollamos en SAP',
-    en: 'We implement Odoo with Equatorial Guinea’s accounting, and develop on SAP',
-    fr: 'Nous déployons Odoo avec la comptabilité de la Guinée équatoriale, et développons sur SAP',
-  },
-  href: '/servicios/erp-odoo-sap',
-  expiresAt: '2026-12-31',
+  label: { es: 'Navidad' },
+  title: { es: 'Tu web con hasta un 65% de descuento, hasta el 10 de enero' },
+  href: '/navidad',
+  expiresAt: '2027-01-10T23:59:59+01:00',
 }
