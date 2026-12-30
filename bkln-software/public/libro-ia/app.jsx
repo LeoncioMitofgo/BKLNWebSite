@@ -38,7 +38,8 @@ function useHashRoute(defaultId) {
 }
 
 function Sidebar({ activeId, onNav, isOpen, onClose, completed }) {
-  const flat = flatTOC();
+  // Los módulos sin escribir (stub) no cuentan para el progreso
+  const flat = flatTOC().filter(c => c.status !== 'stub');
   const doneCount = flat.filter(c => completed.includes(c.id)).length;
   const pct = flat.length > 0 ? Math.round((doneCount / flat.length) * 100) : 0;
 
@@ -117,11 +118,11 @@ function StubChapter({ id, title, onNav }) {
   return (
     <article className="reader-inner">
       <ChapterHeader book="// próximamente" module={id} title={title}
-        dek="Este capítulo está en desarrollo. El Libro 1 está completo — continúa los módulos siguientes." />
+        dek="Este módulo está en preparación." />
       <div style={{ padding: 'var(--s-7) var(--s-6)', background: 'var(--paper-2)', border: '1px dashed var(--border)', borderRadius: 'var(--r-lg)', textAlign: 'center', margin: 'var(--s-6) 0' }}>
         <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '4rem', color: 'var(--highlight)', lineHeight: 1, marginBottom: 'var(--s-3)' }}>···</div>
-        <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: 'var(--ink-2)', margin: 0, marginBottom: 'var(--s-3)' }}>En construcción.</p>
-        <p style={{ color: 'var(--ink-3)', fontSize: '0.95rem', margin: 0 }}>Pídeme escribir este módulo cuando estés listo para seguir.</p>
+        <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: 'var(--ink-2)', margin: 0, marginBottom: 'var(--s-3)' }}>Todavía no está publicado.</p>
+        <p style={{ color: 'var(--ink-3)', fontSize: '0.95rem', margin: 0 }}>Los Libros I y II están completos: 16 módulos con quizzes y ejercicios.</p>
       </div>
       <ChapterNav prev={prev ? { id: prev.id, title: prev.title } : null} next={next ? { id: next.id, title: next.title } : null} onNav={onNav} />
     </article>

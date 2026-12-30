@@ -7,7 +7,7 @@ function CoverPage({ onNav }) {
     <div className="cover">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', paddingTop: 'var(--s-3)' }}>
         <span className="eyebrow eyebrow-accent">// edición uno · 2026</span>
-        <span className="eyebrow">3 libros · 24 módulos · Python en el navegador</span>
+        <span className="eyebrow">2 libros disponibles · 16 módulos · Python en el navegador</span>
       </div>
 
       <div className="cover-grid">
@@ -41,7 +41,7 @@ function CoverPage({ onNav }) {
           desc="Técnicas avanzadas de ML, pipelines automáticos y un proyecto de sistema de recomendación."
           onNav={() => onNav('l2-m1')} />
         <CoverBookCard num="iii" title="Deep Learning"
-          subtitle="Redes neuronales · CNN · Transformers · LLMs"
+          subtitle="En preparación · CNN · Transformers · LLMs"
           desc="Arquitecturas profundas, fine-tuning de modelos de lenguaje y construcción de agentes inteligentes."
           onNav={() => onNav('l3-m1')} />
       </div>
@@ -118,8 +118,8 @@ function IntroPage({ onNav }) {
       <p>
         El libro está dividido en <strong>tres libros</strong>: el primero te da las herramientas del ecosistema
         científico de Python (NumPy, Pandas, Matplotlib) y te lleva a construir y evaluar tus primeros modelos.
-        El segundo profundiza en algoritmos más avanzados. El tercero entra en redes neuronales, transformers y
-        los modelos de lenguaje que están cambiando el mundo.
+        El segundo profundiza en algoritmos más avanzados. El tercero, en preparación, entrará en redes neuronales,
+        transformers y los modelos de lenguaje que están cambiando el mundo.
       </p>
 
       <h2>Lo que diferencia este libro</h2>

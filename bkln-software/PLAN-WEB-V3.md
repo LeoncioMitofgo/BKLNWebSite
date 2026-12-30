@@ -73,6 +73,9 @@
 - [x] Mike lo revisa y da el OK (30-11-2026). Sitemap reenviado por Mike en Search Console el mismo día. Rama subida con su OK (20-11 y 22-11-2026).
 - [x] Producción solo con su aprobación: **OK de Mike el 30-11-2026**. `web-v3` se integra en `main` sin commit de fusión. Para volver atrás: etiqueta `antes-rediseno` (`82c7196`).
 
+## Pendiente: próximos cursos
+- [ ] **"Flutter desde cero"** (principiante): decidido por Mike el 30-12-2026. No empezar hasta que lo pida. Es un curso nuevo: el borrador oculto `flutter-supabase-aplicaciones-reales` es de nivel intermedio y no tiene contenido.
+
 ## Resuelto (18-12-2026): oferta de Navidad, hasta el 10-01-2027
 Campaña "Empieza 2027 con tu negocio en Internet", hasta un 65% de descuento. Precios decididos por Mike el 18-12-2026. Los precios normales son reales: se cobran desde el 11 de enero. **Publicada el 18-12-2026 con su OK.**
 - **Packs (FCFA, normal → Navidad):** Tu portafolio profesional 120.000 → 49.000 · **Tu negocio en Internet 240.000 → 84.000 (−65%)** · Tu catálogo online 400.000 → 160.000. Los tres incluyen el primer año de dominio .com, alojamiento, SSL y correo. Renovación desde el segundo año: 35.000 al año.
@@ -94,7 +97,7 @@ Mike pidió que todos los libros fueran descargables, como el de Odoo 19. **Publ
   - Python e IA: `print.html` + `print-app.jsx` + `print.css` (el de Python es nuevo, copiado del de IA). Los quizzes salen con la respuesta marcada; los ejercicios, con el código de partida y la pista.
   - AZ-900: `index.html?pdf` muestra el libro entero sin barra lateral, con las respuestas marcadas.
   - **Hay que regenerar el PDF cada vez que cambie el contenido de un libro.**
-- **El Libro III de IA no está escrito** (los 8 módulos son "próximamente" también en la web). En el PDF sale una sola página "En preparación". Ojo: la ficha del curso dice "24 módulos con quizzes y ejercicios" y lista los módulos del Libro III como lecciones; se queda así hasta que Mike decida.
+- **El Libro III de IA no está escrito** (los 8 módulos son "próximamente" también en la web). En el PDF sale una sola página "En preparación". Ojo: la ficha del curso dice "24 módulos con quizzes y ejercicios" y lista los módulos del Libro III como lecciones; se queda así hasta que Mike decida. **Corregido y publicado el 30-12-2026 con su OK:** la ficha dice "2 libros · 16 módulos" y que el Libro III está en preparación (ES, EN y FR). En el libro, lo mismo en la portada, la introducción y el aviso de los 8 módulos sin escribir, y el progreso de la barra lateral cuenta sobre 16. El PDF no usa esos textos y no hizo falta regenerarlo. Cuando se escriba el Libro III: recuperar sus lecciones del historial de git, cambiar esos textos y quitar `status: 'stub'` de `toc.jsx` (el progreso sube solo).
 - **Arreglado de paso:** el módulo 3.7 de Python ("Python profesional") no abría en la web desde mayo (`<code>` cerrado con `</strong>`). En el AZ-900, la página "Contenido" salía sin títulos.
 - Se borra `libro-ia-completo.pdf` de la raíz: era de mayo y no se servía.
 
