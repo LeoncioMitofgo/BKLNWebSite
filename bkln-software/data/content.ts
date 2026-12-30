@@ -495,6 +495,7 @@ export const services: Service[] = [
     ],
     relatedProjects: [],
     relatedProducts: [],
+    relatedCourse: 'ciberseguridad-desde-cero',
     technologies: ['Vercel', 'Hostinger', 'Supabase', 'PostgreSQL', 'Next.js', 'Android'],
     featured: false,
   },
@@ -656,6 +657,90 @@ export const products: Product[] = [
 ]
 
 export const courses: Course[] = [
+  {
+    id: '16',
+    slug: 'ciberseguridad-desde-cero',
+    title: 'Ciberseguridad desde cero',
+    description: 'Libro gratuito para proteger tus cuentas, tu negocio y tu web sin saber programar: doce módulos con prácticas, un plan de seguridad para imprimir y un examen final.',
+    longDescription:
+      'Una clienta llama a una tienda de muebles: la web le ha pedido que pulse unas teclas para demostrar que es una persona. Dentro, alguien ha colado un plugin que se presenta como vigilante. Así empieza este libro. La tienda, de Malabo, es inventada. Los dos engaños son reales: en 2026 aparecieron en cientos de webs cuyos dueños no sabían nada.\n\nEstá escrito para cualquiera que use un móvil o lleve un negocio, sin saber programar. Son doce módulos en tres partes. En «Tú» están las contraseñas, la verificación en dos pasos, las estafas que llegan por WhatsApp, correo o teléfono y lo que cuentan tus fotos. En «Tu negocio», el wifi, el cifrado, las copias de seguridad y quién entra dónde. En «Tu web», cómo leer su código sin abrirla, por dónde entran los intrusos y qué hacer en las primeras 24 horas.\n\nCada módulo trae una práctica que se hace dentro del libro, sin instalar nada: decidir a quién le das un código, encontrar los ocho fallos de una oficina o limpiar una web infectada sin que el intruso vuelva. También te pone una tarea de verdad, «Hazlo hoy», para tu móvil o tu negocio, que lleva entre diez y cuarenta y cinco minutos. Las doce juntas forman un plan de seguridad que puedes imprimir.\n\nSi programas, cada módulo tiene un recuadro con el detalle técnico. Los datos llevan su fuente, y cuando el libro habla de leyes cita las de Guinea Ecuatorial. Lo que escribes en las prácticas no sale de tu navegador, no hay que registrarse y también puedes descargar el libro entero en PDF para leerlo sin conexión.',
+    category: 'seguridad',
+    thumbnail: '/course-ciberseguridad.jpg',
+    duration: '12 módulos · unas 8 horas',
+    level: 'principiante',
+    rating: 0,
+    students: 0,
+    status: 'available',
+    bookUrl: '/libro-ciberseguridad/index.html',
+    instructor: {
+      name: 'Leoncio Felipe Mitogo',
+      bio: 'Fundador de BKLN Software & Systems en Malabo, donde hacemos y mantenemos webs, apps y sistemas de gestión. Autor de este libro, escrito para quien no es informático.',
+      avatar: '',
+    },
+    modules: [
+      {
+        id: 'p0',
+        title: 'Antes de empezar',
+        duration: '10 min',
+        lessons: [
+          { id: 'p0-m0', title: 'El ladrón iba vestido de vigilante', duration: '10 min', isFree: true },
+        ],
+      },
+      {
+        id: 'p1',
+        title: 'Parte 1 · Tú',
+        duration: '2 h 15 min',
+        lessons: [
+          { id: 'p1-m1', title: '1. Contraseñas que aguantan', duration: '30 min', isFree: true },
+          { id: 'p1-m2', title: '2. La segunda llave: la verificación en dos pasos', duration: '35 min', isFree: true },
+          { id: 'p1-m3', title: '3. Que no te engañen: estafas por WhatsApp, correo y teléfono', duration: '40 min', isFree: true },
+          { id: 'p1-m4', title: '4. Lo que cuentas sin querer: fotos, permisos y rastreo', duration: '30 min', isFree: true },
+        ],
+      },
+      {
+        id: 'p2',
+        title: 'Parte 2 · Tu negocio',
+        duration: '2 h 20 min',
+        lessons: [
+          { id: 'p2-m5', title: '5. Equipos y wifi', duration: '35 min', isFree: true },
+          { id: 'p2-m6', title: '6. Cómo se guarda un secreto: cifrado y huellas', duration: '35 min', isFree: true },
+          { id: 'p2-m7', title: '7. Copias que te salvan', duration: '35 min', isFree: true },
+          { id: 'p2-m8', title: '8. Personas y permisos', duration: '35 min', isFree: true },
+        ],
+      },
+      {
+        id: 'p3',
+        title: 'Parte 3 · Tu web',
+        duration: '2 h 35 min',
+        lessons: [
+          { id: 'p3-m9', title: '9. Leer una web sin abrirla', duration: '35 min', isFree: true },
+          { id: 'p3-m10', title: '10. Cómo entran: las cuatro puertas', duration: '40 min', isFree: true },
+          { id: 'p3-m11', title: '11. El intruso, pieza a pieza', duration: '35 min', isFree: true },
+          { id: 'p3-m12', title: '12. Las primeras 24 horas', duration: '45 min', isFree: true },
+        ],
+      },
+      {
+        id: 'fin',
+        title: 'Para terminar',
+        duration: '40 min',
+        lessons: [
+          { id: 'fin-plan', title: 'Tu plan de seguridad', duration: '10 min', isFree: true },
+          { id: 'fin-examen', title: 'Examen final de 30 preguntas', duration: '30 min', isFree: true },
+          { id: 'fin-recursos', title: 'Glosario y recursos gratuitos', duration: 'Consulta', isFree: true },
+        ],
+      },
+    ],
+    includes: [
+      '12 módulos en tres partes: tú, tu negocio y tu web',
+      '12 prácticas dentro del libro, sin instalar nada',
+      '12 tareas «Hazlo hoy» y un plan de seguridad para imprimir',
+      '75 preguntas de repaso y un examen final de 30, con cada respuesta explicada',
+      'Recuadros «Por dentro» para quien programa',
+      'Glosario y recursos gratuitos para seguir aprendiendo',
+      'Versión PDF para leer sin conexión',
+      'Gratis y sin registro: el progreso se guarda en tu navegador',
+    ],
+  },
   {
     id: '1',
     slug: 'python-desde-cero',
@@ -1143,8 +1228,11 @@ export const courses: Course[] = [
   },
 ]
 
+const showDrafts = process.env.NODE_ENV !== 'production'
+
 // Solo se muestran los cursos con libro publicado; el resto se queda aquí hasta que tenga contenido.
-export const publishedCourses = courses.filter((c) => c.status === 'available' && c.bookUrl)
+// Los borradores, como en las guías, solo aparecen en desarrollo.
+export const publishedCourses = courses.filter((c) => c.status === 'available' && c.bookUrl && (showDrafts || !c.draft))
 
 export const projects: Project[] = [
   {
@@ -2336,8 +2424,6 @@ La curva de aprendizaje de RLS es real, pero vale la pena. Una vez que lo entien
     tags: ['Supabase', 'PostgreSQL', 'RLS', 'Realtime', 'Auth'],
   },
 ]
-
-const showDrafts = process.env.NODE_ENV !== 'production'
 
 // Más recientes primero; los borradores solo aparecen en desarrollo.
 export const visiblePosts = blogPosts

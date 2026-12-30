@@ -43,6 +43,7 @@ const slugs: Partial<Record<Section, SlugMap>> = {
   cursos: {
     'python-desde-cero': { en: 'python-from-scratch', fr: 'python-depuis-zero' },
     'ia-machine-learning-python': { en: 'ai-machine-learning-python' },
+    'ciberseguridad-desde-cero': { en: 'cybersecurity-from-scratch', fr: 'cybersecurite-depuis-zero' },
   },
   blog: {
     'odoo-sap-o-excel-erp-guinea-ecuatorial': {

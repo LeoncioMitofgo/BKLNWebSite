@@ -2,6 +2,81 @@ import type { CourseText } from '../../content'
 
 // Uniquement les cours publiés. Les livres eux-mêmes sont en espagnol ; ce texte les décrit.
 export const courses: Record<string, CourseText> = {
+  'ciberseguridad-desde-cero': {
+    title: 'Cybersécurité depuis zéro',
+    description: 'Un livre gratuit, en espagnol, pour protéger vos comptes, votre entreprise et votre site web sans savoir programmer : douze modules avec des exercices, un plan de sécurité à imprimer et un examen final.',
+    longDescription:
+      'Une cliente appelle un magasin de meubles : le site web lui a demandé d’appuyer sur des touches pour prouver qu’elle est une personne. À l’intérieur, quelqu’un a glissé un plugin qui se présente comme un vigile. C’est ainsi que commence ce livre. Le magasin, à Malabo, est fictif. Les deux pièges sont réels : en 2026, ils sont apparus sur des centaines de sites dont les propriétaires ne se doutaient de rien.\n\nIl est écrit pour toute personne qui utilise un téléphone ou qui gère une entreprise, sans savoir programmer. Il compte douze modules en trois parties. « Vous » traite des mots de passe, de la vérification en deux étapes, des arnaques qui arrivent par WhatsApp, e-mail ou téléphone et de ce que révèlent vos photos. « Votre entreprise » traite du wifi, du chiffrement, des sauvegardes et de qui a accès à quoi. « Votre site web » montre comment lire son code sans l’ouvrir, par où entrent les intrus et que faire pendant les premières 24 heures.\n\nChaque module propose un exercice à faire dans le livre, sans rien installer : décider à qui vous donnez un code, trouver les huit erreurs d’un bureau ou nettoyer un site infecté sans que l’intrus revienne. Il vous confie aussi une vraie tâche, « À faire aujourd’hui », pour votre téléphone ou votre entreprise, qui prend entre dix et quarante-cinq minutes. Les douze ensemble forment un plan de sécurité que vous pouvez imprimer.\n\nSi vous programmez, chaque module a un encadré avec le détail technique. Les données sont accompagnées de leur source et, quand le livre parle de lois, il cite celles de la Guinée équatoriale. Ce que vous écrivez dans les exercices ne quitte pas votre navigateur, il n’y a pas d’inscription, et vous pouvez aussi télécharger le livre entier en PDF pour le lire hors ligne.',
+    duration: '12 modules · environ 8 heures',
+    instructor: {
+      name: 'Leoncio Felipe Mitogo',
+      bio: 'Fondateur de BKLN Software & Systems à Malabo, où nous créons et maintenons des sites web, des applications et des systèmes de gestion. Auteur de ce livre, écrit pour celles et ceux qui ne sont pas informaticiens.',
+      avatar: '',
+    },
+    modules: [
+      {
+        id: 'p0',
+        title: 'Avant de commencer',
+        duration: '10 min',
+        lessons: [
+          { id: 'p0-m0', title: 'Le voleur était habillé en vigile', duration: '10 min', isFree: true },
+        ],
+      },
+      {
+        id: 'p1',
+        title: 'Partie 1 · Vous',
+        duration: '2 h 15 min',
+        lessons: [
+          { id: 'p1-m1', title: '1. Des mots de passe qui tiennent', duration: '30 min', isFree: true },
+          { id: 'p1-m2', title: '2. La deuxième clé : la vérification en deux étapes', duration: '35 min', isFree: true },
+          { id: 'p1-m3', title: '3. Ne vous faites pas avoir : arnaques par WhatsApp, e-mail et téléphone', duration: '40 min', isFree: true },
+          { id: 'p1-m4', title: '4. Ce que vous racontez sans le vouloir : photos, autorisations et pistage', duration: '30 min', isFree: true },
+        ],
+      },
+      {
+        id: 'p2',
+        title: 'Partie 2 · Votre entreprise',
+        duration: '2 h 20 min',
+        lessons: [
+          { id: 'p2-m5', title: '5. Appareils et wifi', duration: '35 min', isFree: true },
+          { id: 'p2-m6', title: '6. Comment se garde un secret : chiffrement et empreintes', duration: '35 min', isFree: true },
+          { id: 'p2-m7', title: '7. Des sauvegardes qui vous sauvent', duration: '35 min', isFree: true },
+          { id: 'p2-m8', title: '8. Personnes et autorisations', duration: '35 min', isFree: true },
+        ],
+      },
+      {
+        id: 'p3',
+        title: 'Partie 3 · Votre site web',
+        duration: '2 h 35 min',
+        lessons: [
+          { id: 'p3-m9', title: '9. Lire un site sans l’ouvrir', duration: '35 min', isFree: true },
+          { id: 'p3-m10', title: '10. Comment ils entrent : les quatre portes', duration: '40 min', isFree: true },
+          { id: 'p3-m11', title: '11. L’intrus, pièce par pièce', duration: '35 min', isFree: true },
+          { id: 'p3-m12', title: '12. Les premières 24 heures', duration: '45 min', isFree: true },
+        ],
+      },
+      {
+        id: 'fin',
+        title: 'Pour finir',
+        duration: '40 min',
+        lessons: [
+          { id: 'fin-plan', title: 'Votre plan de sécurité', duration: '10 min', isFree: true },
+          { id: 'fin-examen', title: 'Examen final de 30 questions', duration: '30 min', isFree: true },
+          { id: 'fin-recursos', title: 'Glossaire et ressources gratuites', duration: 'Référence', isFree: true },
+        ],
+      },
+    ],
+    includes: [
+      '12 modules en trois parties : vous, votre entreprise et votre site web',
+      '12 exercices dans le livre, sans rien installer',
+      '12 tâches « À faire aujourd’hui » et un plan de sécurité à imprimer',
+      '75 questions de révision et un examen final de 30 questions, avec chaque réponse expliquée',
+      'Encadrés « Sous le capot » pour celles et ceux qui programment',
+      'Glossaire et ressources gratuites pour continuer à apprendre',
+      'Version PDF pour lire hors ligne',
+      'Gratuit et sans inscription : la progression est enregistrée dans votre navigateur',
+    ],
+  },
   'python-desde-cero': {
     title: 'Python depuis zéro · Série complète',
     description: 'Apprenez Python de zéro jusqu’à de vrais projets : web, bases de données, API, analyse de données, tests et Python professionnel. Une série complète en trois livres interactifs.',

@@ -342,12 +342,12 @@ export const es = {
   },
   courses: {
     metaTitle: 'Cursos',
-    metaDescription: 'Aprende Python, inteligencia artificial, Microsoft Azure y Odoo con libros interactivos y gratuitos en español. Y si lo prefieres, te acompañamos con clases.',
+    metaDescription: 'Aprende Python, inteligencia artificial, ciberseguridad, Azure y Odoo con libros interactivos y gratuitos en español. Y si lo prefieres, te acompañamos con clases.',
     h1Start: 'Cursos',
     h1Highlight: 'online',
-    lead: 'Libros prácticos y gratuitos en español, escritos desde la experiencia real: programación, inteligencia artificial, la nube y Odoo. Si prefieres aprender con alguien al lado, te acompañamos.',
+    lead: 'Libros prácticos y gratuitos en español, escritos desde la experiencia real: ciberseguridad, programación, inteligencia artificial, la nube y Odoo. Si prefieres aprender con alguien al lado, te acompañamos.',
     levels: { principiante: 'Principiante', intermedio: 'Intermedio', avanzado: 'Avanzado' },
-    categories: { python: 'Python', web: 'Web', databases: 'Bases de datos', 'ia-ml': 'IA y ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud', erp: 'ERP' },
+    categories: { python: 'Python', web: 'Web', databases: 'Bases de datos', 'ia-ml': 'IA y ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud', erp: 'ERP', seguridad: 'Ciberseguridad' },
     card: { more: 'Ver curso' },
     detail: {
       back: 'Volver a cursos',

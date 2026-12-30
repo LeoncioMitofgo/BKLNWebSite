@@ -31,9 +31,8 @@ export async function generateMetadata({ params }: LangSlugParams): Promise<Meta
 export default async function CoursePage({ params }: LangSlugParams) {
   const lang = await localeFromParams(params)
   const { slug } = await params
-  const t = getDictionary(lang).courses
+  const { common, courses: t, whatsapp: wa } = getDictionary(lang)
   const d = t.detail
-  const wa = getDictionary(lang).whatsapp
   const course = getContent(lang).courses.find((c) => c.slug === slug)
   if (!course) notFound()
 
@@ -56,6 +55,7 @@ export default async function CoursePage({ params }: LangSlugParams) {
         {/* Meta */}
         <div className="flex flex-wrap gap-3 mb-4">
           <Badge variant="blue">{t.levels[course.level]}</Badge>
+          {course.draft && <Badge variant="warning">{common.draft}</Badge>}
           <span className="flex items-center gap-1.5 text-text-secondary text-sm">
             <Clock size={13} /> {course.duration}
           </span>
@@ -106,18 +106,18 @@ export default async function CoursePage({ params }: LangSlugParams) {
             <div className="space-y-4">
               {course.modules.map((mod) => (
                 <div key={mod.id} className="bg-bg-surface border border-white/5 rounded-lg overflow-hidden">
-                  <div className="flex items-center justify-between px-5 py-3 border-b border-white/5">
+                  <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-white/5">
                     <h3 className="text-text-primary font-semibold text-sm">{mod.title}</h3>
-                    <span className="text-text-secondary text-xs">{mod.duration}</span>
+                    <span className="shrink-0 whitespace-nowrap text-text-secondary text-xs">{mod.duration}</span>
                   </div>
                   <ul className="divide-y divide-white/5">
                     {mod.lessons.map((lesson) => (
-                      <li key={lesson.id} className="flex items-center justify-between px-5 py-2.5">
+                      <li key={lesson.id} className="flex items-center justify-between gap-3 px-5 py-2.5">
                         <div className="flex items-center gap-2.5">
                           <BookOpen size={13} className="text-text-secondary shrink-0" />
                           <span className="text-text-secondary text-sm">{lesson.title}</span>
                         </div>
-                        <span className="text-text-secondary text-xs">{lesson.duration}</span>
+                        <span className="shrink-0 whitespace-nowrap text-text-secondary text-xs">{lesson.duration}</span>
                       </li>
                     ))}
                   </ul>

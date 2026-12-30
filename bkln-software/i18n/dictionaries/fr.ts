@@ -343,12 +343,12 @@ export const fr: Dictionary = {
   },
   courses: {
     metaTitle: 'Cours',
-    metaDescription: 'Apprenez Python, l’intelligence artificielle, Microsoft Azure et Odoo avec des livres interactifs et gratuits en espagnol. Et si vous préférez, nous vous accompagnons avec des cours.',
+    metaDescription: 'Apprenez Python, l’intelligence artificielle, la cybersécurité, Azure et Odoo avec des livres interactifs et gratuits en espagnol. Et si vous préférez, nous vous accompagnons avec des cours.',
     h1Start: 'Cours',
     h1Highlight: 'en ligne',
-    lead: 'Des livres pratiques et gratuits en espagnol, écrits à partir de l’expérience réelle : programmation, intelligence artificielle, cloud et Odoo. Si vous préférez apprendre avec quelqu’un à vos côtés, nous vous accompagnons.',
+    lead: 'Des livres pratiques et gratuits en espagnol, écrits à partir de l’expérience réelle : cybersécurité, programmation, intelligence artificielle, cloud et Odoo. Si vous préférez apprendre avec quelqu’un à vos côtés, nous vous accompagnons.',
     levels: { principiante: 'Débutant', intermedio: 'Intermédiaire', avanzado: 'Avancé' },
-    categories: { python: 'Python', web: 'Web', databases: 'Bases de données', 'ia-ml': 'IA et ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud', erp: 'ERP' },
+    categories: { python: 'Python', web: 'Web', databases: 'Bases de données', 'ia-ml': 'IA et ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud', erp: 'ERP', seguridad: 'Cybersécurité' },
     card: { more: 'Voir le cours' },
     detail: {
       back: 'Retour aux cours',

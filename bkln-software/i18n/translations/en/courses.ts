@@ -2,6 +2,81 @@ import type { CourseText } from '../../content'
 
 // Only published courses. The books themselves are in Spanish; this text describes them.
 export const courses: Record<string, CourseText> = {
+  'ciberseguridad-desde-cero': {
+    title: 'Cybersecurity from scratch',
+    description: 'A free book, in Spanish, to protect your accounts, your business and your website. No coding needed: twelve modules with exercises, a security plan to print and a final exam.',
+    longDescription:
+      'A customer phones a furniture shop: its website has asked her to press some keys to prove she is human. Inside, someone has planted a plugin that poses as a security guard. That is how this book begins. The shop, in Malabo, is made up. Both tricks are real: in 2026 they turned up on hundreds of websites whose owners had no idea.\n\nIt is written for anyone who uses a phone or runs a business, with no coding needed. There are twelve modules in three parts. “You” covers passwords, two-step verification, the scams that arrive by WhatsApp, email or phone, and what your photos give away. “Your business” covers Wi-Fi, encryption, backups and who can get into what. “Your website” covers how to read its code without opening it, how intruders get in and what to do in the first 24 hours.\n\nEach module has an exercise you do inside the book, with nothing to install: deciding who gets a code, spotting the eight mistakes in an office or cleaning an infected website so the intruder doesn’t come back. It also sets you a real task, “Do it today”, for your phone or your business, which takes between ten and forty-five minutes. Together, the twelve tasks make up a security plan you can print.\n\nIf you write code, every module has a box with the technical detail. The facts come with their sources, and when the book talks about the law, it quotes the law of Equatorial Guinea. What you type in the exercises never leaves your browser, there is no sign-up, and you can also download the whole book as a PDF to read offline.',
+    duration: '12 modules · about 8 hours',
+    instructor: {
+      name: 'Leoncio Felipe Mitogo',
+      bio: 'Founder of BKLN Software & Systems in Malabo, where we build and maintain websites, apps and management systems. Author of this book, written for people who don’t work in IT.',
+      avatar: '',
+    },
+    modules: [
+      {
+        id: 'p0',
+        title: 'Before you start',
+        duration: '10 min',
+        lessons: [
+          { id: 'p0-m0', title: 'The thief was dressed as a guard', duration: '10 min', isFree: true },
+        ],
+      },
+      {
+        id: 'p1',
+        title: 'Part 1 · You',
+        duration: '2 h 15 min',
+        lessons: [
+          { id: 'p1-m1', title: '1. Passwords that hold up', duration: '30 min', isFree: true },
+          { id: 'p1-m2', title: '2. The second key: two-step verification', duration: '35 min', isFree: true },
+          { id: 'p1-m3', title: '3. Don’t get fooled: scams by WhatsApp, email and phone', duration: '40 min', isFree: true },
+          { id: 'p1-m4', title: '4. What you give away without meaning to: photos, permissions and tracking', duration: '30 min', isFree: true },
+        ],
+      },
+      {
+        id: 'p2',
+        title: 'Part 2 · Your business',
+        duration: '2 h 20 min',
+        lessons: [
+          { id: 'p2-m5', title: '5. Devices and Wi-Fi', duration: '35 min', isFree: true },
+          { id: 'p2-m6', title: '6. How a secret is kept: encryption and hashes', duration: '35 min', isFree: true },
+          { id: 'p2-m7', title: '7. Backups that save you', duration: '35 min', isFree: true },
+          { id: 'p2-m8', title: '8. People and permissions', duration: '35 min', isFree: true },
+        ],
+      },
+      {
+        id: 'p3',
+        title: 'Part 3 · Your website',
+        duration: '2 h 35 min',
+        lessons: [
+          { id: 'p3-m9', title: '9. Reading a website without opening it', duration: '35 min', isFree: true },
+          { id: 'p3-m10', title: '10. How they get in: the four doors', duration: '40 min', isFree: true },
+          { id: 'p3-m11', title: '11. The intruder, piece by piece', duration: '35 min', isFree: true },
+          { id: 'p3-m12', title: '12. The first 24 hours', duration: '45 min', isFree: true },
+        ],
+      },
+      {
+        id: 'fin',
+        title: 'To finish',
+        duration: '40 min',
+        lessons: [
+          { id: 'fin-plan', title: 'Your security plan', duration: '10 min', isFree: true },
+          { id: 'fin-examen', title: 'Final exam: 30 questions', duration: '30 min', isFree: true },
+          { id: 'fin-recursos', title: 'Glossary and free resources', duration: 'Reference', isFree: true },
+        ],
+      },
+    ],
+    includes: [
+      '12 modules in three parts: you, your business and your website',
+      '12 exercises inside the book, with nothing to install',
+      '12 “Do it today” tasks and a security plan to print',
+      '75 review questions and a final exam of 30, with every answer explained',
+      '“Under the hood” boxes for people who write code',
+      'Glossary and free resources to keep learning',
+      'PDF version to read offline',
+      'Free, no sign-up: progress is saved in your browser',
+    ],
+  },
   'python-desde-cero': {
     title: 'Python from scratch · Complete series',
     description: 'Learn Python from zero to real projects: web, databases, APIs, data analysis, testing and professional Python. A complete series in three interactive books.',

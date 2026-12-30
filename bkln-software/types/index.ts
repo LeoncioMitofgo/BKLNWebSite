@@ -46,7 +46,7 @@ export interface Course {
   title: string
   description: string
   longDescription: string
-  category: 'python' | 'web' | 'databases' | 'ia-ml' | 'android' | 'marketplaces' | 'cloud' | 'erp'
+  category: 'python' | 'web' | 'databases' | 'ia-ml' | 'android' | 'marketplaces' | 'cloud' | 'erp' | 'seguridad'
   thumbnail: string
   duration: string
   level: 'principiante' | 'intermedio' | 'avanzado'
@@ -56,6 +56,8 @@ export interface Course {
   modules: CourseModule[]
   includes: string[]
   status?: 'available' | 'coming-soon'
+  /** Borrador: solo visible en desarrollo, como en BlogPost */
+  draft?: boolean
   bookUrl?: string
 }
 

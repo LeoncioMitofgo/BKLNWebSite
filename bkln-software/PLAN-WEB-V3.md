@@ -76,6 +76,15 @@
 ## Pendiente: próximos cursos
 - [ ] **"Flutter desde cero"** (principiante): decidido por Mike el 30-12-2026. No empezar hasta que lo pida. Es un curso nuevo: el borrador oculto `flutter-supabase-aplicaciones-reales` es de nivel intermedio y no tiene contenido.
 
+## Resuelto (30-12-2026): curso y libro "Ciberseguridad desde cero"
+Decidido por Mike y publicado el 30-12-2026 con su OK. Nivel principiante, para particulares y negocios.
+- **Libro** (en español): `public/libro-ciberseguridad/index.html` y `libro-ciberseguridad.pdf` (165 páginas A5). Doce módulos en tres partes, 12 prácticas, 75 preguntas de repaso, un plan de seguridad para imprimir y un examen de 30 preguntas. Es un solo archivo, sin programas de otras webs, y lo que escribe el lector no sale de su navegador.
+- **Cómo se cambia:** no se edita el HTML. Las fuentes están fuera del repo, en el ordenador de Mike (`libro-ciberseguridad`): se corrige el texto, se ejecuta `node build.mjs` y se copian los dos archivos, el HTML con el nombre `index.html`. `npm run pdf:libros` no sirve para este libro.
+- **Ficha** en ES, EN y FR, la primera de la lista. El servicio "Mantenimiento y soporte" la enlaza.
+- **Campo nuevo `draft` en `Course`:** con `draft: true`, un curso solo se ve en desarrollo, con la etiqueta "Borrador", como ya pasaba con los artículos del blog.
+- **De paso:** en el temario de todos los cursos, la duración ya no se parte en dos líneas en el móvil.
+- **Para vigilar:** el libro da cifras y normas con la fecha en que se miraron (diciembre de 2026). Conviene repasarlas cada pocos meses.
+
 ## Resuelto (18-12-2026): oferta de Navidad, hasta el 10-01-2027
 Campaña "Empieza 2027 con tu negocio en Internet", hasta un 65% de descuento. Precios decididos por Mike el 18-12-2026. Los precios normales son reales: se cobran desde el 11 de enero. **Publicada el 18-12-2026 con su OK.**
 - **Packs (FCFA, normal → Navidad):** Tu portafolio profesional 120.000 → 49.000 · **Tu negocio en Internet 240.000 → 84.000 (−65%)** · Tu catálogo online 400.000 → 160.000. Los tres incluyen el primer año de dominio .com, alojamiento, SSL y correo. Renovación desde el segundo año: 35.000 al año.

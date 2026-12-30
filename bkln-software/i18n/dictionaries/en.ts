@@ -343,12 +343,12 @@ export const en: Dictionary = {
   },
   courses: {
     metaTitle: 'Courses',
-    metaDescription: 'Learn Python, artificial intelligence, Microsoft Azure and Odoo with free interactive books in Spanish. And if you prefer, we can support you with classes.',
+    metaDescription: 'Learn Python, artificial intelligence, cybersecurity, Azure and Odoo with free interactive books in Spanish. And if you prefer, we can support you with classes.',
     h1Start: 'Online',
     h1Highlight: 'courses',
-    lead: 'Practical, free books in Spanish, written from real experience: programming, artificial intelligence, the cloud and Odoo. If you’d rather learn with someone by your side, we can support you.',
+    lead: 'Practical, free books in Spanish, written from real experience: cybersecurity, programming, artificial intelligence, the cloud and Odoo. If you’d rather learn with someone by your side, we can support you.',
     levels: { principiante: 'Beginner', intermedio: 'Intermediate', avanzado: 'Advanced' },
-    categories: { python: 'Python', web: 'Web', databases: 'Databases', 'ia-ml': 'AI & ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud', erp: 'ERP' },
+    categories: { python: 'Python', web: 'Web', databases: 'Databases', 'ia-ml': 'AI & ML', android: 'Android', marketplaces: 'Marketplaces', cloud: 'Cloud', erp: 'ERP', seguridad: 'Cybersecurity' },
     card: { more: 'See course' },
     detail: {
       back: 'Back to courses',
