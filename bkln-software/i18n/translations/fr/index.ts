@@ -13,6 +13,7 @@ import { post as supabase } from './posts/supabase'
 import { post as marketplace } from './posts/marketplace'
 import { post as erp } from './posts/erp'
 import { post as landedCosts } from './posts/landed-costs'
+import { post as hackedWebsite } from './posts/hacked-website'
 
 // Indexado por slug interno (el español): las direcciones traducidas están en i18n/routes.ts.
 export const contentFr: ContentTranslation = {
@@ -21,6 +22,7 @@ export const contentFr: ContentTranslation = {
   projects,
   courses,
   posts: {
+    'web-hackeada-como-saberlo-y-que-hacer': hackedWebsite,
     'odoo-sap-o-excel-erp-guinea-ecuatorial': erp,
     'coste-real-importacion-flete-aduana': landedCosts,
     'sistema-caja-stock-farmacias-supermercados-restaurantes': posStock,

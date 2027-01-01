@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }: LangSlugParams) {
           <ArrowLeft size={16} /> {d.back}
         </Link>
         <p className="mb-5 text-[15px] text-text-secondary">{meta}</p>
-        <h1 className="max-w-[16ch] font-display text-[clamp(46px,7vw,104px)] font-extrabold leading-[0.95] tracking-[-0.04em]">{project.title}</h1>
+        <h1 className="max-w-[16ch] font-display text-[clamp(min(46px,11.7vw),7vw,104px)] font-extrabold leading-[0.95] tracking-[-0.04em]">{project.title}</h1>
         <p className="mt-8 max-w-[60ch] text-lg text-text-secondary sm:text-xl">{project.tagline ?? project.description}</p>
       </header>
 

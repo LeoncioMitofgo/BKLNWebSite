@@ -220,7 +220,7 @@ export const es = {
   services: {
     metaTitle: 'Servicios',
     metaDescription:
-      'Webs y tiendas online, apps móviles, sistemas de gestión, asistentes con IA, plataformas para medios, mantenimiento y consultoría para negocios e instituciones de Guinea Ecuatorial.',
+      'Webs y tiendas online, apps móviles, sistemas de gestión, asistentes con IA, plataformas para medios, ciberseguridad, mantenimiento y consultoría para negocios e instituciones de Guinea Ecuatorial.',
     h1Start: 'Del problema al',
     h1Highlight: 'producto',
     lead: 'Diseñamos y construimos software a medida para que una idea, un proceso manual o una oportunidad de negocio se convierta en una herramienta que puedas usar y hacer crecer.',
@@ -246,7 +246,7 @@ export const es = {
       course: 'Libro gratuito',
       quote: 'Pedir presupuesto',
       forWho: 'Es para ti si…',
-      examples: 'Qué podemos construir',
+      examples: 'Qué podemos hacer',
       products: 'Productos listos para adaptar',
       productsSubtitle: 'Partir de algo que ya funciona acorta plazos y abarata el proyecto.',
       includes: 'Qué incluye',

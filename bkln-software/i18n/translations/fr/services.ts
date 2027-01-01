@@ -319,6 +319,66 @@ export const services: Record<string, ServiceText> = {
       },
     ],
   },
+  'ciberseguridad-para-negocios': {
+    title: 'Cybersécurité pour les entreprises',
+    description: 'Nous vérifions votre site et les comptes de votre entreprise, nous nettoyons ce qui est infecté et nous mettons en place les protections de base. Même si nous n’avons pas fait le site.',
+    longDescription:
+      'Presque aucune attaque contre une petite entreprise ne la vise en particulier. Ce sont des programmes qui parcourent internet en essayant des portes : un mot de passe réutilisé, un plugin qui n’est pas à jour, le compte de quelqu’un qui ne travaille plus avec vous. Ils entrent là où ils en trouvent une ouverte.\n\nNous commençons par regarder où vous en êtes : le site, le domaine, les sauvegardes et qui a accès à quoi. Nous vous remettons un rapport compréhensible sans être informaticien, avec l’urgent en premier, et c’est vous qui décidez de ce que nous réparons.\n\nS’il s’est déjà passé quelque chose, l’ordre change. On ferme d’abord le site pour que personne d’autre ne coure de risque, on garde ensuite une copie comme preuve, et c’est seulement alors qu’on nettoie. Si vous avez un doute, écrivez-nous avant d’effacer quoi que ce soit.',
+    forWho: [
+      'Votre site montre des choses que vous n’avez pas mises, ou Google prévient qu’il est dangereux.',
+      'Quelqu’un a fait le site il y a des années et personne ne l’a mis à jour depuis.',
+      'Vous ne savez pas combien de personnes peuvent entrer dans le tableau de bord, la messagerie ou les réseaux sociaux de l’entreprise.',
+      'Vous gardez des données de clients, d’élèves ou de patients sans savoir si elles sont protégées.',
+      'On a essayé d’arnaquer quelqu’un de votre équipe par WhatsApp ou par e-mail.',
+    ],
+    examples: [
+      { title: 'Revue de sécurité', description: 'Nous regardons le site, le domaine, la messagerie et les sauvegardes, et nous vous disons ce qui va bien, ce qui est urgent et ce qui peut attendre.' },
+      { title: 'Nettoyage d’un site infecté', description: 'Nous cherchons toutes les pièces, nous les enlevons en même temps pour qu’elles ne se réinstallent pas et nous vérifions les portes par lesquelles ils ont pu entrer.' },
+      { title: 'Comptes et accès', description: 'Un compte par personne, la vérification en deux étapes, et plus aucun accès pour ceux qui sont partis.' },
+      { title: 'Des sauvegardes qu’on peut restaurer', description: 'Des sauvegardes automatiques hors du serveur et un essai de restauration, pour savoir qu’elles fonctionnent.' },
+      { title: 'Formation pour votre équipe', description: 'Une séance pratique pour reconnaître les arnaques et protéger les comptes, avec les exercices de notre livre gratuit (en espagnol).' },
+    ],
+    deliverables: [
+      'Un rapport en langage clair, avec l’urgent en premier',
+      'La liste des accès : qui entre, où et avec quels droits',
+      'Une explication écrite de ce que nous avons changé',
+      'Une fiche qui dit quoi faire et qui appeler en cas de problème',
+    ],
+    pricingFactors: [
+      'Taille du site et outils avec lesquels il est fait',
+      'S’il s’agit d’une revue ou s’il y a déjà une infection',
+      'S’il existe une copie saine dont partir',
+      'Nombre de comptes et de personnes ayant accès',
+      'Heures de formation, si vous en voulez',
+    ],
+    timeline: 'Revue : environ une semaine · Nettoyage : selon l’état du site',
+    faqs: [
+      {
+        question: 'Je crois que mon site a été piraté. Que faire tout de suite ?',
+        answer: 'N’effacez rien et n’entrez pas dans le tableau de bord. Demandez à votre hébergeur de fermer le site de son côté et écrivez-nous sur WhatsApp. Les autres étapes, dans l’ordre, sont dans notre guide « Votre site web a-t-il été piraté ? ».',
+      },
+      {
+        question: 'Avez-vous besoin de mes mots de passe ?',
+        answer: 'Non. Vous nous créez un compte à part et vous le supprimez quand nous avons terminé. Si quelqu’un vous demande votre mot de passe, même s’il dit appeler de la part de BKLN, ne le lui donnez pas.',
+      },
+      {
+        question: 'Travaillez-vous sur des sites que vous n’avez pas faits ?',
+        answer: 'Oui. Nous demandons au propriétaire du site une autorisation écrite et nous vous disons avant de commencer ce que nous allons regarder.',
+      },
+      {
+        question: 'Pouvez-vous garantir que cela ne se reproduira pas ?',
+        answer: 'Non, et méfiez-vous de ceux qui le garantissent. Ce que nous faisons, c’est compliquer beaucoup la tâche à celui qui essaie et vous laisser prêt à vous relever vite si cela arrive.',
+      },
+      {
+        question: 'Faites-vous des tests d’intrusion ou des certifications ?',
+        answer: 'Non. Nous vérifions, nettoyons et protégeons. Si votre entreprise a besoin d’un test d’intrusion ou d’une certification, nous vous aidons à bien formuler la demande et à comprendre ce qu’on vous remet.',
+      },
+      {
+        question: 'Et ensuite, qui s’en occupe ?',
+        answer: 'Vous pouvez le faire vous-même avec la liste que nous vous laissons, ou nous pouvons nous en charger avec un forfait de maintenance.',
+      },
+    ],
+  },
   'mantenimiento-y-soporte': {
     title: 'Maintenance et assistance',
     description: 'Nous prenons soin de votre site ou de votre application après le lancement, même si nous ne l’avons pas conçu : mises à jour, sauvegardes, corrections et petites modifications.',

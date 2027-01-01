@@ -30,6 +30,7 @@ const slugs: Partial<Record<Section, SlugMap>> = {
     'oficina-digital-microsoft-365': { en: 'digital-office-microsoft-365', fr: 'bureau-numerique-microsoft-365' },
     'ia-y-automatizacion': { en: 'ai-and-automation', fr: 'ia-et-automatisation' },
     'medios-de-comunicacion': { en: 'media-platforms', fr: 'plateformes-medias' },
+    'ciberseguridad-para-negocios': { en: 'cybersecurity-for-businesses', fr: 'cybersecurite-pour-les-entreprises' },
     'mantenimiento-y-soporte': { en: 'maintenance-and-support', fr: 'maintenance-et-support' },
     'consultoria-y-formacion': { en: 'consulting-and-training', fr: 'conseil-et-formation' },
   },
@@ -46,6 +47,10 @@ const slugs: Partial<Record<Section, SlugMap>> = {
     'ciberseguridad-desde-cero': { en: 'cybersecurity-from-scratch', fr: 'cybersecurite-depuis-zero' },
   },
   blog: {
+    'web-hackeada-como-saberlo-y-que-hacer': {
+      en: 'hacked-website-how-to-tell-and-what-to-do',
+      fr: 'site-web-pirate-comment-le-savoir-et-que-faire',
+    },
     'odoo-sap-o-excel-erp-guinea-ecuatorial': {
       en: 'odoo-sap-or-excel-erp-equatorial-guinea',
       fr: 'odoo-sap-ou-excel-erp-guinee-equatoriale',

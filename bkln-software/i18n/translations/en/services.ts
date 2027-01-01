@@ -319,6 +319,66 @@ export const services: Record<string, ServiceText> = {
       },
     ],
   },
+  'ciberseguridad-para-negocios': {
+    title: 'Cybersecurity for businesses',
+    description: 'We check your website and your business accounts, clean up anything infected and put the basic protections in place. Even if we didn’t build the website.',
+    longDescription:
+      'Hardly any attack on a small business is aimed at that business in particular. They are programs that roam the internet trying doors: a reused password, an outdated plugin, the account of someone who no longer works with you. They go in wherever they find one open.\n\nWe start by looking at where you stand: the website, the domain, the backups and who has access to what. You get a report you can understand without being technical, with the urgent things first, and you decide what we fix.\n\nIf something has already happened, the order changes. First the website is closed so nobody else is at risk, then a copy is kept as evidence, and only then is it cleaned. So if you suspect something, write to us before deleting anything.',
+    forWho: [
+      'Your website shows things you didn’t put there, or Google warns that it’s dangerous.',
+      'Someone built the website years ago and nobody has updated it since.',
+      'You don’t know how many people can get into the admin panel, the email or the business’s social media.',
+      'You keep data about customers, students or patients and don’t know whether it’s protected.',
+      'Someone has tried to scam a member of your team by WhatsApp or email.',
+    ],
+    examples: [
+      { title: 'Security review', description: 'We look at the website, the domain, the email and the backups, and tell you what’s fine, what’s urgent and what can wait.' },
+      { title: 'Cleaning an infected website', description: 'We find every piece, remove them all at once so they can’t reinstall themselves, and check the doors they may have used to get in.' },
+      { title: 'Accounts and access', description: 'One account per person, two-step verification, and no more access for people who have left.' },
+      { title: 'Backups that can be restored', description: 'Automatic backups outside the server and a restore test, so you know they work.' },
+      { title: 'Training for your team', description: 'A hands-on session to spot scams and protect accounts, using the exercises from our free book (in Spanish).' },
+    ],
+    deliverables: [
+      'A report in plain language, with the urgent things first',
+      'A list of who has access, where and with what permissions',
+      'A written explanation of what we changed',
+      'A one-page sheet with what to do and who to call if something happens',
+    ],
+    pricingFactors: [
+      'Size of the website and what it’s built with',
+      'Whether it’s a review or there’s already an infection',
+      'Whether there’s a clean backup to start from',
+      'Number of accounts and people with access',
+      'Hours of training, if you want it',
+    ],
+    timeline: 'Review: about a week · Clean-up: depends on the state of the website',
+    faqs: [
+      {
+        question: 'I think my website has been hacked. What do I do right now?',
+        answer: 'Don’t delete anything and stay out of the admin panel. Ask your hosting company to close the website from their side and write to us on WhatsApp. The rest of the steps, in order, are in our guide “Has your website been hacked?”.',
+      },
+      {
+        question: 'Do you need my passwords?',
+        answer: 'No. You create a separate account for us and delete it when we finish. If anyone asks for yours, even if they say they’re calling from BKLN, don’t give it to them.',
+      },
+      {
+        question: 'Do you work on websites you didn’t build?',
+        answer: 'Yes. We ask for your written permission, as the owner of the website, and tell you before we start what we’re going to look at.',
+      },
+      {
+        question: 'Can you guarantee it won’t happen again?',
+        answer: 'No, and be wary of anyone who does. What we do is make it much harder for whoever tries, and leave you ready to recover quickly if it happens.',
+      },
+      {
+        question: 'Do you do penetration tests or certifications?',
+        answer: 'No. We review, clean and protect. If your company needs a penetration test or a certification, we help you ask for it properly and understand what you’re given.',
+      },
+      {
+        question: 'And who looks after it afterwards?',
+        answer: 'You can do it yourself with the list we leave you, or we can take care of it for a maintenance fee.',
+      },
+    ],
+  },
   'mantenimiento-y-soporte': {
     title: 'Maintenance and support',
     description: 'We look after your website or app after launch, even if we didn’t build it: updates, backups, fixes and small changes.',

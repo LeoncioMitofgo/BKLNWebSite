@@ -280,7 +280,7 @@ export default async function HomePage({ params }: LangParams) {
       {/* Cierre */}
       <section className="pt-32 pb-24 lg:pt-40 lg:pb-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="mb-14 font-display text-[clamp(64px,12vw,180px)] font-extrabold leading-[0.88] tracking-[-0.045em]" data-reveal>
+          <p className="mb-14 font-display text-[clamp(min(64px,16vw),12vw,180px)] font-extrabold leading-[0.88] tracking-[-0.045em]" data-reveal>
             {h.closeTitle}
           </p>
           <div className="mb-14" data-reveal="1">

@@ -76,6 +76,15 @@
 ## Pendiente: próximos cursos
 - [ ] **"Flutter desde cero"** (principiante): decidido por Mike el 30-12-2026. No empezar hasta que lo pida. Es un curso nuevo: el borrador oculto `flutter-supabase-aplicaciones-reales` es de nivel intermedio y no tiene contenido.
 
+## Resuelto (01-01-2027): guía y servicio de ciberseguridad
+Pedidos por Mike el 30-12-2026 para acompañar al curso. En ES, EN y FR. **Publicados el 01-01-2027 con su OK.**
+- **Guía** "¿Han hackeado tu web? Cómo saberlo y qué hacer el primer día" (`web-hackeada-como-saberlo-y-que-hacer`). Va en "Guías para negocios" y no en "Desde el taller", porque es para el dueño de una web y no para programadores. Portada: `public/guia-web-hackeada.jpg`.
+- **Servicio** "Ciberseguridad para negocios" (`ciberseguridad-para-negocios`): revisión, limpieza, cuentas, copias y formación. No está en la portada ni en el pie.
+- **Van juntos:** el servicio cita la guía y la guía enlaza al servicio. Si se retira uno, hay que revisar el otro.
+- **Libro:** sus dos enlaces a servicios llevan ahora al servicio nuevo. HTML y PDF regenerados.
+- **De paso:** en las fichas de servicio, "Qué podemos construir" pasa a "Qué podemos hacer", que vale para todos. Los apartados de los artículos tienen ancla (`#titulo-del-apartado`) y se pueden enlazar. Los títulos grandes de servicios, trabajos y portada ya no se salen en móviles de 320 y 360 px.
+- **Idea para "Desde el taller":** cómo protegemos nuestra propia web.
+
 ## Resuelto (30-12-2026): curso y libro "Ciberseguridad desde cero"
 Decidido por Mike y publicado el 30-12-2026 con su OK. Nivel principiante, para particulares y negocios.
 - **Libro** (en español): `public/libro-ciberseguridad/index.html` y `libro-ciberseguridad.pdf` (165 páginas A5). Doce módulos en tres partes, 12 prácticas, 75 preguntas de repaso, un plan de seguridad para imprimir y un examen de 30 preguntas. Es un solo archivo, sin programas de otras webs, y lo que escribe el lector no sale de su navegador.

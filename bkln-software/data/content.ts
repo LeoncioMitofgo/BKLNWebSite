@@ -445,6 +445,74 @@ export const services: Service[] = [
     featured: false,
   },
   {
+    id: '10',
+    slug: 'ciberseguridad-para-negocios',
+    title: 'Ciberseguridad para negocios',
+    description: 'Revisamos tu web y las cuentas de tu negocio, limpiamos lo que esté infectado y dejamos puestas las protecciones básicas. También si la web no la hicimos nosotros.',
+    longDescription:
+      'Casi ningún ataque a un negocio pequeño va contra él en particular. Son programas que recorren internet probando puertas: una contraseña repetida, un plugin sin actualizar, la cuenta de alguien que ya no trabaja contigo. Entran donde encuentran una abierta.\n\nEmpezamos mirando cómo estás: la web, el dominio, las copias y quién tiene acceso a qué. Te entregamos un informe que se entiende sin ser informático, con lo urgente primero, y tú decides qué arreglamos.\n\nSi ya ha pasado algo, el orden cambia. Primero se cierra la web para que nadie más corra peligro, después se guarda una copia como prueba y solo entonces se limpia. Por eso, si lo sospechas, escríbenos antes de borrar nada.',
+    icon: 'ShieldCheck',
+    forWho: [
+      'Tu web enseña cosas que no has puesto tú, o Google avisa de que es peligrosa.',
+      'La web la hizo alguien hace años y nadie la ha actualizado desde entonces.',
+      'No sabes cuántas personas pueden entrar en el panel, en el correo o en las redes del negocio.',
+      'Guardas datos de clientes, alumnos o pacientes y no sabes si están protegidos.',
+      'Han intentado estafar a alguien de tu equipo por WhatsApp o por correo.',
+    ],
+    examples: [
+      { title: 'Revisión de seguridad', description: 'Miramos la web, el dominio, el correo y las copias, y te decimos qué está bien, qué es urgente y qué puede esperar.' },
+      { title: 'Limpieza de una web infectada', description: 'Buscamos todas las piezas, las quitamos a la vez para que no vuelvan a instalarse y revisamos las puertas por las que pudieron entrar.' },
+      { title: 'Cuentas y accesos', description: 'Una cuenta para cada persona, verificación en dos pasos y fuera los accesos de quien ya no está.' },
+      { title: 'Copias que se pueden recuperar', description: 'Copias automáticas fuera del servidor y una prueba de recuperación, para saber que funcionan.' },
+      { title: 'Formación para tu equipo', description: 'Una sesión práctica para reconocer estafas y proteger las cuentas, con los ejercicios de nuestro libro gratuito.' },
+    ],
+    deliverables: [
+      'Informe en lenguaje claro, con lo urgente primero',
+      'Lista de accesos: quién entra, dónde y con qué permiso',
+      'Explicación por escrito de lo que hemos cambiado',
+      'Una hoja con qué hacer y a quién llamar si pasa algo',
+    ],
+    pricingFactors: [
+      'Tamaño de la web y con qué está hecha',
+      'Si es una revisión o ya hay una infección',
+      'Si existe una copia limpia de la que partir',
+      'Número de cuentas y de personas con acceso',
+      'Horas de formación, si la quieres',
+    ],
+    timeline: 'Revisión: alrededor de una semana · Limpieza: según cómo esté la web',
+    faqs: [
+      {
+        question: 'Creo que me han hackeado la web. ¿Qué hago ahora mismo?',
+        answer: 'No borres nada y no entres en el panel. Pide a tu alojamiento que la cierre desde su lado y escríbenos por WhatsApp. Los demás pasos, en orden, están en nuestra guía «¿Han hackeado tu web?».',
+      },
+      {
+        question: '¿Necesitáis mis contraseñas?',
+        answer: 'No. Nos creas una cuenta aparte y la borras cuando terminamos. Si alguien te pide la tuya, aunque diga que llama de BKLN, no se la des.',
+      },
+      {
+        question: '¿Trabajáis con webs que no hicisteis vosotros?',
+        answer: 'Sí. Te pedimos permiso por escrito, como dueño de la web, y te decimos antes de empezar qué vamos a mirar.',
+      },
+      {
+        question: '¿Me garantizáis que no volverá a pasar?',
+        answer: 'No, y desconfía de quien te lo garantice. Lo que hacemos es ponérselo mucho más difícil a quien lo intente y dejarte preparado para recuperarte pronto si ocurre.',
+      },
+      {
+        question: '¿Hacéis pruebas de intrusión o certificaciones?',
+        answer: 'No. Revisamos, limpiamos y protegemos. Si tu empresa necesita una prueba de intrusión o una certificación, te ayudamos a pedirla bien y a entender lo que te entreguen.',
+      },
+      {
+        question: '¿Y después, quién la cuida?',
+        answer: 'Puedes hacerlo tú con la lista que te dejamos, o podemos ocuparnos nosotros con una cuota de mantenimiento.',
+      },
+    ],
+    relatedProjects: [],
+    relatedProducts: [],
+    relatedCourse: 'ciberseguridad-desde-cero',
+    technologies: ['WordPress', 'Cloudflare', 'Google Search Console', 'Next.js', 'Supabase', 'Microsoft 365'],
+    featured: false,
+  },
+  {
     id: '6',
     slug: 'mantenimiento-y-soporte',
     title: 'Mantenimiento y soporte',
@@ -1457,6 +1525,98 @@ export const projects: Project[] = [
 ]
 
 export const blogPosts: BlogPost[] = [
+  {
+    id: '12',
+    slug: 'web-hackeada-como-saberlo-y-que-hacer',
+    title: '¿Han hackeado tu web? Cómo saberlo y qué hacer el primer día',
+    excerpt: 'Una web infectada suele funcionar con normalidad, y el dueño es el último en enterarse. Cinco señales que puedes mirar hoy sin saber programar, y qué hacer, en orden, si encuentras algo.',
+    content: `## Si te está pasando ahora
+
+1. **No borres nada.** Con lo que borras se van las pistas de por dónde entraron.
+2. **Llama a tu alojamiento**, la empresa donde está guardada la web, y pide que la cierre desde su lado.
+3. **No entres en el panel** por ahora. Algunos de estos programas se ponen a trabajar cada vez que alguien lo abre.
+
+Después ve a [Qué hacer el primer día, en orden](#que-hacer-el-primer-dia-en-orden), más abajo. El resto puede esperar.
+
+## El dueño suele ser el último en enterarse
+
+Casi nadie entra en una web para romperla. Una que funciona y tiene buen nombre en Google vale mucho más que una caída: sirve para vender pastillas falsas, para engañar a tus visitas o para robarles las contraseñas. Por eso quien entra procura que no se note. Muchos de estos programas se esconden si quien mira es un administrador, y solo se enseñan a los desconocidos.
+
+Dos ejemplos de 2026:
+
+- En marzo, la empresa de seguridad Rapid7 contó [más de 250 webs corrientes](https://www.rapid7.com/blog/post/tr-malicious-websites-wordpress-compromise-advances-global-stealer-operation/) que enseñaban a sus visitas un falso «demuestra que eres una persona». Les pedía pulsar unas teclas, y esas teclas instalaban un programa que roba contraseñas.
+- En octubre, Monarx encontró en [más de mil servidores](https://www.monarx.com/press-news/master-guardian-pharma-spam-network-hiding-as-a-security-plugin) unos plugins que decían proteger la web y hacían lo contrario: publicaban páginas de farmacias falsas y se las escondían al dueño.
+
+A esos negocios no los eligió nadie. Son programas que recorren internet probando puertas, y entran donde encuentran una abierta.
+
+## Cinco señales que puedes mirar hoy
+
+Empieza por fuera, sin entrar en el panel.
+
+1. **Google conoce páginas que tú no has escrito.** Escribe en el buscador \`site:\` y, pegada, la dirección de tu web: \`site:tunegocio.com\`. Si salen pastillas, casinos o textos en otro idioma, alguien está publicando en tu nombre.
+2. **Un cliente te cuenta algo raro.** Un aviso que le pide pulsar teclas, una página que se abre sola, un antivirus que protesta. Créele aunque tú no lo veas. Una comprobación de verdad nunca te pide pulsar la tecla de Windows.
+3. **Google o tu alojamiento te han avisado.** Puede ser una pantalla roja antes de entrar en tu web, un correo de la empresa de alojamiento o un mensaje en [Search Console](https://search.google.com/search-console?hl=es), la herramienta gratuita de Google para dueños de webs, en «Problemas de seguridad».
+4. **Tus correos llegan a spam o te devuelven mensajes que no has enviado.** Quizá alguien está mandando correo desde tu web. También puede ser que solo imiten tu dirección, así que pide a tu alojamiento que lo mire.
+5. **Hay administradores o plugins que nadie reconoce.** Esta se mira desde dentro, así que déjala para el final, y solo si las otras cuatro han salido bien. Desconfía también de los que tienen nombre de seguridad.
+
+Para mirar sin abrir la web hay dos herramientas gratuitas: [Sucuri SiteCheck](https://sitecheck.sucuri.net/) y el [informe de Navegación segura de Google](https://transparencyreport.google.com/safe-browsing/search?hl=es). Si encuentran algo, créetelo. Si no encuentran nada, no es una garantía, porque solo ven lo que se ve desde fuera.
+
+## Qué hacer el primer día, en orden
+
+El orden importa más que la velocidad.
+
+1. **Cerrar.** Tu alojamiento puede poner un aviso de mantenimiento en lugar de la web. Así nadie más corre peligro mientras la arreglas.
+2. **Guardar.** Antes de tocar nada, haz una copia entera de la web tal como está, con una etiqueta que diga que está infectada, y pide los registros de acceso. Pídelos hoy: muchos alojamientos los borran a los pocos días.
+3. **Avisar.** A tu equipo, para que nadie entre por su cuenta. Y a tus clientes, si han podido ver algo: qué ha pasado, a quién afecta y qué tiene que hacer cada uno. Sin culpables, y sin prometer lo que no puedas comprobar.
+4. **Limpiar todo a la vez.** Muchos de estos programas tienen varias piezas que se reinstalan unas a otras. Si quitas solo la que ves, vuelve. Si tienes una copia anterior a la entrada, recupera esa y actualízala antes de abrir.
+5. **Cambiar las contraseñas**, después de limpiar y desde un ordenador que sepas que está sano. La primera, la del correo, porque con él se recuperan todas las demás.
+6. **Abrir y vigilar.** Durante una semana, mira cada día los administradores, los plugins y lo que Google enseña de ti.
+
+Si no lo has hecho nunca, los pasos 2 y 4 son para alguien que sí. Créale una cuenta aparte y bórrala cuando termine. La tuya no se presta.
+
+En Guinea Ecuatorial, entrar sin permiso en un sistema informático es delito (artículo 25 de la Ley 7/2024). Si decides denunciar, la copia y los registros del paso 2 serán tus pruebas.
+
+## Tres errores que lo empeoran
+
+- **Borrar la web entera.** No se puede deshacer, y te quedas sin saber por dónde entraron.
+- **Cambiar solo la contraseña.** Si el programa sigue dentro, la nueva no le estorba.
+- **No decir nada.** Quien visitó tu web puede tener el ordenador infectado y no saberlo.
+
+## Para que no vuelva a pasar
+
+A una web pequeña se entra casi siempre por una contraseña robada, un plugin sin actualizar, un formulario mal hecho o una dirección antigua que nadie recuerda. Se cierran con costumbres baratas:
+
+- **Una cuenta para cada persona**, con verificación en dos pasos, y fuera las de quien ya no está.
+- **Actualizaciones automáticas** y solo los plugins que uses. Nunca copias «gratis» de plugins de pago.
+- **Una copia fuera del servidor**, y probar al menos una vez que se puede recuperar.
+- **Diez minutos al mes** para repetir las cinco señales.
+
+## Test rápido
+
+1. ¿Sabes cuántas personas pueden entrar en el panel de tu web?
+2. ¿Sabes cuándo se actualizó por última vez?
+3. ¿Tienes una copia guardada fuera del servidor?
+4. ¿Sabes a quién llamarías esta noche si pasara algo?
+
+Si has contestado que no a dos o más, conviene revisarla antes de que haga falta.
+
+## Cómo lo hacemos en BKLN
+
+Revisamos webs, también las que no hicimos nosotros, y te explicamos lo que encontramos sin tecnicismos y con lo urgente primero. Si la tuya ya está infectada, la limpiamos y revisamos las puertas por las que pudieron entrar. Lo contamos en [Ciberseguridad para negocios](/servicios/ciberseguridad-para-negocios).
+
+Y si prefieres aprender a hacerlo tú, nuestro libro [Ciberseguridad desde cero](/cursos/ciberseguridad-desde-cero) es gratuito. Cuatro de sus doce módulos tratan de tu web, con una práctica para limpiar una infectada sin ningún riesgo.`,
+    category: 'guias',
+    relatedService: 'ciberseguridad-para-negocios',
+    coverImage: '/guia-web-hackeada.jpg',
+    author: {
+      name: 'BKLN Software',
+      avatar: '',
+      bio: 'Equipo de desarrollo de BKLN Software & Systems.',
+    },
+    publishedAt: '2027-01-01',
+    readTime: 5,
+    tags: ['Ciberseguridad', 'Seguridad web', 'WordPress', 'Pequeños negocios', 'Guinea Ecuatorial'],
+  },
   {
     id: '10',
     slug: 'odoo-sap-o-excel-erp-guinea-ecuatorial',

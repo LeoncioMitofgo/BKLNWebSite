@@ -221,7 +221,7 @@ export const en: Dictionary = {
   services: {
     metaTitle: 'Services',
     metaDescription:
-      'Websites and online stores, mobile apps, management systems, AI assistants, media platforms, maintenance and consulting for businesses and institutions in Equatorial Guinea.',
+      'Websites and online stores, mobile apps, management systems, AI assistants, media platforms, cybersecurity, maintenance and consulting for businesses and institutions in Equatorial Guinea.',
     h1Start: 'From problem to',
     h1Highlight: 'product',
     lead: 'We design and build custom software so that an idea, a manual process or a business opportunity becomes a tool you can use and grow.',
@@ -247,7 +247,7 @@ export const en: Dictionary = {
       course: 'Free book',
       quote: 'Request a quote',
       forWho: 'This is for you if…',
-      examples: 'What we can build',
+      examples: 'What we can do',
       products: 'Products ready to adapt',
       productsSubtitle: 'Starting from something that already works shortens timelines and lowers the cost of the project.',
       includes: "What’s included",

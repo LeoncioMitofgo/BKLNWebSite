@@ -83,7 +83,7 @@ export default async function ServicePage({ params }: LangSlugParams) {
         <Link href={localizePath(lang, '/servicios')} className="mb-10 inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-text-primary">
           <ArrowLeft size={16} /> {d.back}
         </Link>
-        <h1 className="max-w-[14ch] font-display text-[clamp(46px,7vw,104px)] font-extrabold leading-[0.95] tracking-[-0.04em]">{service.title}</h1>
+        <h1 className="max-w-[14ch] font-display text-[clamp(min(46px,11.7vw),7vw,104px)] font-extrabold leading-[0.95] tracking-[-0.04em]">{service.title}</h1>
         <p className="mt-8 max-w-[58ch] text-lg text-text-secondary sm:text-xl">{service.description}</p>
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <a href="#presupuesto" className={buttonClasses('primary', 'lg')}>

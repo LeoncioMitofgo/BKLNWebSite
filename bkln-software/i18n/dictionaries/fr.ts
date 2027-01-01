@@ -221,7 +221,7 @@ export const fr: Dictionary = {
   services: {
     metaTitle: 'Services',
     metaDescription:
-      'Sites web et boutiques en ligne, applications mobiles, systèmes de gestion, assistants IA, plateformes pour les médias, maintenance et conseil pour les entreprises et les institutions de Guinée équatoriale.',
+      'Sites web et boutiques en ligne, applications mobiles, systèmes de gestion, assistants IA, plateformes pour les médias, cybersécurité, maintenance et conseil pour les entreprises et les institutions de Guinée équatoriale.',
     h1Start: 'Du problème au',
     h1Highlight: 'produit',
     lead: 'Nous concevons et développons des logiciels sur mesure pour qu’une idée, un processus manuel ou une opportunité commerciale devienne un outil que vous pouvez utiliser et faire évoluer.',
@@ -247,7 +247,7 @@ export const fr: Dictionary = {
       course: 'Livre gratuit',
       quote: 'Demander un devis',
       forWho: 'C’est pour vous si…',
-      examples: 'Ce que nous pouvons construire',
+      examples: 'Ce que nous pouvons faire',
       products: 'Des produits prêts à adapter',
       productsSubtitle: 'Partir de quelque chose qui fonctionne déjà raccourcit les délais et réduit le coût du projet.',
       includes: 'Ce qui est inclus',
