@@ -76,6 +76,13 @@
 ## Pendiente: próximos cursos
 - [ ] **"Flutter desde cero"** (principiante): decidido por Mike el 30-12-2026. No empezar hasta que lo pida. Es un curso nuevo: el borrador oculto `flutter-supabase-aplicaciones-reales` es de nivel intermedio y no tiene contenido.
 
+## Resuelto (01-01-2027): cabeceras de seguridad
+Aprobadas por Mike el 01-01-2027. Antes la web solo enviaba HSTS, que lo pone Vercel. Están todas en `next.config.ts`.
+- **Qué hacen:** nadie puede mostrar la web dentro de la suya (`X-Frame-Options` y `frame-ancestors`), el navegador no adivina tipos de archivo (`nosniff`), las otras webs solo ven nuestro dominio y no la página exacta (`Referrer-Policy`), y cámara, micrófono, ubicación, pagos y USB quedan apagados (`Permissions-Policy`). Ya no se anuncia `X-Powered-By`.
+- **Qué puede cargar cada página (CSP):** la web, solo lo de su propio dominio. Los libros llevan una lista aparte, porque traen React y Babel de unpkg, Python de jsDelivr y las letras de Google.
+- **Si algo nuevo no carga:** mirar la consola del navegador. Si habla de "Content Security Policy", hay que añadir ese servidor a la lista. Pasará con el chat cuando vuelva, y con vídeos, mapas o estadísticas de otros.
+- **`'unsafe-inline'`:** se queda porque las páginas son estáticas. Quitarlo obligaría a generarlas en cada visita, más lentas y más caras.
+
 ## Resuelto (01-01-2027): la web, al día en 2027
 Mike pidió revisar todo lo que hablaba de 2026 como presente. En ES, EN y FR. **Publicado el 01-01-2027 con su OK.**
 - **Crazy December** ya se celebró: el caso se cuenta en pasado y dice "más de 100 entradas". La ficha de Pasa dice que se estrenó allí.
