@@ -361,13 +361,13 @@ precio = float("19.99")
 print(precio * 2)
 
 # Convertir número a texto
-ano = 2026
+ano = 2027
 mensaje = "Estamos en " + str(ano)
 print(mensaje)`} />
 
       <ReplOutput>{`26
 39.98
-Estamos en 2026`}</ReplOutput>
+Estamos en 2027`}</ReplOutput>
 
       <p>Y volviendo al ejemplo anterior, así se arregla:</p>
 
@@ -602,20 +602,20 @@ print(f"b = {b}")`,
           initial: `# Construye un programa que:
 #  1) Pregunte el nombre del usuario.
 #  2) Pregunte su año de nacimiento.
-#  3) Calcule su edad aproximada (asume el año actual = 2026).
+#  3) Calcule su edad aproximada (asume el año actual = 2027).
 #  4) Muestre un mensaje personalizado, por ejemplo:
-#     "Hola, Ana. En 2026 cumples 25 años."
+#     "Hola, Ana. En 2027 cumples 25 años."
 
 # tu código aquí
 
 `,
-          hint: 'Dos input(): uno para el nombre (no necesita conversión, ya es texto) y otro para el año de nacimiento (sí necesita int()). Después: edad = 2026 - año_nacimiento. Por último, una f-string con todo.',
+          hint: 'Dos input(): uno para el nombre (no necesita conversión, ya es texto) y otro para el año de nacimiento (sí necesita int()). Después: edad = 2027 - año_nacimiento. Por último, una f-string con todo.',
           solution: {
             code: `nombre = input("¿Cómo te llamas? ")
 ano_nacimiento = int(input("¿En qué año naciste? "))
-edad = 2026 - ano_nacimiento
+edad = 2027 - ano_nacimiento
 
-print(f"Hola, {nombre}. En 2026 cumples {edad} años.")`,
+print(f"Hola, {nombre}. En 2027 cumples {edad} años.")`,
             explanation: 'Acabas de escribir tu primera mini-aplicación interactiva: recibe datos, los procesa y muestra un resultado personalizado. Toda la programación es, en el fondo, variaciones más complejas de este patrón.',
           },
         }}

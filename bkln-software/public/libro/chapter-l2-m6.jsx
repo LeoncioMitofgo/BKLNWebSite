@@ -493,10 +493,13 @@ def dia_semana(fecha_str):
     fecha = date.fromisoformat(fecha_str)
     return DIAS_ES[fecha.weekday()]
 
-# Pruebas
-print(f"Días hasta fin de año: {dias_hasta('2026-12-31')}")
+# Pruebas, con el año en curso
+ano = date.today().year
+fin_de_ano = f"{ano}-12-31"
+navidad = f"{ano}-12-25"
+print(f"Días hasta fin de año: {dias_hasta(fin_de_ano)}")
 print(f"Días desde 01/01/2000: {edad_en_dias('2000-01-01')}")
-print(f"El 25/12/2026 es:      {dia_semana('2026-12-25')}") `,
+print(f"El 25/12/{ano} es:      {dia_semana(navidad)}") `,
             explanation: 'date.fromisoformat() es la forma más directa de parsear fechas en formato ISO (YYYY-MM-DD). La resta entre dos objetos date devuelve un timedelta — acceder a .days da el número de días como entero positivo o negativo.',
           },
         }}

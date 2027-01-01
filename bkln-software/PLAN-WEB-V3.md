@@ -42,7 +42,7 @@
 - [x] Listado de Trabajos: los cuatro casos primero y después el resto en su orden (incluidos el Marketplace, delivery y suite).
 - [x] Enlaces secundarios y detalles sin verde (verde solo en la acción principal).
 - [x] Capturas de la galería de GestEscolar (`gest1–5.png`, `Screenshot2.png`): el colegio y los alumnos son **ficticios** (Mike, 22-11-2026). Se quedan como están, con la etiqueta "Datos de demostración".
-- [x] Crazy December, BKLN en Odoo y BrookAI: textos reescritos en lenguaje de cliente en ES, EN y FR; Mike los aprobó y se publicaron el 30-11-2026. Odoo va en presente porque sigue activo. BrookAI: "ya atiende a los clientes de una tienda de ropa", sin nombrarla. Después del 26-12, actualizar Crazy December con cifras si el cliente lo permite.
+- [x] Crazy December, BKLN en Odoo y BrookAI: textos reescritos en lenguaje de cliente en ES, EN y FR; Mike los aprobó y se publicaron el 30-11-2026. Odoo va en presente porque sigue activo. BrookAI: "ya atiende a los clientes de una tienda de ropa", sin nombrarla. Crazy December pasó a contarse en pasado el 01-01-2027.
 - [x] (fase 3) Revisar "instalación en un clic" de GestEscolar (la ficha dice "en menos de cinco minutos").
 
 ### Fase 3 — Resto de páginas (hecha el 20-11-2026, pendiente de revisión de Mike)
@@ -75,6 +75,16 @@
 
 ## Pendiente: próximos cursos
 - [ ] **"Flutter desde cero"** (principiante): decidido por Mike el 30-12-2026. No empezar hasta que lo pida. Es un curso nuevo: el borrador oculto `flutter-supabase-aplicaciones-reales` es de nivel intermedio y no tiene contenido.
+
+## Resuelto (01-01-2027): la web, al día en 2027
+Mike pidió revisar todo lo que hablaba de 2026 como presente. En ES, EN y FR. **Publicado el 01-01-2027 con su OK.**
+- **Crazy December** ya se celebró: el caso se cuenta en pasado y dice "más de 100 entradas". La ficha de Pasa dice que se estrenó allí.
+- **Ghana:** la portada pasa de "Productos en uso en Guinea Ecuatorial y Ghana" a "Trabajos en Guinea Ecuatorial y Ghana". Nosotros dice que trabajamos para clientes de los dos países.
+- **Experiencia:** la ficha del curso de IA dice "desde 2020" en lugar de "6 años", para no tener que cambiarla cada enero.
+- **Libro de Python:** el ejercicio 2.5 y el ejemplo de `str()` usan 2027. El 6.1 cuenta los días hasta fin de año con el año en curso: con la fecha fija, desde el 1 de enero daba un número negativo. PDF regenerado.
+- **Odoo:** ya existe el examen oficial de la versión 20. Entran Planificación y Alquiler, y ya no aparecen Encuestas ni Knowledge. El de la 19 sigue publicado. La ficha del curso lo avisa y el libro no cambia.
+- **Pie de página:** el año se fija al compilar. Cada enero hay que publicar algo para que las páginas interiores pasen al año nuevo.
+- **No se tocan:** los años de los proyectos, las fechas de artículos y páginas legales, ni la edición 2026 de los libros.
 
 ## Resuelto (01-01-2027): guía y servicio de ciberseguridad
 Pedidos por Mike el 30-12-2026 para acompañar al curso. En ES, EN y FR. **Publicados el 01-01-2027 con su OK.**
@@ -131,10 +141,8 @@ Mike pidió revisar si había guías o artículos desactualizados. Las 8 guías 
 - **"Python para automatización"** (ES, EN y FR): la espera se duplica de verdad en el código, los ejemplos llevan sus imports, "informe" en vez de "reporte" y sin guiones largos.
 - **Campo nuevo `updatedAt` en `BlogPost`:** muestra "actualizado el …" junto a la fecha y alimenta `dateModified` en el JSON-LD y `lastModified` en el sitemap. Puesto a 2026-12-09 en los dos artículos del Taller.
 - **Para vigilar:**
-  - El banner de Odoo/SAP caduca el 31-12-2026. Desde el 1 de enero no sale nada si no se pone otro.
-  - El libro de Odoo 19, cuando Odoo pase el examen a la versión 20. A 09-12-2026 sigue siendo el de la 19.
+  - El libro de Odoo 19: el examen de la versión 20 ya existe (ver 01-01-2027). Falta decidir si se hace una edición nueva.
   - "Odoo todavía no trae las nóminas de Guinea Ecuatorial" (guía del ERP), en cada versión nueva.
-  - Crazy December, después del 26-12 (ya anotado en la fase 2).
 
 ## Resuelto (22-11-2026)
 - **Registro:** Mike fundó la empresa como **socio único**. Razón social: **Brooklyn Software and Systems SL** (en contratos). En la web el cargo sigue siendo "Fundador".

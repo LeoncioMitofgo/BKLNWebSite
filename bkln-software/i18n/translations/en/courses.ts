@@ -166,7 +166,7 @@ export const courses: Record<string, CourseText> = {
     duration: '2 books · 16 modules',
     instructor: {
       name: 'Leoncio Felipe Mitogo',
-      bio: 'Software engineer with 6 years of experience building applications and data systems. Founder of BKLN Software & Systems in Malabo.',
+      bio: 'Software engineer, building applications and data systems since 2020. Founder of BKLN Software & Systems in Malabo.',
       avatar: '',
     },
     modules: [
@@ -283,7 +283,7 @@ export const courses: Record<string, CourseText> = {
     title: 'Odoo 19: Functional Certification',
     description: 'Prepare for the Odoo 19 Functional Certification exam with a free book: what the exam covers, how it is scored, menu paths in Spanish and English, 146 practice questions and a timed mock exam.',
     longDescription:
-      'The Odoo 19 Functional Certification is Odoo’s official exam for people who set up and use the system: 120 questions in an hour and a half, no programming, and you need 70 % to pass. Every wrong answer costs half a point, so knowing when to leave a question blank matters too.\n\nThis book organises the official documentation for the exam. It covers the apps in the exam, from Sales, Purchase, Inventory and Accounting to Manufacturing, CRM, Project, HR, Website, Marketing, Studio and Odoo 19’s AI, with the menu paths as they appear on screen in Spanish and their English names. The examples use a made-up company, a furniture workshop in Malabo, so you can see each concept applied.\n\nEach chapter ends with practice questions scored like the real exam (+1, −½, 0). There is a timed mock exam of 120 questions in 90 minutes, a review of your mistakes and a 21-day study plan. Your progress is saved in your browser, with no sign-up, and you can also download the book as a PDF to read offline.\n\nThe book is written in Spanish. It is an independent guide: it is not official Odoo material and has no connection with Odoo S.A. The questions are original, not taken from the real exam.',
+      'The Odoo 19 Functional Certification is Odoo’s official exam for people who set up and use the system: 120 questions in an hour and a half, no programming, and you need 70 % to pass. Every wrong answer costs half a point, so knowing when to leave a question blank matters too.\n\nThere is now an exam for version 20, with a slightly different syllabus. Here you prepare for the version 19 one: check on Odoo’s website which one suits you before paying.\n\nThis book organises the official documentation for the exam. It covers the apps in the exam, from Sales, Purchase, Inventory and Accounting to Manufacturing, CRM, Project, HR, Website, Marketing, Studio and Odoo 19’s AI, with the menu paths as they appear on screen in Spanish and their English names. The examples use a made-up company, a furniture workshop in Malabo, so you can see each concept applied.\n\nEach chapter ends with practice questions scored like the real exam (+1, −½, 0). There is a timed mock exam of 120 questions in 90 minutes, a review of your mistakes and a 21-day study plan. Your progress is saved in your browser, with no sign-up, and you can also download the book as a PDF to read offline.\n\nThe book is written in Spanish. It is an independent guide: it is not official Odoo material and has no connection with Odoo S.A. The questions are original, not taken from the real exam.',
     duration: '18 chapters · 21-day plan',
     instructor: {
       name: 'Leoncio Felipe Mitogo',
