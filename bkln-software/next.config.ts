@@ -4,8 +4,7 @@ import path from 'path'
 const isDev = process.env.NODE_ENV === 'development'
 
 // Qué puede cargar cada página (Content-Security-Policy). Si algo nuevo no carga y la consola
-// habla de CSP, su servidor falta aquí: el chat, por ejemplo, necesitará connect-src con
-// https://ai.bklnsoftware.tech cuando vuelva.
+// habla de CSP, su servidor falta aquí. El asistente no lo necesita: habla con /api/chat, de esta web.
 // 'unsafe-inline': Next escribe scripts en línea en las páginas estáticas; evitarlo obligaría a
 // generarlas en cada visita.
 const cspComun = ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"]

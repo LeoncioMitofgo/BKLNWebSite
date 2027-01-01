@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Bricolage_Grotesque, Figtree, Newsreader } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { Assistant } from '@/components/sections/Assistant'
 import { WhatsAppButton } from '@/components/sections/WhatsAppButton'
 import { Navbar } from '@/components/sections/Navbar'
 import { Footer } from '@/components/sections/Footer'
@@ -10,6 +11,7 @@ import { company, contactEmail, phoneNumber } from '@/data/contact'
 import { hasLocale, localeInfo, locales } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { localizePath } from '@/i18n/routes'
+import { assistantEnabled } from '@/lib/assistant'
 import { languageAlternates, siteName, siteUrl } from '@/lib/metadata'
 import '../globals.css'
 
@@ -132,7 +134,14 @@ export default async function RootLayout({ children, params }: LayoutParams & { 
         <main className="flex-1">{children}</main>
         <Footer lang={lang} t={t} />
         <WhatsAppButton message={t.whatsapp.general} label={t.whatsapp.buttonLabel} />
-        {/* El chat del asistente está retirado hasta que ai.bklnsoftware.tech vuelva a funcionar (ver PLAN-WEB-V3.md). */}
+        {assistantEnabled && (
+          <Assistant
+            lang={lang}
+            t={t.chat}
+            whatsappMessage={t.whatsapp.general}
+            privacy={{ href: localizePath(lang, '/privacidad'), label: t.nav.privacidad }}
+          />
+        )}
         <RevealOnScroll />
         <Analytics />
       </body>

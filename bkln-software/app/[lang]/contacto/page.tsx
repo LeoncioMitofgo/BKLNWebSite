@@ -8,6 +8,7 @@ import { company, contactEmail, phoneDisplay, phoneHref, waLink, whatsappDisplay
 import { getContent } from '@/i18n/content'
 import { getDictionary } from '@/i18n/dictionaries'
 import { localeFromParams, type LangParams } from '@/i18n/server'
+import { assistantEnabled } from '@/lib/assistant'
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const lang = await localeFromParams(params)
@@ -85,6 +86,17 @@ export default async function ContactoPage({ params }: LangParams) {
                 </a>
               </dd>
             </div>
+            {assistantEnabled && (
+              <div className={row}>
+                <dt className={label}>{t.chat.contactTitle}</dt>
+                <dd>
+                  <a href="#asistente" className="font-display text-[22px] font-bold underline-offset-4 hover:underline">
+                    {t.chat.link}
+                  </a>
+                  <p className="mt-1 text-sm text-text-secondary">{t.chat.contactHint}</p>
+                </dd>
+              </div>
+            )}
             <div className={row}>
               <dt className={label}>{a.companyAddress}</dt>
               <dd>

@@ -24,9 +24,13 @@ export function PrivacyFr() {
             uniquement pour traiter votre demande.
           </li>
           <li>
-            <B>Assistant virtuel (chat) :</B> les messages que vous écrivez dans le chat sont envoyés
-            à notre serveur et traités par un fournisseur d’intelligence artificielle pour générer la
-            réponse. N’y incluez pas de données sensibles.
+            <B>Assistant virtuel (chat) :</B> les questions que vous écrivez, ainsi que la page où vous
+            vous trouvez, passent par notre serveur et sont traitées par{' '}
+            <B>Cloudflare Workers AI</B> pour générer la réponse. Nous ne conservons pas la
+            conversation ; Cloudflare ne la conserve pas non plus et ne l’utilise pas pour entraîner
+            des modèles. Pour éviter les abus, nous comptons les questions qui arrivent depuis chaque
+            connexion (adresse IP) pendant 24 heures au maximum. N’incluez pas de données personnelles
+            ni sensibles dans le chat.
           </li>
           <li>
             <B>Statistiques de visite :</B> nous utilisons Vercel Web Analytics, qui mesure les visites

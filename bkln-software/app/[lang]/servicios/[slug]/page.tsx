@@ -17,6 +17,7 @@ import { getContent } from '@/i18n/content'
 import { getDictionary } from '@/i18n/dictionaries'
 import { localizePath } from '@/i18n/routes'
 import { localeFromParams, type LangSlugParams } from '@/i18n/server'
+import { assistantEnabled } from '@/lib/assistant'
 import { fmt } from '@/lib/utils'
 
 export function generateStaticParams() {
@@ -241,6 +242,14 @@ export default async function ServicePage({ params }: LangSlugParams) {
               </details>
             ))}
           </div>
+          {assistantEnabled && (
+            <p className="mt-8 text-lg text-text-secondary">
+              {t.chat.faqs}{' '}
+              <a href="#asistente" className="font-semibold text-text-primary underline decoration-white/30 underline-offset-4 hover:decoration-text-primary">
+                {t.chat.link}
+              </a>
+            </p>
+          )}
         </section>
       )}
 

@@ -6,7 +6,7 @@ interface WhatsAppButtonProps {
   label: string
 }
 
-// v3: el único botón flotante (el chat está retirado hasta que el asistente vuelva a funcionar).
+// v3: el único botón flotante (el asistente se abre desde un enlace, no con otro botón).
 // Discreto, oscuro y abajo a la derecha, para que el verde quede para la acción principal de la página.
 export function WhatsAppButton({ message, label }: WhatsAppButtonProps) {
   return (

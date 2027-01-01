@@ -24,9 +24,12 @@ export function PrivacyEn() {
             deal with your enquiry.
           </li>
           <li>
-            <B>Virtual assistant (chat):</B> the messages you type in the chat are sent to our server
-            and processed by an artificial intelligence provider to generate the reply. Please do not
-            include sensitive data in the chat.
+            <B>Virtual assistant (chat):</B> the questions you type, along with the page you are on, go
+            through our server and are processed by <B>Cloudflare Workers AI</B> to generate the reply.
+            We do not store the conversation, and Cloudflare does not store it or use it to train
+            models. To prevent abuse, we count the questions that arrive from each connection (IP
+            address) for a maximum of 24 hours. Please do not include personal or sensitive data in the
+            chat.
           </li>
           <li>
             <B>Visit statistics:</B> we use Vercel Web Analytics, which measures visits in aggregate

@@ -13,6 +13,7 @@ import { getContent } from '@/i18n/content'
 import { getDictionary } from '@/i18n/dictionaries'
 import { localizePath } from '@/i18n/routes'
 import { localeFromParams, type LangParams } from '@/i18n/server'
+import { assistantEnabled } from '@/lib/assistant'
 import { cn } from '@/lib/utils'
 
 // Cuatro trabajos de sectores distintos: eventos, comercio, despachos de abogados y educación.
@@ -283,10 +284,15 @@ export default async function HomePage({ params }: LangParams) {
           <p className="mb-14 font-display text-[clamp(min(64px,16vw),12vw,180px)] font-extrabold leading-[0.88] tracking-[-0.045em]" data-reveal>
             {h.closeTitle}
           </p>
-          <div className="mb-14" data-reveal="1">
+          <div className="mb-14 flex flex-wrap items-center gap-x-8 gap-y-5" data-reveal="1">
             <ButtonLink href={href('/contacto')} size="lg">
               {h.ctaPrimary}
             </ButtonLink>
+            {assistantEnabled && (
+              <a href="#asistente" className={quietLink}>
+                {t.chat.link}
+              </a>
+            )}
           </div>
           <dl className="grid grid-cols-1 gap-7 border-t border-white/10 pt-9 text-text-secondary sm:grid-cols-2 lg:grid-cols-4" data-reveal="2">
             <div>

@@ -4,6 +4,7 @@ import { company, contactEmail, phoneDisplay, phoneHref, waLink, whatsappDisplay
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
 import { localizePath } from '@/i18n/routes'
+import { assistantEnabled } from '@/lib/assistant'
 
 const SERVICES = ['desarrollo-web', 'apps-moviles', 'sistemas-de-gestion', 'erp-odoo-sap', 'ia-y-automatizacion', 'consultoria-y-formacion'] as const
 const COMPANY = ['portfolio', 'productos', 'nosotros', 'blog', 'cursos'] as const
@@ -77,6 +78,13 @@ export function Footer({ lang, t }: FooterProps) {
                   {contactEmail}
                 </a>
               </li>
+              {assistantEnabled && (
+                <li>
+                  <a href="#asistente" className={item}>
+                    {t.chat.link}
+                  </a>
+                </li>
+              )}
               <li>
                 <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className={item}>
                   {t.about.companyAddressValue}

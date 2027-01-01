@@ -78,7 +78,9 @@ Un conseil : séparez bien le professionnel du personnel. Ne lui donnez que les 
 
 ## Comment nous le faisons chez BKLN
 
-BrookAI est notre assistant pour les entreprises. Il répond uniquement avec les documents que vous lui fournissez (catalogues, manuels, questions fréquentes, listes de prix), fonctionne sur votre site avec un extrait de code et sur WhatsApp Business, et transmet la conversation à une personne quand il ne sait pas répondre. Depuis son tableau de bord, vous ajoutez des documents, réglez son nom et son ton, consultez l’historique et voyez à quelles questions il n’a pas su répondre. Les connexions avec votre messagerie, votre agenda ou votre système de commandes sont développées sur mesure, selon vos besoins.`,
+BrookAI est notre assistant pour les entreprises. Il répond uniquement avec les documents que vous lui fournissez (catalogues, manuels, questions fréquentes, listes de prix), fonctionne sur votre site avec un extrait de code et sur WhatsApp Business, et transmet la conversation à une personne quand il ne sait pas répondre. Depuis son tableau de bord, vous ajoutez des documents, réglez son nom et son ton, consultez l’historique et voyez à quelles questions il n’a pas su répondre. Les connexions avec votre messagerie, votre agenda ou votre système de commandes sont développées sur mesure, selon vos besoins.
+
+Vous pouvez essayer dès maintenant un assistant de ce type : [celui de ce site](#asistente) ne répond qu’avec les informations de BKLN et, s’il ne sait pas quelque chose, il vous le dit.`,
   author: {
     name: 'BKLN Software',
     avatar: '',

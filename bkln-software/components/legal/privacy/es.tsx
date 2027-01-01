@@ -24,9 +24,12 @@ export function PrivacyEs() {
             atender tu consulta.
           </li>
           <li>
-            <B>Asistente virtual (chat):</B> los mensajes que escribes en el chat se envían a nuestro
-            servidor y se procesan con un proveedor de inteligencia artificial para generar la
-            respuesta. No incluyas datos sensibles en el chat.
+            <B>Asistente virtual (chat):</B> las preguntas que escribes, junto con la página en la que
+            estás, pasan por nuestro servidor y las procesa <B>Cloudflare Workers AI</B> para generar la
+            respuesta. No guardamos la conversación, y Cloudflare tampoco la guarda ni la usa para
+            entrenar modelos. Para evitar abusos, contamos las preguntas que llegan desde cada conexión
+            (dirección IP) durante un máximo de 24 horas. No incluyas datos personales ni sensibles en el
+            chat.
           </li>
           <li>
             <B>Estadísticas de visitas:</B> usamos Vercel Web Analytics, que mide las visitas de forma

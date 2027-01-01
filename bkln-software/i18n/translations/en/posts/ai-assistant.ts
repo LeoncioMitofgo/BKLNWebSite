@@ -78,7 +78,9 @@ A tip: keep the professional and the personal clearly separate. Only give it inf
 
 ## How we do it at BKLN
 
-BrookAI is our assistant for businesses. It answers only with the documents you upload (catalogues, manuals, FAQs, price lists), works on your website with a code snippet and on WhatsApp Business, and hands the conversation over to a person when it doesn’t know the answer. From its dashboard you upload documents, set its name and tone, review the history and see which questions it couldn’t answer. Connections to your email, your calendar or your ordering system are custom-built, depending on what you need.`,
+BrookAI is our assistant for businesses. It answers only with the documents you upload (catalogues, manuals, FAQs, price lists), works on your website with a code snippet and on WhatsApp Business, and hands the conversation over to a person when it doesn’t know the answer. From its dashboard you upload documents, set its name and tone, review the history and see which questions it couldn’t answer. Connections to your email, your calendar or your ordering system are custom-built, depending on what you need.
+
+You can try an assistant like this right now: [the one on this website](#asistente) only answers with information about BKLN and, if it doesn’t know something, it says so.`,
   author: {
     name: 'BKLN Software',
     avatar: '',

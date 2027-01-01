@@ -14,7 +14,7 @@
 - **"Hemos trabajado con":** empresas, comercio, banca, instituciones públicas, educación, despachos de abogados, deporte y eventos. Son sectores, sin nombrar clientes, salvo los que Mike autoriza.
 - **Lenguaje para cualquier organización**, no solo para negocios ("tu organización"). Odoo es un servicio y una demo, no el caso principal.
 - **Verde solo como acento:** el botón principal y la palabra "Malabo.".
-- **Un único botón flotante (WhatsApp).** El chat del asistente está retirado hasta que `ai.bklnsoftware.tech` vuelva a funcionar (ahora falla la conexión segura desde fuera). Cuando vuelva, irá como un enlace que no se abre solo.
+- **Un único botón flotante (WhatsApp).** El asistente se abre desde un enlace y nunca se abre solo.
 - **Fuera "35+ proyectos" y "3 países"**, porque no se pueden respaldar. Tampoco Madrid.
 - **SAP se queda** (decisión de Mike, 20-11-2026): el servicio sigue siendo "ERP: Odoo y SAP", con su oferta de desarrollo e integración, también en la portada y en el pie. (La maqueta v3 proponía "ERP con Odoo"; Mike prefirió mantenerlo).
 - **Cargo público: "Fundador".** "Fundador y CTO" cuando importa lo técnico. **Nunca "CEO".**
@@ -76,11 +76,21 @@
 ## Pendiente: próximos cursos
 - [ ] **"Flutter desde cero"** (principiante): decidido por Mike el 30-12-2026. No empezar hasta que lo pida. Es un curso nuevo: el borrador oculto `flutter-supabase-aplicaciones-reales` es de nivel intermedio y no tiene contenido.
 
+## Pendiente del OK de Mike (01-01-2027): el asistente, dentro de la web
+El chat ya no necesita un servidor propio: la web pregunta a la IA de Cloudflare (Workers AI, plan gratuito) y enseña la respuesta.
+- **Cómo se abre:** con un enlace, "Pregunta al asistente". Está en el pie, en Contacto, en el cierre de la portada, bajo las preguntas frecuentes de cada servicio y en la guía de asistentes con IA. No hay segundo botón flotante y nunca se abre solo. Vale cualquier enlace a `#asistente`, también en un artículo o en una dirección compartida.
+- **Qué sabe:** lo que ya publica la web, en el idioma de la página (`lib/assistant.ts`). Si cambia un servicio, un plazo o un teléfono, cambia él: no hay fichas aparte. La oferta de Navidad entra sola mientras está abierta y sale al terminar.
+- **Qué no hace:** inventar precios o plazos, cerrar compromisos, pedir datos personales ni hablar de otros temas. Los enlaces que escribe se comprueban en el servidor: si la página no existe, se queda el texto sin enlace.
+- **Límites:** la cuota gratuita de Cloudflare se renueva cada día y, si se acaba, no cobra: el asistente lo dice y ofrece WhatsApp con la pregunta ya escrita. Además hay un freno por conexión (10 preguntas por minuto y 40 al día) en `app/api/chat/route.ts`.
+- **Claves:** `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN`, en `.env.local` y en Vercel. Sin ellas, el asistente no aparece. La web las mira al construirse: después de cambiarlas hay que volver a desplegar.
+- **Privacidad:** la política dice que lo procesa Cloudflare y que la conversación no se guarda (ES, EN y FR).
+- **Falta:** probar respuestas reales en los tres idiomas y elegir el modelo.
+
 ## Resuelto (01-01-2027): cabeceras de seguridad
 Aprobadas por Mike el 01-01-2027. Antes la web solo enviaba HSTS, que lo pone Vercel. Están todas en `next.config.ts`.
 - **Qué hacen:** nadie puede mostrar la web dentro de la suya (`X-Frame-Options` y `frame-ancestors`), el navegador no adivina tipos de archivo (`nosniff`), las otras webs solo ven nuestro dominio y no la página exacta (`Referrer-Policy`), y cámara, micrófono, ubicación, pagos y USB quedan apagados (`Permissions-Policy`). Ya no se anuncia `X-Powered-By`.
 - **Qué puede cargar cada página (CSP):** la web, solo lo de su propio dominio. Los libros llevan una lista aparte, porque traen React y Babel de unpkg, Python de jsDelivr y las letras de Google.
-- **Si algo nuevo no carga:** mirar la consola del navegador. Si habla de "Content Security Policy", hay que añadir ese servidor a la lista. Pasará con el chat cuando vuelva, y con vídeos, mapas o estadísticas de otros.
+- **Si algo nuevo no carga:** mirar la consola del navegador. Si habla de "Content Security Policy", hay que añadir ese servidor a la lista. Pasará con vídeos, mapas o estadísticas de otros.
 - **`'unsafe-inline'`:** se queda porque las páginas son estáticas. Quitarlo obligaría a generarlas en cada visita, más lentas y más caras.
 
 ## Resuelto (01-01-2027): la web, al día en 2027
@@ -139,7 +149,7 @@ Mike pidió que todos los libros fueran descargables, como el de Odoo 19. **Publ
 
 ## Resuelto (09-12-2026): revisión de contenido obsoleto
 Mike pidió revisar si había guías o artículos desactualizados. Las 8 guías de octubre y noviembre siguen al día. Publicado directamente en producción con su OK, sin vista previa.
-- **Chat:** Mike lo recuperará en las próximas semanas. Mientras tanto, en "Un asistente con IA que atiende por ti…" (ES, EN y FR) se han hecho dos cambios. "como la que tienes abajo a la derecha en esta" pasa a ser "en una esquina de tu página", y se quita el cierre "Puedes probar ahora mismo un asistente de este tipo: el chat de esta web funciona así y solo responde con información de BKLN." **Cuando vuelva el chat, recuperar las dos frases.**
+- **Chat:** Mike lo recuperará en las próximas semanas. Mientras tanto, en "Un asistente con IA que atiende por ti…" (ES, EN y FR) se han hecho dos cambios. "como la que tienes abajo a la derecha en esta" pasa a ser "en una esquina de tu página", y se quita el cierre "Puedes probar ahora mismo un asistente de este tipo: el chat de esta web funciona así y solo responde con información de BKLN." El 01-01-2027 vuelve el cierre, con un enlace al asistente nuevo; la primera frase se queda como está, porque el chat ya no vive en una esquina.
 - **BrookAI** sigue en uso en la tienda de ropa (Mike): el texto se queda.
 - **Marketplace:** no está abierto oficialmente. bklnmarketplace.com se puede probar, con datos ficticios y avisos. Se quedan el estado "En desarrollo" y el futuro del artículo ("antes de abrirla al público la probaremos…").
 - **"Supabase en producción"** (ES, EN y FR):

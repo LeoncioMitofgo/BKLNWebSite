@@ -2035,7 +2035,9 @@ Un consejo: separa bien lo profesional de lo personal. Dale solo la información
 
 ## Cómo lo hacemos en BKLN
 
-BrookAI es nuestro asistente para negocios. Responde solo con los documentos que tú le subes (catálogos, manuales, preguntas frecuentes, listas de precios), funciona en tu web con un fragmento de código y en WhatsApp Business, y pasa la conversación a una persona cuando no sabe responder. Desde su panel subes documentos, ajustas su nombre y su tono, revisas el historial y ves qué preguntas no supo contestar. Las conexiones con tu correo, tu calendario o tu sistema de pedidos las desarrollamos a medida, según lo que necesites.`,
+BrookAI es nuestro asistente para negocios. Responde solo con los documentos que tú le subes (catálogos, manuales, preguntas frecuentes, listas de precios), funciona en tu web con un fragmento de código y en WhatsApp Business, y pasa la conversación a una persona cuando no sabe responder. Desde su panel subes documentos, ajustas su nombre y su tono, revisas el historial y ves qué preguntas no supo contestar. Las conexiones con tu correo, tu calendario o tu sistema de pedidos las desarrollamos a medida, según lo que necesites.
+
+Puedes probar ahora mismo un asistente de este tipo: [el de esta web](#asistente) responde solo con la información de BKLN y, si no sabe algo, te lo dice.`,
     category: 'guias',
     relatedProduct: 'brookai',
     coverImage: '/project-ia.jpg',
