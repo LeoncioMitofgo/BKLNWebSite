@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
-import { ArrowUp, X } from 'lucide-react'
+import { ArrowUp, Bot, X } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { waLink } from '@/data/contact'
 import type { Locale } from '@/i18n/config'
@@ -106,7 +106,19 @@ export function Assistant({ lang, t, whatsappMessage, privacy }: AssistantProps)
     setExchanges([...answered, { question, ...result }])
   }
 
-  if (!open) return null
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label={t.link}
+        className="fixed right-4 bottom-4 z-50 inline-flex items-center gap-2.5 rounded-full border border-accent-green/50 bg-accent-green py-3 pr-4 pl-3.5 text-sm font-semibold text-bg-dark shadow-lg shadow-black/30 transition-colors hover:border-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+      >
+        <Bot size={20} />
+        <span>{t.link}</span>
+      </button>
+    )
+  }
 
   return (
     <dialog

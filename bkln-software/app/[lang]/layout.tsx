@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import { Bricolage_Grotesque, Figtree, Newsreader } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { Assistant } from '@/components/sections/Assistant'
-import { WhatsAppButton } from '@/components/sections/WhatsAppButton'
 import { Navbar } from '@/components/sections/Navbar'
 import { Footer } from '@/components/sections/Footer'
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
@@ -133,7 +132,6 @@ export default async function RootLayout({ children, params }: LayoutParams & { 
         <Navbar lang={lang} t={t.nav} />
         <main className="flex-1">{children}</main>
         <Footer lang={lang} t={t} />
-        <WhatsAppButton message={t.whatsapp.general} label={t.whatsapp.buttonLabel} />
         {assistantEnabled && (
           <Assistant
             lang={lang}
