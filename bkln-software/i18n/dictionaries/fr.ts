@@ -417,6 +417,7 @@ export const fr: Dictionary = {
   },
   chat: {
     link: 'Poser une question à l’assistant',
+    button: 'Poser une question',
     title: 'Assistant de BKLN',
     notice: 'Intelligence artificielle : elle peut se tromper',
     welcome: 'Bonjour. Je connais les services, les projets et les délais de BKLN. Posez-moi vos questions avant de nous écrire.',

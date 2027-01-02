@@ -101,7 +101,7 @@ export function Footer({ lang, t }: FooterProps) {
           </div>
         </div>
 
-        {/* pb-24: deja sitio al botón flotante de WhatsApp (fijo abajo a la derecha, ~62 px) para que no tape Privacidad y Términos */}
+        {/* pb-24: deja sitio al botón flotante (fijo abajo a la derecha, ~64 px) para que no tape Privacidad y Términos */}
         <div className="mt-16 flex flex-col justify-between gap-3 border-t border-white/10 pt-7 pb-24 text-sm text-text-secondary sm:flex-row">
           <p>
             © {new Date().getFullYear()} {company.brandName} · {company.legalName}

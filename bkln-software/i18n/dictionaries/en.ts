@@ -417,6 +417,7 @@ export const en: Dictionary = {
   },
   chat: {
     link: 'Ask the assistant',
+    button: 'Ask the assistant',
     title: 'BKLN assistant',
     notice: 'Artificial intelligence: it can make mistakes',
     welcome: 'Hi. I know BKLN’s services, projects and timelines. Ask me anything you’d like to know before getting in touch.',

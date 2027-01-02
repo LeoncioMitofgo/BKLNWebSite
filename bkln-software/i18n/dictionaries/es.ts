@@ -416,6 +416,8 @@ export const es = {
   },
   chat: {
     link: 'Pregunta al asistente',
+    // En el botón flotante: corto, para que quepa en un móvil estrecho.
+    button: 'Pregunta al asistente',
     title: 'Asistente de BKLN',
     notice: 'Inteligencia artificial: puede equivocarse',
     welcome: 'Hola. Conozco los servicios, los trabajos y los plazos de BKLN. Pregúntame lo que quieras saber antes de escribirnos.',

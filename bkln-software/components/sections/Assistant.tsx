@@ -30,8 +30,8 @@ const ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring
 const link = 'underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-text-primary'
 
 /**
- * Asistente de la web: no tiene botón flotante ni se abre solo. Lo abre cualquier enlace a #asistente,
- * también los de los artículos.
+ * Asistente de la web: nunca se abre solo. Lo abre cualquier enlace a #asistente: el del botón flotante,
+ * los de las páginas y también los de los artículos.
  */
 export function Assistant({ lang, t, whatsappMessage, privacy }: AssistantProps) {
   const [open, setOpen] = useState(false)

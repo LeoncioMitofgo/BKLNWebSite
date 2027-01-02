@@ -14,7 +14,7 @@
 - **"Hemos trabajado con":** empresas, comercio, banca, instituciones públicas, educación, despachos de abogados, deporte y eventos. Son sectores, sin nombrar clientes, salvo los que Mike autoriza.
 - **Lenguaje para cualquier organización**, no solo para negocios ("tu organización"). Odoo es un servicio y una demo, no el caso principal.
 - **Verde solo como acento:** el botón principal y la palabra "Malabo.".
-- **Un único botón flotante (WhatsApp).** El asistente se abre desde un enlace y nunca se abre solo. No se sustituye uno por otro.
+- **Un único botón flotante, con dos mitades:** "Pregunta al asistente" y el icono de WhatsApp. El asistente nunca se abre solo y no se sustituye uno por otro. (Cambiado por Mike el 02-01-2027. Antes el botón era solo de WhatsApp y el asistente se abría desde enlaces.)
 - **Fuera "35+ proyectos" y "3 países"**, porque no se pueden respaldar. Tampoco Madrid.
 - **SAP se queda** (decisión de Mike, 20-11-2026): el servicio sigue siendo "ERP: Odoo y SAP", con su oferta de desarrollo e integración, también en la portada y en el pie. (La maqueta v3 proponía "ERP con Odoo"; Mike prefirió mantenerlo).
 - **Cargo público: "Fundador".** "Fundador y CTO" cuando importa lo técnico. **Nunca "CEO".**
@@ -84,7 +84,10 @@ Decidido por Mike. El logotipo no va incluido en una web, pero BKLN se encarga s
 
 ## Resuelto (02-01-2027): el asistente, dentro de la web
 El chat ya no necesita un servidor propio: la web pregunta a la IA de Cloudflare (Workers AI, plan gratuito) y enseña la respuesta.
-- **Cómo se abre:** con un enlace, "Pregunta al asistente". Está en el pie, en Contacto, en el cierre de la portada, bajo las preguntas frecuentes de cada servicio y en la guía de asistentes con IA. No hay segundo botón flotante (el único es el de WhatsApp) y nunca se abre solo. Vale cualquier enlace a `#asistente`, también en un artículo o en una dirección compartida.
+- **Cómo se abre:** con la mitad izquierda del botón flotante (`components/sections/FloatingButton.tsx`), que está en todas las páginas. También con el enlace "Pregunta al asistente" del pie, de Contacto, del cierre de la portada, de las preguntas frecuentes de cada servicio y de la guía de asistentes con IA. Nunca se abre solo. Vale cualquier enlace a `#asistente`, también en un artículo o en una dirección compartida.
+- **Por qué los dos en el botón:** con solo WhatsApp, quien tenía una duda del momento no sabía que había un asistente. Con solo el asistente, quien quiere hablar con una persona no sabría que detrás está WhatsApp. El asistente lleva texto porque nadie lo conoce; a WhatsApp le basta el icono.
+- **En el móvil:** al llegar a una página, el botón sale recogido (los dos iconos) y el texto se despliega al empezar a bajar. Con el texto desde el principio, en un iPhone pisaba el botón verde de la portada.
+- **Para revisar en febrero de 2027:** cuántos WhatsApp llegan del asistente. Empiezan por "vengo del asistente de la web", así que se pueden contar.
 - **Qué sabe:** lo que ya publica la web, en el idioma de la página (`lib/assistant.ts`). Si cambia un servicio, un plazo o un teléfono, cambia él: no hay fichas aparte. De los casos y las guías lleva un resumen y, si la persona está en esa página, el texto completo. La oferta de Navidad entra sola mientras está abierta y sale al terminar.
 - **Qué no hace:** inventar precios o plazos, cerrar compromisos, recoger recados ni hablar de otros temas. Si preguntan por algo que la web no dice, no contesta que no: lo manda a WhatsApp. Los enlaces que escribe se comprueban en el servidor: si la página no existe, se queda el texto sin enlace.
 - **Límites:** la cuota gratuita de Cloudflare (10.000 neuronas) da para unas 80 respuestas al día. Si se acaba, no cobra: el asistente lo dice y ofrece WhatsApp con la pregunta ya escrita. Además hay un freno por conexión (10 preguntas por minuto y 40 al día) en `app/api/chat/route.ts`.
@@ -94,7 +97,7 @@ El chat ya no necesita un servidor propio: la web pregunta a la IA de Cloudflare
 - **Privacidad:** la política dice que lo procesa Cloudflare y que la conversación no se guarda (ES, EN y FR).
 - **Modelo:** Gemma 4 (26B). Se probó con 36 preguntas reales en los tres idiomas, con trampas: datos internos, descuentos, promesas, otros temas. Tarda unos 4 segundos, a veces 10. Si se cuelga, se le pregunta otra vez. La reserva es GLM 4.7 Flash, que mezcla idiomas y solo entra si Gemma no está. Llama 4 Scout contestó en español a una pregunta en francés, y a Qwen3 lo retiraron en noviembre de 2026.
 - **Para vigilar:** Cloudflare retira modelos de vez en cuando. Si el asistente falla o empieza a mezclar idiomas, mirar los registros de Vercel: el error dice qué modelo no ha contestado. Se cambia en `ATTEMPTS`, en `lib/assistant.ts`.
-- **Historia:** el 01-01-2027 se publicó con un botón verde flotante que sustituía al de WhatsApp en toda la web. No era lo acordado: el 02-01-2027 volvió el botón de WhatsApp y el asistente se quedó solo con sus enlaces.
+- **Historia:** el 01-01-2027 se publicó con un botón verde flotante que sustituía al de WhatsApp en toda la web. No era lo acordado, y el 02-01-2027 volvió el botón de WhatsApp. Así el asistente casi no se veía: el mismo día Mike aprobó el botón de dos mitades.
 
 ## Resuelto (01-01-2027): cabeceras de seguridad
 Aprobadas por Mike el 01-01-2027. Antes la web solo enviaba HSTS, que lo pone Vercel. Están todas en `next.config.ts`.
