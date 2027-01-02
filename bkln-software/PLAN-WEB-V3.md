@@ -14,7 +14,7 @@
 - **"Hemos trabajado con":** empresas, comercio, banca, instituciones públicas, educación, despachos de abogados, deporte y eventos. Son sectores, sin nombrar clientes, salvo los que Mike autoriza.
 - **Lenguaje para cualquier organización**, no solo para negocios ("tu organización"). Odoo es un servicio y una demo, no el caso principal.
 - **Verde solo como acento:** el botón principal y la palabra "Malabo.".
-- **Un único botón flotante (WhatsApp).** El asistente se abre desde un enlace y nunca se abre solo.
+- **Un único botón flotante (WhatsApp).** El asistente se abre desde un enlace y nunca se abre solo. No se sustituye uno por otro.
 - **Fuera "35+ proyectos" y "3 países"**, porque no se pueden respaldar. Tampoco Madrid.
 - **SAP se queda** (decisión de Mike, 20-11-2026): el servicio sigue siendo "ERP: Odoo y SAP", con su oferta de desarrollo e integración, también en la portada y en el pie. (La maqueta v3 proponía "ERP con Odoo"; Mike prefirió mantenerlo).
 - **Cargo público: "Fundador".** "Fundador y CTO" cuando importa lo técnico. **Nunca "CEO".**
@@ -76,15 +76,17 @@
 ## Pendiente: próximos cursos
 - [ ] **"Flutter desde cero"** (principiante): decidido por Mike el 30-12-2026. No empezar hasta que lo pida. Es un curso nuevo: el borrador oculto `flutter-supabase-aplicaciones-reales` es de nivel intermedio y no tiene contenido.
 
-## Pendiente del OK de Mike (01-01-2027): el asistente, dentro de la web
+## Resuelto (02-01-2027): el asistente, dentro de la web
 El chat ya no necesita un servidor propio: la web pregunta a la IA de Cloudflare (Workers AI, plan gratuito) y enseña la respuesta.
-- **Cómo se abre:** con un enlace, "Pregunta al asistente". Está en el pie, en Contacto, en el cierre de la portada, bajo las preguntas frecuentes de cada servicio y en la guía de asistentes con IA. No hay segundo botón flotante y nunca se abre solo. Vale cualquier enlace a `#asistente`, también en un artículo o en una dirección compartida.
-- **Qué sabe:** lo que ya publica la web, en el idioma de la página (`lib/assistant.ts`). Si cambia un servicio, un plazo o un teléfono, cambia él: no hay fichas aparte. La oferta de Navidad entra sola mientras está abierta y sale al terminar.
-- **Qué no hace:** inventar precios o plazos, cerrar compromisos, pedir datos personales ni hablar de otros temas. Los enlaces que escribe se comprueban en el servidor: si la página no existe, se queda el texto sin enlace.
-- **Límites:** la cuota gratuita de Cloudflare se renueva cada día y, si se acaba, no cobra: el asistente lo dice y ofrece WhatsApp con la pregunta ya escrita. Además hay un freno por conexión (10 preguntas por minuto y 40 al día) en `app/api/chat/route.ts`.
+- **Cómo se abre:** con un enlace, "Pregunta al asistente". Está en el pie, en Contacto, en el cierre de la portada, bajo las preguntas frecuentes de cada servicio y en la guía de asistentes con IA. No hay segundo botón flotante (el único es el de WhatsApp) y nunca se abre solo. Vale cualquier enlace a `#asistente`, también en un artículo o en una dirección compartida.
+- **Qué sabe:** lo que ya publica la web, en el idioma de la página (`lib/assistant.ts`). Si cambia un servicio, un plazo o un teléfono, cambia él: no hay fichas aparte. De los casos y las guías lleva un resumen y, si la persona está en esa página, el texto completo. La oferta de Navidad entra sola mientras está abierta y sale al terminar.
+- **Qué no hace:** inventar precios o plazos, cerrar compromisos, recoger recados ni hablar de otros temas. Si preguntan por algo que la web no dice, no contesta que no: lo manda a WhatsApp. Los enlaces que escribe se comprueban en el servidor: si la página no existe, se queda el texto sin enlace.
+- **Límites:** la cuota gratuita de Cloudflare da para unas 80 respuestas al día. Se renueva a la 1:00 de Malabo y, si se acaba, no cobra: el asistente lo dice y ofrece WhatsApp con la pregunta ya escrita. Además hay un freno por conexión (10 preguntas por minuto y 40 al día) en `app/api/chat/route.ts`.
 - **Claves:** `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN`, en `.env.local` y en Vercel. Sin ellas, el asistente no aparece. La web las mira al construirse: después de cambiarlas hay que volver a desplegar.
 - **Privacidad:** la política dice que lo procesa Cloudflare y que la conversación no se guarda (ES, EN y FR).
-- **Falta:** probar respuestas reales en los tres idiomas y elegir el modelo.
+- **Modelo:** Gemma 4 (26B). Se probó con 36 preguntas reales en los tres idiomas, con trampas: datos internos, descuentos, promesas, otros temas. Tarda unos 4 segundos, a veces 10. Si se cuelga, se le pregunta otra vez. La reserva es GLM 4.7 Flash, que mezcla idiomas y solo entra si Gemma no está. Llama 4 Scout contestó en español a una pregunta en francés, y a Qwen3 lo retiraron en noviembre de 2026.
+- **Para vigilar:** Cloudflare retira modelos de vez en cuando. Si el asistente falla o empieza a mezclar idiomas, mirar los registros de Vercel: el error dice qué modelo no ha contestado. Se cambia en `ATTEMPTS`, en `lib/assistant.ts`.
+- **Historia:** el 01-01-2027 se publicó con un botón verde flotante que sustituía al de WhatsApp en toda la web. No era lo acordado: el 02-01-2027 volvió el botón de WhatsApp y el asistente se quedó solo con sus enlaces.
 
 ## Resuelto (01-01-2027): cabeceras de seguridad
 Aprobadas por Mike el 01-01-2027. Antes la web solo enviaba HSTS, que lo pone Vercel. Están todas en `next.config.ts`.

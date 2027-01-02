@@ -3,7 +3,7 @@ import { defaultLocale, hasLocale } from '@/i18n/config'
 import { askAssistant, assistantEnabled } from '@/lib/assistant'
 import { MAX_HISTORY, MAX_QUESTION, type ChatError } from '@/lib/chat'
 
-// Dos intentos de 15 segundos como mucho (ver lib/assistant.ts).
+// Tres intentos de 11 segundos como mucho (ver lib/assistant.ts).
 export const maxDuration = 35
 
 // Freno para quien abuse: cuenta las preguntas de cada conexión en la memoria del servidor, sin base de

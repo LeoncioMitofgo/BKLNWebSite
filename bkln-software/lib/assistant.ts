@@ -12,10 +12,12 @@ import type { ChatError, ChatRequest } from '@/lib/chat'
 /** Sin las dos claves, la web no enseña el asistente. Las páginas lo miran al construirse. */
 export const assistantEnabled = Boolean(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN)
 
-// Si el primero está saturado, lo retiran o no contesta, se prueba el segundo. Los dos entran en el plan
-// gratuito, no guardan lo que se les envía ni entrenan con ello.
-const MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/zai-org/glm-4.7-flash']
-const TIMEOUT_MS = 15_000
+// Entran en el plan gratuito, no guardan lo que se les envía ni entrenan con ello. Gemma es el que mejor
+// contesta en los tres idiomas (probado con preguntas reales el 02-01-2027). Alguna vez se cuelga: se le
+// pregunta otra vez. GLM mezcla idiomas: solo entra si Gemma está saturado o lo han retirado.
+const GEMMA = '@cf/google/gemma-4-26b-a4b-it'
+const ATTEMPTS = [GEMMA, GEMMA, '@cf/zai-org/glm-4.7-flash']
+const TIMEOUT_MS = 11_000
 
 /** Todo lo que puede contar, en el idioma de la página, y los enlaces que tiene permitidos. */
 function knowledge(lang: Locale): { text: string; links: Set<string> } {
@@ -132,7 +134,6 @@ const instructions = `Eres el asistente de la web de BKLN Software & Systems, un
 
 REGLAS
 - Responde solo con la INFORMACIÓN de abajo. No la completes con lo que creas saber.
-- De los trabajos y las guías solo tienes un resumen, salvo de la página que la persona está viendo. Si preguntan un detalle que no tienes, dilo y enlaza su página, que lo cuenta entero.
 - Si preguntan si BKLN hace, vende o acepta algo que no aparece, no contestes que no: que no aparezca no significa que no se haga. Contesta «En la web no lo pone» y que se lo pregunten a una persona por WhatsApp. Di que no solo cuando la INFORMACIÓN lo diga.
 - No inventes precios, plazos, fechas, clientes, funciones ni condiciones.
 - Si un precio está en la INFORMACIÓN, dalo tal cual, con sus condiciones. Si no está, di que depende y de qué (cada servicio dice qué afecta a su precio), y ofrece un presupuesto sin compromiso.
@@ -151,21 +152,28 @@ CÓMO ESCRIBES
 - Si piden consejo, recomienda lo que mejor encaja, no todo el catálogo.
 - Enlaza siempre la página de lo que hablas; si hay una guía sobre el tema, la guía. Pon [WhatsApp](${waLink()}) solo si hace falta una persona: un presupuesto, una cita o algo que no sabes. No acabes todas las respuestas con la misma frase.`
 
-/** El modelo puede inventarse una dirección: si no está entre las permitidas, se deja el texto sin enlace. */
+/**
+ * El modelo puede inventarse una dirección: si no está entre las permitidas, se deja el texto sin enlace. Si
+ * solo se equivoca en el dominio (bkln.tech/navidad), vale la página.
+ */
 function checkLinks(answer: string, links: Set<string>): string {
   return answer.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label: string, href: string) => {
-    const path = href.replace(/^https:\/\/(www\.)?bklnsoftware\.tech(?=\/)/, '')
+    const path = href.replace(/^(https?:\/\/)?[^/]*bkln[^/]*(?=\/)/, '')
     return links.has(path) ? `[${label}](${path})` : label
   })
 }
 
 export async function askAssistant({ lang, page, question, history }: ChatRequest): Promise<{ answer: string } | { error: ChatError }> {
   const { text, links } = knowledge(lang)
-  // Lo que cambia, al final: Cloudflare reutiliza el principio que ya conoce y contesta antes.
-  const system = [instructions, `INFORMACIÓN\n${text}`]
   const openText = openPageText(lang, page)
-  if (links.has(page)) system.push(`La persona está viendo la página ${page}.${openText ? ` Este es su texto completo:\n${openText}` : ''}`)
-  system.push(LANGUAGE[lang])
+  const system = [instructions, `INFORMACIÓN\n${text}`]
+  if (links.has(page)) system.push(`La persona está viendo la página ${page}.`)
+  system.push(
+    openText
+      ? `Este es el texto completo de esa página. Si la respuesta está aquí, dala:\n${openText}`
+      : 'De los trabajos y las guías solo tienes un resumen. Si preguntan una cifra o un detalle que no está en él, contesta «No tengo ese detalle aquí» y enlaza la página del trabajo o de la guía, que lo cuenta entero.',
+    LANGUAGE[lang],
+  )
 
   const messages = [
     { role: 'system', content: system.join('\n\n') },
@@ -176,16 +184,11 @@ export async function askAssistant({ lang, page, question, history }: ChatReques
     { role: 'user', content: question },
   ]
 
-  for (const model of MODELS) {
+  for (const model of ATTEMPTS) {
     try {
       const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions`, {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`,
-          'Content-Type': 'application/json',
-          // Lleva las preguntas de cada idioma a la misma máquina, que es la que tiene el principio guardado.
-          'x-session-affinity': `bkln-${lang}`,
-        },
+        headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model,
           messages,
