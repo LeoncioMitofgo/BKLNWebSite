@@ -33,6 +33,7 @@ export const services: Record<string, ServiceText> = {
       'Paiements, cartes, e-mail, WhatsApp ou autres intégrations',
       'Plusieurs langues',
       'Design sur mesure ou à partir d’une base existante',
+      'Identité visuelle (logo, couleurs et typographie), si vous n’en avez pas encore',
     ],
     timeline: '2 à 12 semaines selon le périmètre',
     faqs: [
@@ -43,6 +44,10 @@ export const services: Record<string, ServiceText> = {
       {
         question: 'Pouvez-vous m’aider avec le nom de domaine et l’adresse e-mail professionnelle ?',
         answer: 'Oui. Nous vous guidons pour enregistrer votre nom de domaine et configurer une adresse e-mail à votre nom. Si vous les avez déjà, nous travaillons avec.',
+      },
+      {
+        question: 'Et si je n’ai pas encore de logo ?',
+        answer: 'Nous pouvons nous en charger. Avant de commencer le site, nous préparons avec vous une identité visuelle de base : logo, couleurs et typographie. C’est une option, chiffrée à part dans le devis : si vous avez déjà la vôtre, vous ne la payez pas.',
       },
       {
         question: 'Comment encaisser si mes clients n’ont pas de carte bancaire ?',

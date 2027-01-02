@@ -36,6 +36,7 @@ export const services: Service[] = [
       'Pagos, mapas, correo, WhatsApp u otras integraciones',
       'Varios idiomas',
       'Diseño a medida o partiendo de una base existente',
+      'Identidad visual (logotipo, colores y tipografía), si todavía no la tienes',
     ],
     timeline: '2 a 12 semanas según alcance',
     faqs: [
@@ -46,6 +47,10 @@ export const services: Service[] = [
       {
         question: '¿Me ayudáis con el dominio y el correo profesional?',
         answer: 'Sí. Te orientamos para registrar tu dominio y configurar un correo con tu nombre. Si ya los tienes, trabajamos con ellos.',
+      },
+      {
+        question: '¿Y si todavía no tengo logotipo?',
+        answer: 'Podemos encargarnos. Antes de empezar la web, preparamos contigo una identidad visual básica: logotipo, colores y tipografía. Es un extra opcional y va aparte en el presupuesto: si ya tienes la tuya, no lo pagas.',
       },
       {
         question: '¿Cómo cobro si mis clientes no tienen tarjeta?',

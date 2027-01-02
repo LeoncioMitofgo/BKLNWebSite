@@ -76,12 +76,20 @@
 ## Pendiente: próximos cursos
 - [ ] **"Flutter desde cero"** (principiante): decidido por Mike el 30-12-2026. No empezar hasta que lo pida. Es un curso nuevo: el borrador oculto `flutter-supabase-aplicaciones-reales` es de nivel intermedio y no tiene contenido.
 
+## Resuelto (02-01-2027): la identidad visual, como extra de las webs
+Decidido por Mike. El logotipo no va incluido en una web, pero BKLN se encarga si la empresa es nueva y todavía no tiene identidad visual.
+- **Cómo se ofrece:** extra opcional con precio aparte, solo junto a una web. No es un servicio con página propia.
+- **Dónde está:** en "Webs y tiendas online", en lo que afecta al precio y en las preguntas frecuentes (ES, EN y FR). El asistente lo aprende de ahí.
+- **Precio:** sin cifra publicada hasta que Mike la fije.
+
 ## Resuelto (02-01-2027): el asistente, dentro de la web
 El chat ya no necesita un servidor propio: la web pregunta a la IA de Cloudflare (Workers AI, plan gratuito) y enseña la respuesta.
 - **Cómo se abre:** con un enlace, "Pregunta al asistente". Está en el pie, en Contacto, en el cierre de la portada, bajo las preguntas frecuentes de cada servicio y en la guía de asistentes con IA. No hay segundo botón flotante (el único es el de WhatsApp) y nunca se abre solo. Vale cualquier enlace a `#asistente`, también en un artículo o en una dirección compartida.
 - **Qué sabe:** lo que ya publica la web, en el idioma de la página (`lib/assistant.ts`). Si cambia un servicio, un plazo o un teléfono, cambia él: no hay fichas aparte. De los casos y las guías lleva un resumen y, si la persona está en esa página, el texto completo. La oferta de Navidad entra sola mientras está abierta y sale al terminar.
 - **Qué no hace:** inventar precios o plazos, cerrar compromisos, recoger recados ni hablar de otros temas. Si preguntan por algo que la web no dice, no contesta que no: lo manda a WhatsApp. Los enlaces que escribe se comprueban en el servidor: si la página no existe, se queda el texto sin enlace.
-- **Límites:** la cuota gratuita de Cloudflare da para unas 80 respuestas al día. Se renueva a la 1:00 de Malabo y, si se acaba, no cobra: el asistente lo dice y ofrece WhatsApp con la pregunta ya escrita. Además hay un freno por conexión (10 preguntas por minuto y 40 al día) en `app/api/chat/route.ts`. **Las pruebas gastan la misma cuota que los visitantes:** el 02-01-2027 se acabó a las 14:00, en parte por probar el asistente. Con la web publicada, probar con pocas preguntas.
+- **Límites:** la cuota gratuita de Cloudflare (10.000 neuronas) da para unas 80 respuestas al día. Si se acaba, no cobra: el asistente lo dice y ofrece WhatsApp con la pregunta ya escrita. Además hay un freno por conexión (10 preguntas por minuto y 40 al día) en `app/api/chat/route.ts`.
+- **Las pruebas gastan la misma cuota que los visitantes:** el 02-01-2027 se acabó a las 14:00 por las pruebas (unas 11.200 neuronas de las 12.290 que marcaba el panel en 24 horas). Con la web publicada, probar con pocas preguntas.
+- **Cuándo se renueva:** la documentación dice que a las 00:00 UTC (1:00 de Malabo), pero ese día el panel solo marcaba 4.460 y ya estaba cortada. Parece contar las últimas 24 horas; sin confirmar.
 - **Claves:** `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN`, en `.env.local` y en Vercel. Sin ellas, el asistente no aparece. La web las mira al construirse: después de cambiarlas hay que volver a desplegar.
 - **Privacidad:** la política dice que lo procesa Cloudflare y que la conversación no se guarda (ES, EN y FR).
 - **Modelo:** Gemma 4 (26B). Se probó con 36 preguntas reales en los tres idiomas, con trampas: datos internos, descuentos, promesas, otros temas. Tarda unos 4 segundos, a veces 10. Si se cuelga, se le pregunta otra vez. La reserva es GLM 4.7 Flash, que mezcla idiomas y solo entra si Gemma no está. Llama 4 Scout contestó en español a una pregunta en francés, y a Qwen3 lo retiraron en noviembre de 2026.

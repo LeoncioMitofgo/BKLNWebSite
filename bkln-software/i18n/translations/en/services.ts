@@ -33,6 +33,7 @@ export const services: Record<string, ServiceText> = {
       'Payments, maps, email, WhatsApp or other integrations',
       'Multiple languages',
       'Custom design or built on an existing base',
+      'Visual identity (logo, colours and typeface), if you don’t have one yet',
     ],
     timeline: '2 to 12 weeks depending on scope',
     faqs: [
@@ -43,6 +44,10 @@ export const services: Record<string, ServiceText> = {
       {
         question: 'Can you help me with the domain and a professional email address?',
         answer: 'Yes. We guide you through registering your domain and setting up an email address with your name. If you already have them, we work with those.',
+      },
+      {
+        question: 'What if I don’t have a logo yet?',
+        answer: 'We can take care of it. Before starting the website, we work with you on a basic visual identity: logo, colours and typeface. It’s an optional extra, quoted separately: if you already have your own, you don’t pay for it.',
       },
       {
         question: 'How do I get paid if my customers don’t have cards?',
