@@ -206,8 +206,9 @@ export async function askAssistant({ lang, page, question, history }: ChatReques
       if (typeof answer === 'string' && answer.trim()) return { answer: checkLinks(answer.trim(), links) }
 
       console.error(`Asistente: ${model} no ha respondido (${res.status}):`, body.slice(0, 300))
-      // 3036: gastada la cuota gratuita del día. Es de toda la cuenta: otro modelo daría lo mismo.
-      if (res.status === 429 && /\b3036\b|daily free allocation/.test(body)) return { error: 'limit' }
+      // Gastada la cuota gratuita del día. Es de toda la cuenta: otro modelo daría lo mismo. Se mira el texto
+      // porque el código no es fiable: la documentación dice 3036 y llega 4006.
+      if (res.status === 429 && body.includes('daily free allocation')) return { error: 'limit' }
     } catch (error) {
       console.error(`Asistente: ${model} no ha respondido:`, error)
     }
